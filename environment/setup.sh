@@ -6,7 +6,7 @@
 
 set -e
 
-# Core ML packages
+# Core ML packages (CUDA 12.1 compatible)
 uv pip install --system \
     torch==2.3.0 \
     torchvision==0.18.0 \
@@ -27,9 +27,3 @@ uv pip install --system \
 # Progress bars
 uv pip install --system \
     tqdm==4.66.5
-
-# Note: Do NOT download DINOv3 model or datasets here.
-# Run scripts/download.sh in your agent turn instead (it has internet access
-# and the full workspace).
-# The HF model will be cached at ~/.cache/huggingface/ which is shared
-# across jobs via the workspace-mounted HF cache.

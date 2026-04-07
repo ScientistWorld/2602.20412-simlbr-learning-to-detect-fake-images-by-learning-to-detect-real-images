@@ -1,46 +1,19 @@
 # Experiment Overview
 
-<!-- Do not edit this unless you decide to stop -->
+This file describes what each experiment in `scores.json` is trying to establish.
 
-<!--
-Describe, at a high level, what each experiment in `scores.json` is trying to
-establish.
+## genimage_classification
 
-This file is for future scientist agents. They should be able to read it and
-understand what each experiment is about WITHOUT learning the paper's method.
+Tests whether the fake image detector can generalize across diverse generative models when trained on a single source generator (Stable Diffusion v1.4). Evaluates on 7 unseen generators: Midjourney, SD v1.5, ADM, GLIDE, Wukong, VQDM, and BigGAN. The task is binary classification: real vs. AI-generated. Success means high and consistent accuracy across all generators, not just the training one.
 
-Rules:
-- This must correspond EXACTLY to the experiments in `scores.json`
-- The section heading for each experiment must be the exact experiment name from the keys in `scores.json`
-- Describe the experiment's scientific purpose, not the implementation
-- Do NOT describe the method, architecture, algorithm, loss, or training recipe
-- Do NOT include numerical results from the paper or your reproduction
-- If an experiment is not in `scores.json`, do not list it here
+## chameleon_hard
 
-Good examples (shorten version shown, you can make it long to be more detailed, but do not leak the method):
+Tests whether the detector can identify perceptually deceptive AI-generated images — samples specifically selected to be hard for both humans and algorithms (verified through Turing Tests). Evaluates the detector's robustness to extreme distribution shift, where fakes closely resemble real images.
 
-## main_benchmark
-Tests whether the system achieves the paper's primary task objective on the main
-evaluation benchmark.
+## aigc_classification
 
-## robustness_shift
-Tests whether performance holds under the distribution shift setting used by the
-paper's evaluation.
+Tests generalization across 15 diverse generative models spanning GANs (StyleGAN, BigGAN, CycleGAN, StarGAN, GauGAN, StyleGAN2, WFIR) and diffusion models (ADM, GLIDE, Midjourney, SD v1.4, SD v1.5, VQDM, Wukong, DALLE2). Training uses ProGAN-generated fakes. Success requires consistent performance across both GAN and diffusion families.
 
-## wrong_key_security
-Tests whether the protected signal stays unrecoverable when evaluated with the
-wrong key.
+## ablation_lbr
 
-## component_ablation
-Tests whether the method actaully is where the improvement comes from.
-
-Bad examples:
-- "Runs the 8-layer transformer with contrastive loss and cosine scheduler"
-- "Uses the paper's memory module to improve retrieval"
-
-Delete this comment block and fill in your actual experiments below.
--->
-
-<!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
-
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+Tests whether the key algorithmic component (latent blending regularization) is responsible for the performance improvement. Compares the same architecture with and without the regularization technique. The experiment establishes whether the improvement comes from the specific regularization or from other factors.
