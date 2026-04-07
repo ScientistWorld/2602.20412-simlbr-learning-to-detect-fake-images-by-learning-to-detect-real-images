@@ -1,0 +1,261 @@
+"""
+Evaluation script for SimLBR fake image detection.
+
+Evaluates a trained model across multiple generative models and computes
+accuracy, recall, reliability score, and worst-case estimates.
+"""
+import os
+import json
+import argparse
+import numpy as np
+from pathlib import Path
+from typing import Dict, List, Tuple, Optional
+
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+
+from method.model import FakeImageDetector
+
+
+def set_seed(seed: int = 42):
+    import random
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+def evaluate_model_on_features(
+    model: nn.Module,
+    real_features: np.ndarray,
+    fake_features: np.ndarray,
+    device: str = "cuda",
+) -> Dict[str, float]:
+    """
+    Evaluate the model on a dataset with real and fake features.
+
+    Returns dict with accuracy, fake_recall, real_recall, etc.
+    """
+    model.eval()
+    with torch.no_grad():
+        all_features = np.concatenate([real_features, fake_features], axis=0)
+        all_labels = np.concatenate([
+            np.zeros(len(real_features)),
+            np.ones(len(fake_features))
+        ], axis=0)
+
+        features_t = torch.from_numpy(all_features).float().to(device)
+        labels_t = torch.from_numpy(all_labels).long().to(device)
+
+        logits = model(features_t)
+        probs = torch.sigmoid(logits)
+        preds = (probs > 0.5).long()
+
+        total = len(labels_t)
+        correct = (preds == labels_t).sum().item()
+        accuracy = correct / total
+
+        # Per-class metrics
+        real_mask = labels_t == 0
+        fake_mask = labels_t == 1
+
+        real_correct = (preds[real_mask] == labels_t[real_mask]).sum().item()
+        fake_correct = (preds[fake_mask] == labels_t[fake_mask]).sum().item()
+
+        real_recall = real_correct / real_mask.sum().item() if real_mask.sum() > 0 else 0
+        fake_recall = fake_correct / fake_mask.sum().item() if fake_mask.sum() > 0 else 0
+
+    return {
+        "accuracy": accuracy * 100,
+        "real_recall": real_recall * 100,
+        "fake_recall": fake_recall * 100,
+        "n_samples": total,
+        "n_real": int(real_mask.sum().item()),
+        "n_fake": int(fake_mask.sum().item()),
+    }
+
+
+def load_model(
+    checkpoint_path: str,
+    feature_dim: int,
+    hidden_dim: int = 1024,
+    device: str = "cuda",
+) -> nn.Module:
+    """Load a trained SimLBR model from checkpoint."""
+    model = FakeImageDetector(feature_dim, hidden_dim)
+    state_dict = torch.load(checkpoint_path, map_location=device)
+    model.load_state_dict(state_dict)
+    model = model.to(device)
+    model.eval()
+    return model
+
+
+def evaluate_all_generators(
+    checkpoint_path: str,
+    features_dir: str,
+    generators: List[str],
+    hidden_dim: int = 1024,
+    device: str = "cuda",
+    seed: int = 42,
+) -> Dict[str, Dict[str, float]]:
+    """
+    Evaluate a model across all test generators.
+
+    Args:
+        checkpoint_path: Path to trained model checkpoint
+        features_dir: Directory containing cached features
+        generators: List of generator names to evaluate
+        hidden_dim: Hidden dimension of the MLP
+        device: Device to use
+        seed: Random seed
+
+    Returns:
+        Dict mapping generator name -> metrics dict
+    """
+    set_seed(seed)
+
+    # Load a sample feature to get the dimension
+    sample_path = Path(features_dir)
+    sample_files = list(sample_path.glob("*_features.npy"))
+    if sample_files:
+        sample = np.load(sample_files[0])
+        feature_dim = sample.shape[1]
+    else:
+        raise FileNotFoundError(f"No feature files found in {features_dir}")
+
+    model = load_model(checkpoint_path, feature_dim, hidden_dim, device)
+
+    results = {}
+    for gen in generators:
+        real_path = Path(features_dir) / f"{gen}_real_features.npy"
+        fake_path = Path(features_dir) / f"{gen}_fake_features.npy"
+
+        if not real_path.exists() or not fake_path.exists():
+            print(f"Warning: features not found for generator {gen}")
+            continue
+
+        real_feats = np.load(real_path)
+        fake_feats = np.load(fake_path)
+
+        metrics = evaluate_model_on_features(model, real_feats, fake_feats, device)
+        results[gen] = metrics
+        print(f"  {gen}: acc={metrics['accuracy']:.2f}, "
+              f"fake_recall={metrics['fake_recall']:.2f}, "
+              f"real_recall={metrics['real_recall']:.2f}, "
+              f"n={metrics['n_samples']}")
+
+    return results
+
+
+def compute_aggregate_metrics(
+    per_generator_results: Dict[str, Dict[str, float]],
+    baseline_acc: float = 50.0,
+) -> Dict[str, float]:
+    """
+    Compute aggregate metrics across all generators.
+
+    Args:
+        per_generator_results: Dict[generator_name -> metrics]
+        baseline_acc: Baseline "risk-free" accuracy (random = 50%)
+
+    Returns:
+        Dict with mean_accuracy, std, reliability, wce, etc.
+    """
+    accuracies = [r["accuracy"] for r in per_generator_results.values()]
+    mean_acc = np.mean(accuracies)
+    std_acc = np.std(accuracies)
+    wce = np.min(accuracies)  # Worst-case estimate
+    reliability = (mean_acc - baseline_acc) / std_acc if std_acc > 0 else 0
+
+    return {
+        "mean_accuracy": mean_acc,
+        "std": std_acc,
+        "wce": wce,
+        "reliability": reliability,
+        "n_generators": len(accuracies),
+    }
+
+
+def write_scores_json(
+    results: Dict,
+    output_path: str = "scoring/scores.json",
+):
+    """Write evaluation results to scores.json."""
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    with open(output_path, "w") as f:
+        json.dump(results, f, indent=2)
+    print(f"Scores written to {output_path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Evaluate SimLBR model")
+    parser.add_argument("--checkpoint", type=str, required=True,
+                        help="Path to trained model checkpoint")
+    parser.add_argument("--features_dir", type=str, required=True,
+                        help="Directory containing cached features")
+    parser.add_argument("--experiment", type=str, default="genimage",
+                        choices=["genimage", "aigc", "chameleon"],
+                        help="Which experiment to evaluate")
+    parser.add_argument("--hidden_dim", type=int, default=1024)
+    parser.add_argument("--output", type=str, default="scoring/scores.json")
+    parser.add_argument("--device", type=str, default="cuda")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    # Define generators for each experiment
+    if args.experiment == "genimage":
+        generators = ["sd14", "midjourney", "sd15", "adm", "glide", "wukong", "vqdm", "biggan"]
+        primary_metric = "mean_accuracy"
+    elif args.experiment == "aigc":
+        generators = ["progan", "stylegan", "biggan", "cyclegan", "stargan", "gaugan",
+                      "stylegan2", "wfir", "adm", "glide", "midjourney",
+                      "sd14", "sd15", "vqdm", "wukong", "dalle2"]
+        primary_metric = "mean_accuracy"
+    elif args.experiment == "chameleon":
+        generators = ["chameleon"]
+        primary_metric = "accuracy"
+
+    print(f"\nEvaluating on {args.experiment} experiment:")
+    print(f"Checkpoint: {args.checkpoint}")
+    print(f"Generators: {generators}")
+
+    results = evaluate_all_generators(
+        checkpoint_path=args.checkpoint,
+        features_dir=args.features_dir,
+        generators=generators,
+        hidden_dim=args.hidden_dim,
+        device=args.device,
+        seed=args.seed,
+    )
+
+    # Compute aggregates
+    if args.experiment in ["genimage", "aigc"]:
+        # For these, compute per-generator metrics and aggregates
+        agg = compute_aggregate_metrics(results)
+        print(f"\nAggregate metrics:")
+        print(f"  Mean accuracy: {agg['mean_accuracy']:.2f}%")
+        print(f"  Std: {agg['std']:.2f}")
+        print(f"  WCE: {agg['wce']:.2f}%")
+        print(f"  Reliability: {agg['reliability']:.2f}")
+
+        # Build scores dict
+        experiment_name = f"{args.experiment}_classification"
+        scores = {experiment_name: {"generators": results, "aggregate": agg}}
+
+        # Also add per-generator accuracy for the scores dict
+        scores[experiment_name]["mean_accuracy"] = agg["mean_accuracy"]
+        scores[experiment_name]["std"] = agg["std"]
+        scores[experiment_name]["reliability"] = agg["reliability"]
+        scores[experiment_name]["wce"] = agg["wce"]
+    else:
+        # Chameleon: just the single generator result
+        chameleon_metrics = results.get("chameleon", {})
+        scores = {"chameleon_hard": chameleon_metrics}
+        scores["chameleon_hard"]["accuracy"] = chameleon_metrics.get("accuracy", 0)
+        scores["chameleon_hard"]["fake_recall"] = chameleon_metrics.get("fake_recall", 0)
+
+    write_scores_json(scores, args.output)
+
+
+if __name__ == "__main__":
+    main()

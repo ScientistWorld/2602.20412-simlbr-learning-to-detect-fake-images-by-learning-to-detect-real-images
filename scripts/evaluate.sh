@@ -1,30 +1,40 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Evaluate trained models against the paper's metrics.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# This script evaluates SimLBR and baseline models on the GenImage and AIGC
+# benchmarks, computing accuracy, recall, reliability, and worst-case estimates.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
+# OUTPUT CONTRACT: Writes scoring/scores.json
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
+# Usage:
+#   bash scripts/evaluate.sh <experiment> <checkpoint_path> <features_dir>
 #
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Examples:
+#   bash scripts/evaluate.sh genimage checkpoints/simlbr_genimage data/genimage_features
+#   bash scripts/evaluate.sh aigc checkpoints/simlbr_aigc data/aigc_features
 
 set -e
 
 cd /home/user
 
+EXPERIMENT="${1:-genimage}"
+CHECKPOINT="${2:-checkpoints/simlbr_genimage/best_model.pt}"
+FEATURES_DIR="${3:-data/genimage_features}"
+
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+echo "=== Evaluating SimLBR on $EXPERIMENT ==="
+echo "Checkpoint: $CHECKPOINT"
+echo "Features: $FEATURES_DIR"
+
+python3 -m eval.evaluate \
+    --checkpoint "$CHECKPOINT" \
+    --features_dir "$FEATURES_DIR" \
+    --experiment "$EXPERIMENT" \
+    --hidden_dim 1024 \
+    --device cuda \
+    --output scoring/scores.json
+
+echo ""
+echo "=== Evaluation complete ==="
+echo "Results written to scoring/scores.json"

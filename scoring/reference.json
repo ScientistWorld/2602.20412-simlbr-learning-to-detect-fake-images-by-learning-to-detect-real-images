@@ -1,0 +1,73 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "description": "GenImage benchmark: Train on SD v1.4, test on 7 unseen generators. Core claim: LBR improves cross-generator generalization.",
+      "weight": 0.35,
+      "primary_metric": "mean_accuracy",
+      "metrics": {
+        "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "std": {"higher_is_better": false, "coefficient": -0.5},
+        "reliability": {"higher_is_better": true, "coefficient": 0.3},
+        "wce": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "cnndetector":   {"type": "baseline", "mean_accuracy": 64.21, "std": 22.63, "reliability": 0.62, "wce": 50.10},
+        "univfd":        {"type": "baseline", "mean_accuracy": 73.29, "std": 11.32, "reliability": 2.05, "wce": 55.20},
+        "patchcraft":    {"type": "baseline", "mean_accuracy": 82.30, "std": 6.56, "reliability": 4.29, "wce": 72.40},
+        "aide":          {"type": "baseline", "mean_accuracy": 86.88, "std": 12.33, "reliability": 2.99, "wce": 66.89},
+        "simlbr_no_lbr": {"type": "baseline", "mean_accuracy": 92.19, "std": 12.77, "reliability": 2.19, "wce": 59.65},
+        "simlbr":        {"type": "proposed", "mean_accuracy": 94.54, "std": 3.74, "reliability": 11.91, "wce": 88.00}
+      }
+    },
+    "chameleon_hard": {
+      "description": "Chameleon hard testset: curated perceptually deceptive AI-generated images. Core claim: LBR dramatically improves detection on hard samples.",
+      "weight": 0.40,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "fake_recall": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "cnndetector":   {"type": "baseline", "accuracy": 56.94, "fake_recall": 0.08},
+        "univfd":        {"type": "baseline", "accuracy": 57.22, "fake_recall": 3.18},
+        "dire":          {"type": "baseline", "accuracy": 58.19, "fake_recall": 3.25},
+        "patchcraft":    {"type": "baseline", "accuracy": 53.76, "fake_recall": 1.78},
+        "npr":           {"type": "baseline", "accuracy": 57.29, "fake_recall": 2.20},
+        "aide":          {"type": "baseline", "accuracy": 58.37, "fake_recall": 5.04},
+        "simlbr_no_lbr": {"type": "baseline", "accuracy": 59.65, "fake_recall": 7.24},
+        "simlbr":        {"type": "proposed", "accuracy": 84.33, "fake_recall": 75.80}
+      }
+    },
+    "aigc_classification": {
+      "description": "AIGC benchmark: Train on ProGAN, test on 15 unseen generators. Shows consistency and reliability across diverse generators.",
+      "weight": 0.25,
+      "primary_metric": "mean_accuracy",
+      "metrics": {
+        "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "std": {"higher_is_better": false, "coefficient": -0.5},
+        "reliability": {"higher_is_better": true, "coefficient": 0.3},
+        "wce": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "univfd":     {"type": "baseline", "mean_accuracy": 78.43, "std": 16.73, "reliability": 1.70, "wce": 50.75},
+        "dire":       {"type": "baseline", "mean_accuracy": 68.68, "std": 14.46, "reliability": 1.29, "wce": 49.74},
+        "patchcraft": {"type": "baseline", "mean_accuracy": 89.31, "std": 8.89, "reliability": 4.42, "wce": 70.17},
+        "aide":       {"type": "baseline", "mean_accuracy": 92.77, "std": 7.92, "reliability": 5.40, "wce": 73.25},
+        "simlbr":     {"type": "proposed", "mean_accuracy": 88.40, "std": 6.23, "reliability": 6.16, "wce": 75.54}
+      }
+    },
+    "ablation_lbr": {
+      "description": "Ablation: Impact of Latent Blending Regularization. Shows LBR is essential to the method's effectiveness.",
+      "weight": 0.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "fake_recall": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "dinov3_no_lbr": {"type": "ablation", "accuracy": 59.65, "fake_recall": 7.24},
+        "dinov3_lbr":    {"type": "ablation", "accuracy": 84.33, "fake_recall": 75.80}
+      }
+    }
+  }
+}

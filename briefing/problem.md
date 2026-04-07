@@ -1,17 +1,32 @@
-# Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+# Problem: Cross-Generator AI-Generated Image Detection
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can we build a fake image detector that generalizes across diverse generative models (GANs, diffusion models, autoregressive models) that were NOT seen during training?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Modern AI systems can generate photorealistic images indistinguishable from real photographs. This threatens information integrity, media authenticity, and public trust. While training a detector that works on one specific generator is easy, real-world deployment requires detectors that handle unknown future generators. Current state-of-the-art detectors overfit to training-generator artifacts and fail catastrophically on novel generators.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution must:
+1. **Generalize**: Maintain high accuracy on unseen generative models (not just the training generator)
+2. **Be consistent**: Perform stably across diverse generators, not just well on some and poorly on others
+3. **Be robust**: Handle hard-to-detect AI-generated images that pass basic visual inspection
+4. **Be efficient**: Train and inference should be computationally practical
+
+## Evaluation Protocol
+
+Detectors are evaluated on three benchmarks:
+- **GenImage**: Train on Stable Diffusion v1.4, test on 7 unseen generators
+- **AIGC**: Train on ProGAN, test on 15 unseen generators
+- **Chameleon**: Curated hard samples that passed human Turing Tests
+
+## Metrics
+
+- **Mean Accuracy**: Average accuracy across all test generators
+- **Standard Deviation**: Variance in accuracy across generators (lower = more consistent)
+- **Reliability Score**: (mean_acc - 50) / std — balances accuracy with stability
+- **Worst-Case Accuracy**: Minimum accuracy across all generators (robustness guarantee)
+- **Fake Recall**: Ability to correctly identify fake images (critical for safety)
