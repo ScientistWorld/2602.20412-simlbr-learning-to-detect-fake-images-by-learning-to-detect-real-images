@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Download GenImage dataset from HuggingFace, extract DINOv3 features, train SimLBR with LBR on GenImage, evaluate on all generators."
+notes: "Retry: transient registry failure. Download GenImage, extract DINOv3 features, train SimLBR, evaluate."

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-04-07] - method_runs
+- Improved run.sh: better HF cache configuration, more robust error handling, resumable feature caching
+- Updated scoring/EXPERIMENTS.md with experiment descriptions
+- Committed and pushed all changes
+- Resubmitted GPU job for full pipeline execution
+
 ### [2026-04-04] - method_runs
 - Read and analyzed the SimLBR paper thoroughly
 - Implemented the full SimLBR method:
