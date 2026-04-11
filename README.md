@@ -199,6 +199,10 @@ On Chameleon (train on ProGAN):
 
 </details>
 
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `method_runs` | **Status**: done
+- **GPU**: 0.0h
+
 
 ---
 
