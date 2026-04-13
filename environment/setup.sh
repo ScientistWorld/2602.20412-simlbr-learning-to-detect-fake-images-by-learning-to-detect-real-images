@@ -27,9 +27,11 @@ uv pip install --python .venv/bin/python --system \
     transformers datasets huggingface_hub
 
 # ONNX Runtime for DINOv3 feature extraction
-echo "Installing ONNX Runtime GPU..."
+# Using CPU version (onnxruntime) - much smaller than onnxruntime-gpu
+# and doesn't require matching CUDA version. Feature extraction is fast enough on CPU.
+echo "Installing ONNX Runtime..."
 uv pip install --python .venv/bin/python --system \
-    onnxruntime-gpu
+    onnxruntime
 
 # Data processing
 echo "Installing data processing packages..."
