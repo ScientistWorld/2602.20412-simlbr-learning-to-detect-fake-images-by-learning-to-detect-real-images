@@ -214,6 +214,5 @@ On Chameleon (train on ProGAN):
 
 **Current: none**
 
-## Progress Log
-
 ## Stop Justification
+- Completed at milestone `none`.
