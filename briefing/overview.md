@@ -15,3 +15,12 @@ This paper addresses the critical problem that fake image detectors overfit to t
 - **GenImage benchmark**: 94.54% mean accuracy (vs 86.88% AIDE), reliability score 11.91 (vs 2.99 AIDE)
 - **AIGC benchmark**: 88.40% mean accuracy with lowest std (6.23) and highest reliability (6.16) among all methods
 - **Ablation**: Without LBR, fake recall on Chameleon drops from 75.80% to 7.24%
+
+## Implementation Status
+
+- Pipeline built and ready for GPU job submission
+- ONNX DINOv3-ViT-Base model downloaded (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
+- ImageNet val set (~50K images) available locally for real image features
+- GenImage dataset accessible via jzousz/GenImage on HuggingFace
+- All scripts updated for new pipeline (venv, ONNX model, selective GenImage download)
+- Container definition configured for venv + onnxruntime-gpu

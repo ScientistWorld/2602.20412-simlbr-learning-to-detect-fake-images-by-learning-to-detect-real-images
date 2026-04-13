@@ -1,29 +1,39 @@
 #!/bin/bash
-# Install Python packages for SimLBR.
+# Install Python packages for SimLBR into /home/user/.venv
 #
-# Run by the system on the login node inside the container with a persistent overlay.
-# All pip installs go here, NOT in container.def.
+# Run by the system inside the container overlay.
+# This script uses uv (pre-installed) to install packages into a venv.
 
 set -e
 
-# Core ML packages (CUDA 12.1 compatible)
-uv pip install --system \
-    torch==2.3.0 \
-    torchvision==0.18.0 \
-    --index-url https://download.pytorch.org/whl/cu121
+cd /home/user
+
+# Create venv if it doesn't exist
+if [ ! -f .venv/bin/python ]; then
+    echo "Creating Python venv..."
+    python3 -m venv .venv
+fi
+
+export PATH="/home/user/.venv/bin:$PATH"
+
+# Core ML packages
+echo "Installing PyTorch..."
+uv pip install --python .venv/bin/python --system \
+    torch torchvision --index-url https://download.pytorch.org/whl/cu121
 
 # HuggingFace ecosystem
-uv pip install --system \
-    transformers==4.44.0 \
-    datasets==2.20.0 \
-    huggingface_hub==0.24.0
+echo "Installing transformers, datasets..."
+uv pip install --python .venv/bin/python --system \
+    transformers datasets huggingface_hub
+
+# ONNX Runtime for DINOv3 feature extraction
+echo "Installing ONNX Runtime GPU..."
+uv pip install --python .venv/bin/python --system \
+    onnxruntime-gpu
 
 # Data processing
-uv pip install --system \
-    Pillow==10.4.0 \
-    numpy==1.26.4 \
-    scipy==1.14.0
+echo "Installing data processing packages..."
+uv pip install --python .venv/bin/python --system \
+    Pillow numpy scipy tqdm
 
-# Progress bars
-uv pip install --system \
-    tqdm==4.66.5
+echo "Setup complete!"

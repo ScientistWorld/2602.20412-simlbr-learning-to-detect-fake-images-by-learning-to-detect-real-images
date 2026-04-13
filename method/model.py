@@ -1,7 +1,8 @@
 """
 MLP Classifier for SimLBR fake image detection.
 
-The classifier is a simple 2-layer MLP trained on DINOv3 features.
+The classifier is a simple 2-layer MLP trained on DINOv3 features (768-dim).
+Uses ONNX DINOv3-ViT-B/16 for feature extraction.
 """
 import torch
 import torch.nn as nn
@@ -12,12 +13,14 @@ class FakeImageDetector(nn.Module):
     2-layer MLP for fake image detection.
 
     Architecture:
-        Input -> Linear -> ReLU -> Dropout -> Linear -> Sigmoid
+        Input (768-dim) -> Linear -> ReLU -> Dropout -> Linear -> Sigmoid
+
+    The input dimension matches DINOv3-ViT-Base ONNX model output (768).
     """
 
     def __init__(
         self,
-        input_dim: int,
+        input_dim: int = 768,  # DINOv3-ViT-Base feature dim
         hidden_dim: int = 1024,
         dropout: float = 0.3,
     ):

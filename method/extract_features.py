@@ -1,146 +1,193 @@
 """
-DINOv3 feature extraction for SimLBR.
+DINOv3 feature extraction for SimLBR using ONNX Runtime.
 
-Extracts features from images using a pretrained DINOv3 model.
-Features are cached to disk for efficiency.
+Extracts features from images using the ONNX version of DINOv3-ViT-B/16.
+Uses mean pooling over patch tokens for the final feature representation.
 """
 import os
-import torch
 import numpy as np
-from pathlib import Path
-from typing import Optional, List, Tuple
+import onnxruntime as ort
+from PIL import Image
+from typing import Tuple, Optional
 from tqdm import tqdm
 
-from method.dataset import GenImageDataset, AIGCDataset, get_default_transform
+
+# DINOv3 ONNX model ID on HuggingFace
+DINOV3_MODEL_ID = "onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX"
 
 
-# DINOv3 model ID on HuggingFace
-DINOv3_MODEL_ID = "facebook/dinov3-base"
-
-
-def load_dinov3(device: str = "cuda") -> torch.nn.Module:
-    """Load pretrained DINOv3 model."""
-    try:
-        from transformers import AutoImageProcessor, AutoModel
-    except ImportError:
-        raise ImportError(
-            "transformers package required. Install with: pip install transformers"
-        )
-
-    processor = AutoImageProcessor.from_pretrained(DINOv3_MODEL_ID)
-    model = AutoModel.from_pretrained(DINOv3_MODEL_ID)
-    model = model.to(device)
-    model.eval()
-    return model, processor
-
-
-def extract_features_for_dataset(
-    dataset,
-    model,
-    processor,
+def load_dinov3_onnx(
+    cache_dir: str = "/home/user/shared/hf_cache",
     device: str = "cuda",
-    batch_size: int = 64,
-    desc: str = "Extracting features",
-) -> Tuple[np.ndarray, np.ndarray, List[str]]:
+) -> Tuple[ort.InferenceSession, str, str]:
     """
-    Extract DINOv3 features for all images in a dataset.
+    Load pretrained DINOv3 ONNX model.
 
     Returns:
-        features: (N, D) numpy array of features
-        labels: (N,) numpy array of labels
-        paths: list of image paths
+        session: ONNX Runtime inference session
+        input_name: name of the input tensor
+        output_name: name of the output tensor
     """
-    all_features = []
-    all_labels = []
-    all_paths = []
-
-    loader = torch.utils.data.DataLoader(
-        dataset, batch_size=batch_size, shuffle=False, num_workers=4, pin_memory=True
+    model_dir = os.path.join(
+        cache_dir,
+        f"models--{DINOV3_MODEL_ID.replace('/', '--')}/snapshots",
     )
 
-    with torch.no_grad():
-        for batch in tqdm(loader, desc=desc):
-            images, labels, paths = batch
-            images = images.to(device)
+    # Find the snapshot directory
+    snapshots = os.listdir(model_dir)
+    snapshot_dir = os.path.join(model_dir, snapshots[0], "onnx")
+    model_path = os.path.join(snapshot_dir, "model.onnx")
 
-            # Process through DINOv3
-            inputs = processor(images=images, return_tensors="pt")
-            inputs = {k: v.to(device) for k, v in inputs.items()}
-            outputs = model(**inputs)
+    # Determine ONNX Runtime providers
+    if device == "cuda" and "CUDAExecutionProvider" in ort.get_available_providers():
+        providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    else:
+        providers = ["CPUExecutionProvider"]
 
-            # Use CLS token or mean pooling
-            feat = outputs.last_hidden_state
-            # Mean pooling over spatial dimension
-            feat = feat.mean(dim=1)  # (B, D)
-            feat = feat.float().cpu().numpy()
+    session = ort.InferenceSession(model_path, providers=providers)
+    input_name = session.get_inputs()[0].name
+    output_name = session.get_outputs()[0].name
 
-            all_features.append(feat)
-            all_labels.append(labels.numpy())
-            all_paths.extend(paths)
-
-    features = np.concatenate(all_features, axis=0)
-    labels = np.concatenate(all_labels, axis=0)
-    return features, labels, all_paths
+    return session, input_name, output_name
 
 
-def extract_and_cache_features(
-    dataset_name: str,
-    dataset,
-    cache_dir: str,
-    device: str = "cuda",
-    batch_size: int = 64,
-    force: bool = False,
-) -> Tuple[np.ndarray, np.ndarray]:
+def preprocess_image(
+    image: Image.Image,
+    size: int = 224,
+    mean: Tuple[float, float, float] = (0.485, 0.456, 0.406),
+    std: Tuple[float, float, float] = (0.229, 0.224, 0.225),
+) -> np.ndarray:
     """
-    Extract features for a dataset and cache them to disk.
+    Preprocess a PIL image for DINOv3.
 
     Args:
-        dataset_name: Name for this dataset (e.g., 'genimage_train_sd14')
-        dataset: PyTorch dataset
-        cache_dir: Directory to save cached features
-        device: Device to use
-        batch_size: Batch size for extraction
-        force: Overwrite existing cache
+        image: PIL Image in RGB format
+        size: target image size (224 for DINOv3)
+        mean: ImageNet mean for normalization
+        std: ImageNet std for normalization
 
     Returns:
-        features: (N, D) numpy array
-        labels: (N,) numpy array
+        (3, H, W) numpy array of normalized pixels
     """
-    cache_dir = Path(cache_dir)
-    cache_dir.mkdir(parents=True, exist_ok=True)
+    # Resize: 256 for short edge (224 / 224 * 256 = 256)
+    w, h = image.size
+    if w < h:
+        new_w, new_h = int(size * w / h), size
+    else:
+        new_w, new_h = size, int(size * h / w)
+    image = image.resize((new_w, new_h), Image.BICUBIC)
 
-    feat_path = cache_dir / f"{dataset_name}_features.npy"
-    label_path = cache_dir / f"{dataset_name}_labels.npy"
+    # Center crop
+    left = (new_w - size) // 2
+    top = (new_h - size) // 2
+    image = image.crop((left, top, left + size, top + size))
 
-    if feat_path.exists() and label_path.exists() and not force:
-        print(f"Loading cached features from {feat_path}")
-        features = np.load(feat_path)
-        labels = np.load(label_path)
-        return features, labels
+    # To numpy, normalize
+    arr = np.array(image, dtype=np.float32) / 255.0
 
-    print(f"Extracting features for {dataset_name}...")
-    model, processor = load_dinov3(device)
+    # Normalize
+    mean_arr = np.array(mean, dtype=np.float32).reshape(1, 1, 3)
+    std_arr = np.array(std, dtype=np.float32).reshape(1, 1, 3)
+    arr = (arr - mean_arr) / std_arr
 
-    features, labels, _ = extract_features_for_dataset(
-        dataset, model, processor, device, batch_size,
-        desc=f"Features: {dataset_name}"
-    )
-
-    np.save(feat_path, features)
-    np.save(label_path, labels)
-    print(f"Cached features to {feat_path} ({features.shape})")
-
-    return features, labels
+    # HWC -> CHW
+    arr = arr.transpose(2, 0, 1)
+    return arr
 
 
-class FeatureDataset(torch.utils.data.TensorDataset):
-    """Dataset backed by pre-extracted features."""
+def extract_features_for_image_batch(
+    session: ort.InferenceSession,
+    input_name: str,
+    output_name: str,
+    images: np.ndarray,
+) -> np.ndarray:
+    """
+    Extract features for a batch of images.
 
-    def __init__(self, features: np.ndarray, labels: np.ndarray):
-        super().__init__(
-            torch.from_numpy(features).float(),
-            torch.from_numpy(labels).long(),
+    Args:
+        session: ONNX Runtime session
+        input_name: input tensor name
+        output_name: output tensor name
+        images: (B, 3, H, W) normalized image tensor
+
+    Returns:
+        (B, D) feature array, where D is 768 for ViT-Base
+    """
+    out = session.run([output_name], {input_name: images})[0]
+    # Mean pool over spatial dimension (excluding CLS/distill tokens)
+    # The ONNX output is (B, seq_len, D) where seq_len = (224/16)^2 + 5 = 201
+    feat = out.mean(axis=1)  # (B, D)
+    return feat
+
+
+class DinoV3ONNXExtractor:
+    """DINOv3 feature extractor using ONNX Runtime."""
+
+    def __init__(
+        self,
+        cache_dir: str = "/home/user/shared/hf_cache",
+        device: str = "cuda",
+        batch_size: int = 64,
+    ):
+        self.session, self.input_name, self.output_name = load_dinov3_onnx(
+            cache_dir, device
         )
+        self.batch_size = batch_size
+        self.device = device
 
-    def get_feature_dim(self) -> int:
-        return self.tensors[0].shape[1]
+    def extract(
+        self,
+        image_paths: list,
+        mean: Tuple[float, float, float] = (0.485, 0.456, 0.406),
+        std: Tuple[float, float, float] = (0.229, 0.224, 0.225),
+    ) -> Tuple[np.ndarray, np.ndarray, list]:
+        """
+        Extract features for a list of image paths.
+
+        Args:
+            image_paths: list of image file paths
+            mean: normalization mean
+            std: normalization std
+
+        Returns:
+            features: (N, D) numpy array
+            labels: (N,) numpy array (all zeros - override per-dataset)
+            paths: list of image paths
+        """
+        all_features = []
+        batch_imgs = []
+        batch_paths = []
+
+        for img_path in tqdm(image_paths, desc="Extracting features"):
+            try:
+                img = Image.open(img_path).convert("RGB")
+                arr = preprocess_image(img, mean=mean, std=std)
+                batch_imgs.append(arr)
+                batch_paths.append(img_path)
+            except Exception:
+                continue
+
+            if len(batch_imgs) == self.batch_size:
+                batch = np.stack(batch_imgs).astype(np.float32)
+                feats = extract_features_for_image_batch(
+                    self.session, self.input_name, self.output_name, batch
+                )
+                all_features.append(feats)
+                batch_imgs = []
+                batch_paths = []
+
+        # Handle remaining images
+        if batch_imgs:
+            batch = np.stack(batch_imgs).astype(np.float32)
+            feats = extract_features_for_image_batch(
+                self.session, self.input_name, self.output_name, batch
+            )
+            all_features.append(feats)
+
+        if all_features:
+            features = np.concatenate(all_features, axis=0)
+        else:
+            features = np.zeros((0, 768), dtype=np.float32)
+
+        labels = np.zeros(len(features), dtype=np.int64)
+        return features, labels, batch_paths
