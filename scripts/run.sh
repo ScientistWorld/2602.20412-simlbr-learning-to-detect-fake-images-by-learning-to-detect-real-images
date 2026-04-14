@@ -25,9 +25,30 @@ echo "SimLBR Reproduction Job"
 echo "Started: $(date)"
 echo "=============================================="
 
-# Configure Python environment - use absolute path since --cleanenv strips PATH
-export PATH="/home/user/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# Configure Python environment - use system Python, install packages at runtime
+# to avoid overlay venv shadowing issues
+export PATH="/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONUNBUFFERED=1
+export HF_HOME="/home/user/shared/hf_cache"
+export HF_DATASETS_CACHE="/home/user/shared/hf_cache/datasets"
+export HF_HUB_CACHE="/home/user/shared/hf_cache/hub"
+export TRANSFORMERS_CACHE="/home/user/shared/hf_cache/transformers"
+export LD_LIBRARY_PATH="/usr/local/cuda/lib64:$LD_LIBRARY_PATH"
+
+echo "Python: $(which python3)"
+echo "Python version: $(python3 --version)"
+
+# Install required packages to system Python if missing
+echo "Checking/installing Python packages..."
+python3 -c "import torch" 2>/dev/null && echo "torch: OK" || python3 -m pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cu121
+python3 -c "import onnxruntime" 2>/dev/null && echo "onnxruntime: OK" || python3 -m pip install --quiet onnxruntime
+python3 -c "import transformers" 2>/dev/null && echo "transformers: OK" || python3 -m pip install --quiet transformers datasets huggingface_hub
+python3 -c "import tqdm" 2>/dev/null && echo "tqdm: OK" || python3 -m pip install --quiet Pillow numpy scipy tqdm
+
+echo "PyTorch: $(python3 -c 'import torch; print(torch.__version__)')"
+echo "CUDA available: $(python3 -c 'import torch; print(torch.cuda.is_available())')"
+echo "ONNX Runtime: $(python3 -c 'import onnxruntime as ort; print(ort.__version__)')"
+echo "ONNX providers: $(python3 -c 'import onnxruntime as ort; print(ort.get_available_providers())')"
 export HF_HOME="/home/user/shared/hf_cache"
 export HF_DATASETS_CACHE="/home/user/shared/hf_cache/datasets"
 export HF_HUB_CACHE="/home/user/shared/hf_cache/hub"
