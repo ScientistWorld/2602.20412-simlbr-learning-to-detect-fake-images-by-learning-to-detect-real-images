@@ -1,8 +1,6 @@
 #!/bin/bash
-# Install Python packages for SimLBR into /home/user/.venv
-#
-# Run by the system inside the container overlay.
-# This script uses uv (pre-installed) to install packages into a venv.
+# Minimal setup script - just create venv, packages installed at job runtime
+# This runs during overlay build. Package installation happens in run.sh.
 
 set -e
 
@@ -16,26 +14,8 @@ fi
 
 export PATH="/home/user/.venv/bin:$PATH"
 
-# Core ML packages
-echo "Installing PyTorch..."
-uv pip install --python .venv/bin/python --system \
-    torch torchvision --index-url https://download.pytorch.org/whl/cu121
-
-# HuggingFace ecosystem
-echo "Installing transformers, datasets..."
-uv pip install --python .venv/bin/python --system \
-    transformers datasets huggingface_hub
-
-# ONNX Runtime for DINOv3 feature extraction
-# Using CPU version (onnxruntime) - much smaller than onnxruntime-gpu
-# and doesn't require matching CUDA version. Feature extraction is fast enough on CPU.
-echo "Installing ONNX Runtime..."
-uv pip install --python .venv/bin/python --system \
-    onnxruntime
-
-# Data processing
-echo "Installing data processing packages..."
-uv pip install --python .venv/bin/python --system \
-    Pillow numpy scipy tqdm
+# Only install a small bootstrap - full packages installed in run.sh at runtime
+echo "Installing minimal bootstrap packages..."
+uv pip install --python .venv/bin/python --system Pillow numpy tqdm scipy
 
 echo "Setup complete!"

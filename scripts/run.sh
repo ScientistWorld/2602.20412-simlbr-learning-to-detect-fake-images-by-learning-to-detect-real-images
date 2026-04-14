@@ -25,8 +25,8 @@ echo "SimLBR Reproduction Job"
 echo "Started: $(date)"
 echo "=============================================="
 
-# Configure Python environment
-export PATH="/home/user/.venv/bin:$PATH"
+# Configure Python environment - use absolute path since --cleanenv strips PATH
+export PATH="/home/user/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONUNBUFFERED=1
 export HF_HOME="/home/user/shared/hf_cache"
 export HF_DATASETS_CACHE="/home/user/shared/hf_cache/datasets"
