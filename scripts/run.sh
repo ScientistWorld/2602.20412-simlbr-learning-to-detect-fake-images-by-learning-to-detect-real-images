@@ -25,9 +25,9 @@ echo "SimLBR Reproduction Job"
 echo "Started: $(date)"
 echo "=============================================="
 
-# Configure Python environment - use system Python, install packages at runtime
-# to avoid overlay venv shadowing issues
-export PATH="/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# Configure Python environment - use Python 3.12 at /usr/bin/python3.12
+# which is outside the /home/user overlay shadow area
+export PATH="/usr/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONUNBUFFERED=1
 export HF_HOME="/home/user/shared/hf_cache"
 export HF_DATASETS_CACHE="/home/user/shared/hf_cache/datasets"
@@ -35,20 +35,54 @@ export HF_HUB_CACHE="/home/user/shared/hf_cache/hub"
 export TRANSFORMERS_CACHE="/home/user/shared/hf_cache/transformers"
 export LD_LIBRARY_PATH="/usr/local/cuda/lib64:$LD_LIBRARY_PATH"
 
-echo "Python: $(which python3)"
-echo "Python version: $(python3 --version)"
+# Use pip cache on GPFS to avoid re-downloading
+export PIP_CACHE_DIR="/home/user/shared/hf_cache/pip_cache"
+mkdir -p "$PIP_CACHE_DIR"
 
-# Install required packages to system Python if missing
-echo "Checking/installing Python packages..."
-python3 -c "import torch" 2>/dev/null && echo "torch: OK" || python3 -m pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cu121
-python3 -c "import onnxruntime" 2>/dev/null && echo "onnxruntime: OK" || python3 -m pip install --quiet onnxruntime
-python3 -c "import transformers" 2>/dev/null && echo "transformers: OK" || python3 -m pip install --quiet transformers datasets huggingface_hub
-python3 -c "import tqdm" 2>/dev/null && echo "tqdm: OK" || python3 -m pip install --quiet Pillow numpy scipy tqdm
+PYTHON=/usr/bin/python3.12
+echo "Python: $PYTHON"
+echo "Python version: $($PYTHON --version)"
 
-echo "PyTorch: $(python3 -c 'import torch; print(torch.__version__)')"
-echo "CUDA available: $(python3 -c 'import torch; print(torch.cuda.is_available())')"
-echo "ONNX Runtime: $(python3 -c 'import onnxruntime as ort; print(ort.__version__)')"
-echo "ONNX providers: $(python3 -c 'import onnxruntime as ort; print(ort.get_available_providers())')"
+# Check if packages are already installed
+if $PYTHON -c "import torch" 2>/dev/null; then
+    echo "torch: already installed"
+else
+    echo "Installing torch and torchvision (CPU)..."
+    # Use pip cache on GPFS to avoid re-downloading
+    export PIP_CACHE_DIR="/home/user/shared/hf_cache/pip_cache"
+    mkdir -p "$PIP_CACHE_DIR"
+    # Try PyPI first (CPU-only manylinux wheel)
+    $PYTHON -m pip install --break-system-packages -q --cache-dir "$PIP_CACHE_DIR" torch torchvision 2>/dev/null && echo "torch from PyPI: OK" || {
+        echo "PyPI failed, trying PyTorch index..."
+        $PYTHON -m pip install --break-system-packages -q --cache-dir "$PIP_CACHE_DIR" torch torchvision --index-url https://download.pytorch.org/whl/cu121
+    }
+fi
+
+if $PYTHON -c "import onnxruntime" 2>/dev/null; then
+    echo "onnxruntime: already installed"
+else
+    echo "Installing onnxruntime..."
+    $PYTHON -m pip install --break-system-packages -q --cache-dir "$PIP_CACHE_DIR" onnxruntime
+fi
+
+if $PYTHON -c "import transformers" 2>/dev/null; then
+    echo "transformers/datasets: already installed"
+else
+    echo "Installing transformers, datasets, huggingface_hub..."
+    $PYTHON -m pip install --break-system-packages -q --cache-dir "$PIP_CACHE_DIR" transformers datasets huggingface_hub
+fi
+
+if $PYTHON -c "import tqdm" 2>/dev/null; then
+    echo "tqdm/Pillow/numpy: already installed"
+else
+    echo "Installing Pillow, numpy, scipy, tqdm..."
+    $PYTHON -m pip install --break-system-packages -q --cache-dir "$PIP_CACHE_DIR" Pillow numpy scipy tqdm
+fi
+
+echo "PyTorch: $($PYTHON -c 'import torch; print(torch.__version__)')"
+echo "CUDA available: $($PYTHON -c 'import torch; print(torch.cuda.is_available())')"
+echo "ONNX Runtime: $($PYTHON -c 'import onnxruntime as ort; print(ort.__version__)')"
+echo "ONNX providers: $($PYTHON -c 'import onnxruntime as ort; print(ort.get_available_providers())')"
 export HF_HOME="/home/user/shared/hf_cache"
 export HF_DATASETS_CACHE="/home/user/shared/hf_cache/datasets"
 export HF_HUB_CACHE="/home/user/shared/hf_cache/hub"
