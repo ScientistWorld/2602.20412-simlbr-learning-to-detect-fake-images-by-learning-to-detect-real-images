@@ -6,5 +6,5 @@ set -e
 uv pip install --system \
     torch torchvision \
     numpy pillow tqdm scipy \
-    onnxruntime \
+    onnxruntime-gpu nvidia-cudnn-cu12 \
     huggingface_hub

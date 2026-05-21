@@ -31,6 +31,12 @@ def load_dinov3_onnx(
     if cache_dir is None:
         cache_dir = os.environ.get("HF_HOME", "/home/user/data/downloads/hf_cache")
 
+    if device == "cuda" and hasattr(ort, "preload_dlls"):
+        try:
+            ort.preload_dlls()
+        except Exception as exc:
+            print(f"ONNX Runtime CUDA preload failed, provider selection will decide fallback: {exc}")
+
     model_dir = os.path.join(
         cache_dir,
         f"models--{DINOV3_MODEL_ID.replace('/', '--')}/snapshots",
@@ -158,6 +164,7 @@ class DinoV3ONNXExtractor:
             paths: list of image paths
         """
         all_features = []
+        all_paths = []
         batch_imgs = []
         batch_paths = []
 
@@ -176,6 +183,7 @@ class DinoV3ONNXExtractor:
                     self.session, self.input_name, self.output_name, batch
                 )
                 all_features.append(feats)
+                all_paths.extend(batch_paths)
                 batch_imgs = []
                 batch_paths = []
 
@@ -186,6 +194,7 @@ class DinoV3ONNXExtractor:
                 self.session, self.input_name, self.output_name, batch
             )
             all_features.append(feats)
+            all_paths.extend(batch_paths)
 
         if all_features:
             features = np.concatenate(all_features, axis=0)
@@ -193,4 +202,4 @@ class DinoV3ONNXExtractor:
             features = np.zeros((0, 768), dtype=np.float32)
 
         labels = np.zeros(len(features), dtype=np.int64)
-        return features, labels, batch_paths
+        return features, labels, all_paths

@@ -25,6 +25,12 @@ import onnxruntime as ort
 import torch
 print("Python environment OK")
 print("Torch:", torch.__version__, "CUDA:", torch.cuda.is_available())
+if hasattr(ort, "preload_dlls"):
+    try:
+        ort.preload_dlls()
+        print("ONNX Runtime CUDA DLL preload: OK")
+    except Exception as exc:
+        print("ONNX Runtime CUDA DLL preload failed:", exc)
 print("ONNX Runtime:", ort.__version__, "providers:", ort.get_available_providers())
 PY
 

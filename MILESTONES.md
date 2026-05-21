@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-21 23:56] - none
+- Reviewed failed job `b1efb858-4e1`; it failed during GenImage split ZIP extraction before feature extraction or training.
+- Replaced selected-member extraction with `7z` support for true split ZIP archives and added `p7zip-full` to the container.
+- Switched the environment from CPU ONNX Runtime to GPU ONNX Runtime with cuDNN packaging and reduced the first bounded run to 500 real/fake samples per generator for the one-hour job window.
+- No milestone advance yet because the paper method has not completed end-to-end after the fix.
+
 ### [2026-05-21 23:50] - none
 - Repaired the SimLBR pipeline for a fresh compute submission.
 - Fixed LBR training to include clean real, clean fake, and blended fake-labeled latent samples.

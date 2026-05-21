@@ -32,7 +32,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Awaiting GPU job results
+- Resubmitting after fixing split ZIP extraction and GPU ONNX Runtime packaging
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -42,9 +42,10 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Original GenImage/GenImage HuggingFace dataset unavailable (401 Unauthorized)
 - DINOv3 gated models (facebook/dinov3-base, facebook/dinov3-vitb16-pretrain-lvd1689m) also require authentication
 - Used ONNX community version of DINOv3-ViT-Base (publicly accessible, 768-dim features)
-- /usr/lib FUSE mount at 100% capacity prevented writing to system Python site-packages
-- Created Python venv at /home/user/.venv to isolate packages
-- onnxruntime-gpu has cuDNN version mismatch (CUDA 12.5 needed vs 12.1 provided) - will use CPU fallback
+- First compute job (`b1efb858-4e1`) failed before training because Info-ZIP cannot extract selected files from GenImage true split ZIP volumes
+- Fixed split archive extraction by adding `p7zip-full` to the container and using `7z` for selected image members
+- Switched dependency from CPU `onnxruntime` to GPU `onnxruntime-gpu` plus `nvidia-cudnn-cu12`; the extractor preloads CUDA DLLs when available and falls back by provider selection
+- Package installation is isolated in the scheduler-managed overlay through `environment/setup.sh`; no runtime pip installs are used in job scripts
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
@@ -64,5 +65,5 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Scale
 - Using subset of generators (SD v1.4 for training, BigGAN + Midjourney for testing)
-- First submitted run uses 2,000 real and 2,000 fake images per generator to keep CPU ONNX feature extraction bounded
+- Current resubmitted run uses 500 real and 500 fake images per generator to fit the one-hour job window while exercising the same SimLBR algorithm and ablation
 - 768-dim features (ViT-Base vs paper's exact model)

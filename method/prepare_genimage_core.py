@@ -8,11 +8,9 @@ frozen DINOv3 ONNX features, and writes the artifact names consumed by
 """
 
 import argparse
-import os
 import random
 import shutil
 import subprocess
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -48,11 +46,6 @@ def ensure_extracted(downloads_dir: Path, extracted_dir: Path, generator: str, m
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    temp_dir = extracted_dir / f"_{generator}_tmp"
-    if temp_dir.exists():
-        shutil.rmtree(temp_dir)
-    temp_dir.mkdir(parents=True, exist_ok=True)
-
     print(f"{generator}: extracting up to {max_images} images from {zip_path.name}")
     listing = subprocess.check_output(["unzip", "-Z1", str(zip_path)], text=True)
     members = [
@@ -62,13 +55,35 @@ def ensure_extracted(downloads_dir: Path, extracted_dir: Path, generator: str, m
     if not members:
         raise RuntimeError(f"No image members found in {zip_path}")
 
-    chunk_size = 500
+    extractor_cmd = shutil.which("7z")
+    if extractor_cmd is None:
+        split_parts = list(downloads_dir.glob(f"{archive_base}.z[0-9][0-9]"))
+        if split_parts:
+            raise RuntimeError(
+                "GenImage uses split ZIP volumes. Install p7zip-full in the container "
+                "so selected members can be extracted without concatenating full archives."
+            )
+
+    chunk_size = 200
     for i in tqdm(range(0, len(members), chunk_size), desc=f"extract {generator}"):
         chunk = members[i : i + chunk_size]
-        cmd = ["unzip", "-qq", "-j", "-n", str(zip_path), *chunk, "-d", str(out_dir)]
+        if extractor_cmd:
+            # 7z understands true split ZIP volumes (.z01, .z02, ..., .zip);
+            # Info-ZIP can list them but fails when extracting selected files.
+            cmd = [
+                extractor_cmd,
+                "e",
+                "-bd",
+                "-y",
+                "-aos",
+                f"-o{out_dir}",
+                str(zip_path),
+                *chunk,
+            ]
+        else:
+            cmd = ["unzip", "-qq", "-j", "-n", str(zip_path), *chunk, "-d", str(out_dir)]
         subprocess.run(cmd, check=True)
 
-    shutil.rmtree(temp_dir, ignore_errors=True)
     return out_dir
 
 
