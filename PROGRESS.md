@@ -2,27 +2,28 @@
 
 ## What Works
 
-- Full SimLBR method implementation with Latent Blending Regularization
+- SimLBR method implementation with Latent Blending Regularization
 - ONNX DINOv3-ViT-Base feature extraction (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
 - MLP classifier (2-layer, hidden_dim=1024, dropout=0.3)
-- LBR with α ~ Uniform(0.5, 0.8) exactly as described in the paper
+- LBR with α ~ Uniform(0.5, 0.8), with clean real, clean fake, and blended fake-labeled latent samples in each epoch
 - BCEWithLogitsLoss training with Adam (lr=1e-4, weight_decay=1e-2)
 - Evaluation pipeline computing: accuracy, fake recall, real recall, std, reliability, WCE
 - Per-generator and aggregate metrics
 - GenImage dataset identified at jzousz/GenImage (HuggingFace, zip-split format)
 - ImageNet val set (~50K images) available locally as real images
 - ONNX DINOv3 model downloaded and verified working (~500MB)
-- Full scoring infrastructure (reference.json, scores.json)
+- Full scoring infrastructure (`reference.json`; `scores.json` will be written by the submitted job)
 - All briefing documentation updated
+- `python validate.py --compare` passes before submission
 
 ## Results
 
-Pending GPU job execution. The pipeline will:
-1. Download GenImage fake images subset (SD v1.4 + test generators)
+Pending GPU job execution. The submitted core-claim pipeline will:
+1. Extract a bounded subset of GenImage fake images for SD v1.4, BigGAN, and Midjourney from already downloaded archives
 2. Extract ONNX DINOv3 features for real and fake images
 3. Train SimLBR with LBR on SD v1.4 fake images
-4. Evaluate on all test generators
-5. Write scores.json
+4. Train the no-LBR MLP ablation on the same features
+5. Evaluate both artifacts and write `scoring/scores.json`
 
 Target metrics from paper (GenImage, SD v1.4 training):
 - Mean accuracy: 94.54% (vs AIDE 86.88%)
@@ -34,7 +35,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Awaiting GPU job results
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
-- Baseline (no LBR) ablation not yet run
+- Full 7-generator GenImage matrix not yet run
 
 ## Issues Encountered
 
@@ -44,6 +45,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - /usr/lib FUSE mount at 100% capacity prevented writing to system Python site-packages
 - Created Python venv at /home/user/.venv to isolate packages
 - onnxruntime-gpu has cuDNN version mismatch (CUDA 12.5 needed vs 12.1 provided) - will use CPU fallback
+- Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
+- Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
 ## Deviations from Paper
 
@@ -55,6 +58,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Data
 - Real images: ImageNet val set (~50K images, local storage) instead of GenImage real set
+- Fresh-clone fallback real images come from Imagenette if ImageNet is unavailable
 - GenImage fake images: jzousz/GenImage instead of original GenImage/GenImage (unavailable)
 - Selective download of generators (subset) due to storage and time constraints
 

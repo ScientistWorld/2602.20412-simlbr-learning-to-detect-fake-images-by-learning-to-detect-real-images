@@ -15,14 +15,20 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from method.model import FakeImageDetector
+class FakeImageDetector(nn.Module):
+    """Evaluation-side copy of the artifact format expected from a detector."""
 
+    def __init__(self, input_dim: int = 768, hidden_dim: int = 1024, dropout: float = 0.3):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim),
+            nn.ReLU(inplace=True),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_dim, 1),
+        )
 
-def set_seed(seed: int = 42):
-    import random
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.net(x).squeeze(-1)
 
 
 def evaluate_model_on_features(
@@ -96,7 +102,6 @@ def evaluate_all_generators(
     generators: List[str],
     hidden_dim: int = 1024,
     device: str = "cuda",
-    seed: int = 42,
 ) -> Dict[str, Dict[str, float]]:
     """
     Evaluate a model across all test generators.
@@ -107,13 +112,9 @@ def evaluate_all_generators(
         generators: List of generator names to evaluate
         hidden_dim: Hidden dimension of the MLP
         device: Device to use
-        seed: Random seed
-
     Returns:
         Dict mapping generator name -> metrics dict
     """
-    set_seed(seed)
-
     # Load a sample feature to get the dimension
     sample_path = Path(features_dir)
     sample_files = list(sample_path.glob("*_features.npy"))
@@ -189,8 +190,8 @@ def write_scores_json(
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate SimLBR model")
-    parser.add_argument("--checkpoint", type=str, required=True,
-                        help="Path to trained model checkpoint")
+    parser.add_argument("--checkpoint", type=str, action="append", required=True,
+                        help="Method artifact checkpoint. Use NAME=PATH or PATH.")
     parser.add_argument("--features_dir", type=str, required=True,
                         help="Directory containing cached features")
     parser.add_argument("--experiment", type=str, default="genimage",
@@ -199,7 +200,6 @@ def main():
     parser.add_argument("--hidden_dim", type=int, default=1024)
     parser.add_argument("--output", type=str, default="scoring/scores.json")
     parser.add_argument("--device", type=str, default="cuda")
-    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
     # Define generators for each experiment
@@ -219,40 +219,52 @@ def main():
     print(f"Checkpoint: {args.checkpoint}")
     print(f"Generators: {generators}")
 
-    results = evaluate_all_generators(
-        checkpoint_path=args.checkpoint,
-        features_dir=args.features_dir,
-        generators=generators,
-        hidden_dim=args.hidden_dim,
-        device=args.device,
-        seed=args.seed,
-    )
+    all_method_scores = {}
+    detailed = {}
+    for item in args.checkpoint:
+        if "=" in item:
+            method_name, checkpoint = item.split("=", 1)
+        else:
+            method_name, checkpoint = "simlbr", item
 
-    # Compute aggregates
-    if args.experiment in ["genimage", "aigc"]:
-        # For these, compute per-generator metrics and aggregates
-        agg = compute_aggregate_metrics(results)
-        print(f"\nAggregate metrics:")
-        print(f"  Mean accuracy: {agg['mean_accuracy']:.2f}%")
-        print(f"  Std: {agg['std']:.2f}")
-        print(f"  WCE: {agg['wce']:.2f}%")
-        print(f"  Reliability: {agg['reliability']:.2f}")
+        results = evaluate_all_generators(
+            checkpoint_path=checkpoint,
+            features_dir=args.features_dir,
+            generators=generators,
+            hidden_dim=args.hidden_dim,
+            device=args.device,
+        )
+        detailed[method_name] = results
 
-        # Build scores dict
-        experiment_name = f"{args.experiment}_classification"
-        scores = {experiment_name: {"generators": results, "aggregate": agg}}
+        if args.experiment in ["genimage", "aigc"]:
+            agg = compute_aggregate_metrics(results)
+            print(f"\n{method_name} aggregate metrics:")
+            print(f"  Mean accuracy: {agg['mean_accuracy']:.2f}%")
+            print(f"  Std: {agg['std']:.2f}")
+            print(f"  WCE: {agg['wce']:.2f}%")
+            print(f"  Reliability: {agg['reliability']:.2f}")
+            all_method_scores[method_name] = {
+                "mean_accuracy": agg["mean_accuracy"],
+                "std": agg["std"],
+                "reliability": agg["reliability"],
+                "wce": agg["wce"],
+            }
+        else:
+            chameleon_metrics = results.get("chameleon", {})
+            all_method_scores[method_name] = {
+                "accuracy": chameleon_metrics.get("accuracy", 0),
+                "fake_recall": chameleon_metrics.get("fake_recall", 0),
+            }
 
-        # Also add per-generator accuracy for the scores dict
-        scores[experiment_name]["mean_accuracy"] = agg["mean_accuracy"]
-        scores[experiment_name]["std"] = agg["std"]
-        scores[experiment_name]["reliability"] = agg["reliability"]
-        scores[experiment_name]["wce"] = agg["wce"]
-    else:
-        # Chameleon: just the single generator result
-        chameleon_metrics = results.get("chameleon", {})
-        scores = {"chameleon_hard": chameleon_metrics}
-        scores["chameleon_hard"]["accuracy"] = chameleon_metrics.get("accuracy", 0)
-        scores["chameleon_hard"]["fake_recall"] = chameleon_metrics.get("fake_recall", 0)
+    experiment_name = f"{args.experiment}_classification" if args.experiment in ["genimage", "aigc"] else "chameleon_hard"
+    scores = {
+        "experiments": {
+            experiment_name: {
+                "results": all_method_scores,
+                "details": detailed,
+            }
+        }
+    }
 
     write_scores_json(scores, args.output)
 

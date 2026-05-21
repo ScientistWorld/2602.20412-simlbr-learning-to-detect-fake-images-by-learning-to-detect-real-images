@@ -1,8 +1,15 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: none**
 
 ## Progress Log
+
+### [2026-05-21 23:50] - none
+- Repaired the SimLBR pipeline for a fresh compute submission.
+- Fixed LBR training to include clean real, clean fake, and blended fake-labeled latent samples.
+- Moved Python dependencies into `environment/setup.sh`, removed runtime pip installs from the job script, and fixed eval/method separation.
+- Prepared a bounded GenImage core-claim run: train on SD v1.4, evaluate on SD v1.4, BigGAN, and Midjourney, with a no-LBR ablation.
+- Lightweight validation passes; GPU job is needed before claiming `method_runs`.
 
 ### [2026-04-13 21:55] - method_runs
 - Built complete pipeline using ONNX DINOv3-ViT-Base (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
@@ -24,4 +31,4 @@
 - This forces model to learn tight boundary around real image distribution
 
 ## Stop Justification
-None - actively working on reproduction.
+- Not stopped; submitting a compute job to validate the repaired pipeline.

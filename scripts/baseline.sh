@@ -21,7 +21,7 @@ if [ "$EXPERIMENT" = "genimage" ]; then
 
     echo "Training baseline MLP (no LBR) on GenImage..."
     python3 -m method.train_baseline \
-        --real_features "$FEATURES_DIR/real_real_features.npy" \
+        --real_features "$FEATURES_DIR/sd14_real_features.npy" \
         --fake_features "$FEATURES_DIR/sd14_fake_features.npy" \
         --output "$OUTPUT_DIR" \
         --hidden_dim 1024 \
@@ -35,7 +35,7 @@ if [ "$EXPERIMENT" = "genimage" ]; then
 
     echo "Evaluating baseline on GenImage..."
     python3 -m eval.evaluate \
-        --checkpoint "$OUTPUT_DIR/best_model.pt" \
+        --checkpoint "simlbr_no_lbr=$OUTPUT_DIR/best_model.pt" \
         --features_dir "$FEATURES_DIR" \
         --experiment genimage \
         --hidden_dim 1024 \

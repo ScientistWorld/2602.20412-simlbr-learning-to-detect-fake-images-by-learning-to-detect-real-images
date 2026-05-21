@@ -1,50 +1,33 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: genimage_classification
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether a detector trained with one fake-image source remains accurate on unseen generators.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric**: `mean_accuracy` (higher is better)
+- **Constraint metrics**: `std` (lower is better), `reliability` (higher is better), `wce` (higher is better)
+- **Run**: `bash scripts/evaluate.sh genimage data/genimage_features simlbr=checkpoints/simlbr_genimage/best_model.pt`
 
-Three kinds of targets:
+## Primary: chameleon_hard
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether a detector handles perceptually hard fake images without collapsing to classifying fakes as real.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric**: `accuracy` (higher is better)
+- **Constraint metric**: `fake_recall` (higher is better)
+- **Run**: requires Chameleon-compatible feature artifacts, then `bash scripts/evaluate.sh chameleon <features_dir> <name>=<checkpoint>`
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Primary: aigc_classification
 
-Example for a steganography paper:
+Tests cross-generator consistency when training on ProGAN and evaluating on a broad mix of GAN and diffusion generators.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+- **Metric**: `mean_accuracy` (higher is better)
+- **Constraint metrics**: `std` (lower is better), `reliability` (higher is better), `wce` (higher is better)
+- **Run**: requires AIGC-compatible feature artifacts, then `bash scripts/evaluate.sh aigc <features_dir> <name>=<checkpoint>`
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
+## Ablation: ablation_lbr
 
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
+Tests whether latent blending regularization, rather than only the frozen embedding and MLP, accounts for the robustness gain.
 
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric**: `accuracy` (higher is better)
+- **Constraint metric**: `fake_recall` (higher is better)
+- **Run**: compare `simlbr` against `simlbr_no_lbr` artifacts with the same evaluator.

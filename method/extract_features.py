@@ -17,7 +17,7 @@ DINOV3_MODEL_ID = "onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX"
 
 
 def load_dinov3_onnx(
-    cache_dir: str = "/home/user/shared/hf_cache",
+    cache_dir: str = None,
     device: str = "cuda",
 ) -> Tuple[ort.InferenceSession, str, str]:
     """
@@ -28,6 +28,9 @@ def load_dinov3_onnx(
         input_name: name of the input tensor
         output_name: name of the output tensor
     """
+    if cache_dir is None:
+        cache_dir = os.environ.get("HF_HOME", "/home/user/data/downloads/hf_cache")
+
     model_dir = os.path.join(
         cache_dir,
         f"models--{DINOV3_MODEL_ID.replace('/', '--')}/snapshots",
@@ -125,7 +128,7 @@ class DinoV3ONNXExtractor:
 
     def __init__(
         self,
-        cache_dir: str = "/home/user/shared/hf_cache",
+        cache_dir: str = None,
         device: str = "cuda",
         batch_size: int = 64,
     ):

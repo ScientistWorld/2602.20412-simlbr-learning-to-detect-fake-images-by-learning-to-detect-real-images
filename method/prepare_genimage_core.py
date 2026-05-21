@@ -1,0 +1,136 @@
+"""Prepare a bounded GenImage feature cache for the SimLBR core claim.
+
+This module runs on compute nodes after `scripts/download.sh` has populated
+`data/genimage/downloads` and the shared HuggingFace cache. It extracts a
+limited number of images from the already-downloaded split archives, computes
+frozen DINOv3 ONNX features, and writes the artifact names consumed by
+`scripts/method.sh` and `scripts/evaluate.sh`.
+"""
+
+import argparse
+import os
+import random
+import shutil
+import subprocess
+import zipfile
+from pathlib import Path
+
+import numpy as np
+from tqdm import tqdm
+
+from method.extract_features import DinoV3ONNXExtractor
+
+
+GENERATOR_ARCHIVES = {
+    "sd14": "stable_diffusion_v_1_4_imagenet_ai_0419_sdv4",
+    "biggan": "BigGAN_imagenet_ai_0419_biggan",
+    "midjourney": "Midjourney_imagenet_midjourney",
+}
+
+
+def image_files(root: Path):
+    suffixes = {".jpg", ".jpeg", ".png", ".webp", ".JPEG"}
+    return sorted(p for p in root.rglob("*") if p.suffix in suffixes)
+
+
+def ensure_extracted(downloads_dir: Path, extracted_dir: Path, generator: str, max_images: int) -> Path:
+    out_dir = extracted_dir / generator
+    existing = image_files(out_dir) if out_dir.exists() else []
+    if len(existing) >= max_images:
+        print(f"{generator}: using existing extraction ({len(existing)} images)")
+        return out_dir
+
+    archive_base = GENERATOR_ARCHIVES[generator]
+    zip_path = downloads_dir / f"{archive_base}.zip"
+    if not zip_path.exists():
+        raise FileNotFoundError(
+            f"Missing merged archive {zip_path}. Run scripts/download.sh first."
+        )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    temp_dir = extracted_dir / f"_{generator}_tmp"
+    if temp_dir.exists():
+        shutil.rmtree(temp_dir)
+    temp_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"{generator}: extracting up to {max_images} images from {zip_path.name}")
+    listing = subprocess.check_output(["unzip", "-Z1", str(zip_path)], text=True)
+    members = [
+        m for m in listing.splitlines()
+        if Path(m).suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+    ][:max_images]
+    if not members:
+        raise RuntimeError(f"No image members found in {zip_path}")
+
+    chunk_size = 500
+    for i in tqdm(range(0, len(members), chunk_size), desc=f"extract {generator}"):
+        chunk = members[i : i + chunk_size]
+        cmd = ["unzip", "-qq", "-j", "-n", str(zip_path), *chunk, "-d", str(out_dir)]
+        subprocess.run(cmd, check=True)
+
+    shutil.rmtree(temp_dir, ignore_errors=True)
+    return out_dir
+
+
+def select_images(root: Path, limit: int, seed: int):
+    paths = image_files(root)
+    if not paths:
+        raise FileNotFoundError(f"No images found under {root}")
+    if len(paths) > limit:
+        rng = random.Random(seed)
+        paths = rng.sample(paths, limit)
+    return [str(p) for p in sorted(paths)]
+
+
+def extract_if_needed(extractor: DinoV3ONNXExtractor, paths, output: Path):
+    if output.exists():
+        arr = np.load(output)
+        print(f"{output.name}: cached {arr.shape}")
+        return
+    feats, _, _ = extractor.extract(paths)
+    if len(feats) == 0:
+        raise RuntimeError(f"No features extracted for {output}")
+    np.save(output, feats.astype(np.float32))
+    print(f"{output.name}: wrote {feats.shape}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--downloads_dir", type=Path, required=True)
+    parser.add_argument("--extracted_dir", type=Path, required=True)
+    parser.add_argument("--features_dir", type=Path, required=True)
+    parser.add_argument("--real_dir", type=Path, required=True)
+    parser.add_argument("--generators", nargs="+", default=["sd14", "biggan", "midjourney"])
+    parser.add_argument("--max_real", type=int, default=6000)
+    parser.add_argument("--max_fake", type=int, default=6000)
+    parser.add_argument("--batch_size", type=int, default=64)
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    args.extracted_dir.mkdir(parents=True, exist_ok=True)
+    args.features_dir.mkdir(parents=True, exist_ok=True)
+
+    for gen in args.generators:
+        ensure_extracted(args.downloads_dir, args.extracted_dir, gen, args.max_fake)
+
+    extractor = DinoV3ONNXExtractor(device=args.device, batch_size=args.batch_size)
+
+    real_paths = select_images(args.real_dir, args.max_real, args.seed)
+    shared_real_out = args.features_dir / "_shared_real_features.npy"
+    extract_if_needed(extractor, real_paths, shared_real_out)
+
+    for gen in args.generators:
+        real_out = args.features_dir / f"{gen}_real_features.npy"
+        if not real_out.exists():
+            arr = np.load(shared_real_out)
+            np.save(real_out, arr)
+            print(f"{real_out.name}: aliased shared real features {arr.shape}")
+
+        fake_paths = select_images(args.extracted_dir / gen, args.max_fake, args.seed)
+        fake_out = args.features_dir / f"{gen}_fake_features.npy"
+        extract_if_needed(extractor, fake_paths, fake_out)
+
+
+if __name__ == "__main__":
+    main()

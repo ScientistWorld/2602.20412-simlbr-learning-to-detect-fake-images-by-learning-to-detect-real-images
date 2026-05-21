@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Full SimLBR pipeline: download GenImage subset, extract DINOv3 ONNX features, train with LBR, evaluate on test generators"
+milestone: none
+notes: "Run repaired SimLBR core-claim pipeline: prepare bounded GenImage features, train LBR and no-LBR detectors, evaluate artifacts, and write scoring/scores.json."

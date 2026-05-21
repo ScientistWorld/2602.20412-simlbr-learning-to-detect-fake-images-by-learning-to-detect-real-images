@@ -1,40 +1,33 @@
 #!/bin/bash
-# Evaluate trained models against the paper's metrics.
-#
-# This script evaluates SimLBR and baseline models on the GenImage and AIGC
-# benchmarks, computing accuracy, recall, reliability, and worst-case estimates.
-#
-# OUTPUT CONTRACT: Writes scoring/scores.json
+# Evaluate detector checkpoints against the paper's reusable metrics.
 #
 # Usage:
-#   bash scripts/evaluate.sh <experiment> <checkpoint_path> <features_dir>
+#   bash scripts/evaluate.sh genimage data/genimage_features simlbr=checkpoints/.../best_model.pt [name=checkpoint ...]
 #
-# Examples:
-#   bash scripts/evaluate.sh genimage checkpoints/simlbr_genimage data/genimage_features
-#   bash scripts/evaluate.sh aigc checkpoints/simlbr_aigc data/aigc_features
+# OUTPUT CONTRACT: writes scoring/scores.json.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 EXPERIMENT="${1:-genimage}"
-CHECKPOINT="${2:-checkpoints/simlbr_genimage/best_model.pt}"
-FEATURES_DIR="${3:-data/genimage_features}"
+FEATURES_DIR="${2:-data/genimage_features}"
+shift || true
+shift || true
 
-mkdir -p scoring
+if [ "$#" -eq 0 ]; then
+    set -- "simlbr=checkpoints/simlbr_genimage/best_model.pt"
+fi
 
-echo "=== Evaluating SimLBR on $EXPERIMENT ==="
-echo "Checkpoint: $CHECKPOINT"
-echo "Features: $FEATURES_DIR"
+args=()
+for ckpt in "$@"; do
+    args+=(--checkpoint "$ckpt")
+done
 
 python3 -m eval.evaluate \
-    --checkpoint "$CHECKPOINT" \
+    "${args[@]}" \
     --features_dir "$FEATURES_DIR" \
     --experiment "$EXPERIMENT" \
     --hidden_dim 1024 \
     --device cuda \
     --output scoring/scores.json
-
-echo ""
-echo "=== Evaluation complete ==="
-echo "Results written to scoring/scores.json"

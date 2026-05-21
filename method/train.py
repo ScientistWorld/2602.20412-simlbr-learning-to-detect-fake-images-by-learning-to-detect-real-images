@@ -18,6 +18,7 @@ import random
 import numpy as np
 from pathlib import Path
 from datetime import datetime
+from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -68,8 +69,10 @@ class SimLBRDataset(torch.utils.data.TensorDataset):
     """
     Dataset that supports Latent Blending Regularization.
 
-    Each real image can be treated as real or fake.
-    When treated as fake, its features are blended with a fake image's features.
+    Each epoch contains clean real samples, clean fake samples, and an added
+    LBR stream where a real feature is blended with a fake feature and labeled
+    fake. This preserves the supervised BCE terms while adding the paper's
+    latent blending regularizer.
     """
 
     def __init__(
@@ -86,31 +89,23 @@ class SimLBRDataset(torch.utils.data.TensorDataset):
         self.n_fake = len(self.fake_features)
 
     def __len__(self):
-        # Each epoch: all real samples once, all fake samples once
-        # For fake samples, we randomly sample a real partner
-        return self.n_real + self.n_fake
+        return self.n_real + self.n_fake + self.n_real
 
     def __getitem__(self, idx: int):
         if idx < self.n_real:
-            # Real image: randomly decide label (0=real, 1=fake-blended)
-            label = torch.randint(0, 2, (1,)).item()
-            real_feat = self.real_features[idx]
-            if label == 0:
-                # Classified as real
-                return real_feat, torch.tensor(0)
-            else:
-                # Blended with a random fake image
-                fake_idx = random.randint(0, self.n_fake - 1)
-                fake_feat = self.fake_features[fake_idx]
-                alpha = sample_alpha(self.alpha_max).item()
-                alpha_t = torch.tensor(alpha)
-                blended = alpha * real_feat + (1 - alpha) * fake_feat
-                return blended, torch.tensor(1)
-        else:
-            # Fake image: always classified as fake
+            return self.real_features[idx], torch.tensor(0)
+
+        if idx < self.n_real + self.n_fake:
             fake_idx = idx - self.n_real
-            fake_feat = self.fake_features[fake_idx]
-            return fake_feat, torch.tensor(1)
+            return self.fake_features[fake_idx], torch.tensor(1)
+
+        real_idx = idx - self.n_real - self.n_fake
+        fake_idx = random.randint(0, self.n_fake - 1)
+        real_feat = self.real_features[real_idx]
+        fake_feat = self.fake_features[fake_idx]
+        alpha = sample_alpha(self.alpha_max).item()
+        blended = alpha * real_feat + (1 - alpha) * fake_feat
+        return blended, torch.tensor(1)
 
 
 def train_simlbr(
@@ -208,7 +203,11 @@ def train_simlbr(
             "val_acc": val_acc,
         }
         training_history.append(entry)
-        print(f"Epoch {epoch+1}: loss={avg_loss:.4f}, train_acc={train_acc:.4f}, val_acc={val_acc:.4f if val_acc else 'N/A':.4f}")
+        val_text = f"{val_acc:.4f}" if val_acc is not None else "N/A"
+        print(
+            f"Epoch {epoch+1}: loss={avg_loss:.4f}, "
+            f"train_acc={train_acc:.4f}, val_acc={val_text}"
+        )
 
         # Early stopping based on validation accuracy
         if val_acc is not None:
@@ -286,5 +285,4 @@ def main():
 
 
 if __name__ == "__main__":
-    from typing import Optional
     main()

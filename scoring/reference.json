@@ -2,7 +2,7 @@
   "experiments": {
     "genimage_classification": {
       "description": "GenImage benchmark: Train on SD v1.4, test on 7 unseen generators. Core claim: LBR improves cross-generator generalization.",
-      "weight": 0.35,
+      "weight": 0.30,
       "primary_metric": "mean_accuracy",
       "metrics": {
         "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -21,7 +21,7 @@
     },
     "chameleon_hard": {
       "description": "Chameleon hard testset: curated perceptually deceptive AI-generated images. Core claim: LBR dramatically improves detection on hard samples.",
-      "weight": 0.40,
+      "weight": 0.35,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -58,15 +58,15 @@
     },
     "ablation_lbr": {
       "description": "Ablation: Impact of Latent Blending Regularization. Shows LBR is essential to the method's effectiveness.",
-      "weight": 0.0,
+      "weight": 0.10,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 1.0},
         "fake_recall": {"higher_is_better": true, "coefficient": 0.5}
       },
       "results": {
-        "dinov3_no_lbr": {"type": "ablation", "accuracy": 59.65, "fake_recall": 7.24},
-        "dinov3_lbr":    {"type": "ablation", "accuracy": 84.33, "fake_recall": 75.80}
+        "dinov3_no_lbr": {"type": "baseline", "accuracy": 59.65, "fake_recall": 7.24},
+        "dinov3_lbr":    {"type": "proposed", "accuracy": 84.33, "fake_recall": 75.80}
       }
     }
   }

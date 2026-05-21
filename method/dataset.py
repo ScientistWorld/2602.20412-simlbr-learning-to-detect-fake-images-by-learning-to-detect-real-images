@@ -2,7 +2,7 @@
 Data loading for SimLBR fake image detection.
 
 Supports:
-- ImageNet (real images) from /home/user/shared/datasets/imagenet/
+- ImageNet (real images) from data/downloads/imagenet/
 - GenImage fake images from jzousz/GenImage HuggingFace dataset (zip format)
 
 The paper uses GenImage for evaluation. Here we use:
@@ -44,7 +44,7 @@ class ImageNetRealDataset(Dataset):
 
     def __init__(
         self,
-        root: str = "/home/user/shared/datasets/imagenet",
+        root: str = "data/downloads/imagenet",
         split: str = "val",
         transform=None,
         limit: Optional[int] = None,
