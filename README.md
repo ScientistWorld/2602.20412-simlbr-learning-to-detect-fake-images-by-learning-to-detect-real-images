@@ -16,6 +16,15 @@ This paper addresses the critical problem that fake image detectors overfit to t
 - **AIGC benchmark**: 88.40% mean accuracy with lowest std (6.23) and highest reliability (6.16) among all methods
 - **Ablation**: Without LBR, fake recall on Chameleon drops from 75.80% to 7.24%
 
+## Implementation Status
+
+- Pipeline built and ready for GPU job submission
+- ONNX DINOv3-ViT-Base model downloaded (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
+- ImageNet val set (~50K images) available locally for real image features
+- GenImage dataset accessible via jzousz/GenImage on HuggingFace
+- All scripts updated for new pipeline (venv, ONNX model, selective GenImage download)
+- Container definition configured for venv + onnxruntime-gpu
+
 ---
 
 # Problem: Cross-Generator AI-Generated Image Detection
@@ -101,67 +110,60 @@ Blending in DINOv3's latent space (rather than pixel space) ensures:
 
 # Evaluation Protocol
 
-## Metrics
+## Task: Cross-Generator AI-Generated Image Detection
 
-### Primary Metrics
+Given an image, classify it as **real** or **AI-generated (fake)**.
 
-1. **Accuracy**: Percentage of correct classifications (real vs. fake) on a per-generator test set.
-   - Computed per generator, then averaged across all generators
-   - Higher is better
-
-2. **Fake Recall**: Percentage of fake images correctly identified as fake.
-   - Reported as: `fake_recall / real_recall` per generator
-   - Critical for safety — detectors that classify fakes as real are dangerous
-   - Higher is better
-
-### Secondary Metrics
-
-3. **Standard Deviation (Std)**: Standard deviation of accuracy across generators.
-   - Lower is better — indicates consistent performance across diverse generators
-   - High variance means the detector works well on some generators but fails on others
-
-4. **Reliability Score**: (mean_accuracy - 50) / std
-   - Adapted from the Sharpe ratio (finance)
-   - Balances accuracy gain over random (50%) against instability
-   - Higher is better
-
-5. **Worst-Case Estimate (WCE)**: Minimum accuracy across all test generators.
-   - Upper bound on expected worst-case performance
-   - Higher is better — indicates robustness under distribution shift
+The core challenge is **generalization**: a detector trained on one generative model (e.g., Stable Diffusion) must maintain accuracy when evaluated on images from completely different generators (e.g., BigGAN, Midjourney) that were never seen during training.
 
 ## Evaluation Protocol
 
-### GenImage Benchmark
-- **Training**: Real images + fake images from Stable Diffusion v1.4
-- **Test generators**: Midjourney, SD v1.5, ADM, GLIDE, Wukong, VQDM, BigGAN
-- **Note**: SD v1.4 training generator is included in evaluation for reference
+### Training
+- **Real images**: ImageNet val set (~50K images from local storage)
+- **Fake images**: AI-generated images from a single source generator
+  - GenImage SD v1.4: stable diffusion v1.4 generated images
 
-### AIGC Benchmark
-- **Training**: Real images + fake images from ProGAN
-- **Test generators**: StyleGAN, BigGAN, CycleGAN, StarGAN, GauGAN, StyleGAN2, WFIR, ADM, Glide, Midjourney, SD v1.4, SD v1.5, VQDM, Wukong, DALLE2
-- **Note**: ProGAN training generator is included for reference
+### Testing
+- Evaluate on multiple unseen generators
+- Per-generator metrics computed, then aggregated
 
-### Chameleon Benchmark
-- **Training**: Either ProGAN or SD v1.4 (two settings)
-- **Test**: Curated hard samples from the Chameleon dataset
-- **Note**: Chameleon contains perceptually deceptive images that passed human Turing Tests
+### Metrics
+
+**Primary**:
+1. **Mean Accuracy**: Average accuracy across all test generators. Higher is better.
+
+**Reliability Metrics**:
+2. **Standard Deviation**: Std of accuracy across generators. Lower is better (more consistent).
+3. **Reliability Score**: (mean_accuracy - 50) / std. Balances accuracy with stability. Higher is better.
+4. **Worst-Case Estimate (WCE)**: Minimum accuracy across all generators. Higher is better (robustness guarantee).
+5. **Fake Recall**: Percentage of fake images correctly classified as fake. Critical for safety — detectors that classify fakes as real are dangerous. Higher is better.
+
+### Target Performance (from paper, GenImage benchmark, train on SD v1.4)
+
+| Method | Mean Accuracy | Std | Reliability | WCE |
+|--------|-------------|-----|-------------|-----|
+| AIDE (prior SOTA) | 86.88% | 12.33 | 2.99 | 66.89% |
+| SimLBR | 94.54% | 3.74 | 11.91 | 88.00% |
 
 ### Evaluation Details
-- Each generator test set has equal numbers of real and fake images
-- Metrics are computed per-generator, then aggregated
-- Evaluation uses pre-trained model checkpoints (no fine-tuning at test time)
-- At least one run with fixed seed for reproducibility
 
-## Target Performance Levels
+- Precomputed features (DINOv3 ONNX, 768-dim) for all images
+- MLP classifier (2-layer, hidden_dim=1024) trained with BCE loss
+- Latent Blending Regularization: α ~ Uniform(0.5, 0.8) for fake-labeled real images
+- Fixed random seed (42) for reproducibility
+- At least 5000 real and 5000 fake images per generator for evaluation
 
-From the paper, key reference points on the GenImage benchmark (train on SD v1.4):
-- Prior SOTA (AIDE): 86.88% mean accuracy, 2.99 reliability
-- Baseline MLP without LBR: 92.19% mean accuracy
-- Target (SimLBR): 94.54% mean accuracy, 11.91 reliability
+## Implementation Notes
 
-On Chameleon (train on ProGAN):
-- Prior SOTA: ~58% accuracy
-- Target (SimLBR): ~84% accuracy, ~76% fake recall
+- **Feature Extractor**: ONNX DINOv3-ViT-Base (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
+  - Publicly accessible (no auth required)
+  - 768-dimensional features (mean-pooled patch tokens)
+  - GPU-accelerated via ONNX Runtime CUDA
+- **Real Images**: ImageNet val set from local storage (~50K images)
+- **Fake Images**: GenImage dataset (jzousz/GenImage on HuggingFace, zip format)
+  - Download selectively: training generator + test generators
+  - Extract to local storage before feature extraction
+- **Training**: Batch size 500, Adam optimizer (lr=1e-4, weight_decay=1e-2), max 10 epochs with early stopping
 
 ---
 
@@ -212,7 +214,7 @@ On Chameleon (train on ProGAN):
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Stop Justification
 - Completed at milestone `none`.
