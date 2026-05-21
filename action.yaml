@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run repaired SimLBR core-claim pipeline: prepare bounded GenImage features, train LBR and no-LBR detectors, evaluate artifacts, and write scoring/scores.json."
+notes: "Retry SimLBR core pipeline after fixing GenImage split ZIP extraction with 7z and packaging GPU ONNX Runtime; run bounded 500-sample GenImage train/eval and write scoring/scores.json."
