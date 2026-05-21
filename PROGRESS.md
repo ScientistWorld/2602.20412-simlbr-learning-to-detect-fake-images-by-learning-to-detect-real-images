@@ -64,4 +64,5 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Scale
 - Using subset of generators (SD v1.4 for training, BigGAN + Midjourney for testing)
+- First submitted run uses 2,000 real and 2,000 fake images per generator to keep CPU ONNX feature extraction bounded
 - 768-dim features (ViT-Base vs paper's exact model)

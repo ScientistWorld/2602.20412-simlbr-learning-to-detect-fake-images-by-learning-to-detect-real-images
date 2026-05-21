@@ -25,8 +25,8 @@ python3 -m method.prepare_genimage_core \
     --features_dir "$FEATURES_DIR" \
     --real_dir data/downloads/imagenet/train \
     --generators sd14 biggan midjourney \
-    --max_real 6000 \
-    --max_fake 6000 \
+    --max_real 2000 \
+    --max_fake 2000 \
     --batch_size 64 \
     --device cuda
 
