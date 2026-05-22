@@ -7,6 +7,8 @@
       "metrics": {
         "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average fake-image detection accuracy across evaluated generators."},
         "mean_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Average of per-generator balanced accuracy to reduce reward for class-prior shortcuts."},
+        "mean_real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on real images across generators, constraining over-triggered detectors that label too many real images as fake."},
+        "mean_fake_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on fake images across generators, measuring the detection benefit directly."},
         "std": {"higher_is_better": false, "coefficient": -0.4, "description": "Across-generator accuracy spread; lower spread indicates less generator-specific overfitting."},
         "reliability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean accuracy margin over random guessing normalized by across-generator spread."},
         "wce": {"higher_is_better": true, "coefficient": 0.4, "description": "Worst generator accuracy, rewarding methods that do not fail on a single source."},
@@ -50,6 +52,8 @@
       "metrics": {
         "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average fake-image detection accuracy across evaluated AIGC generators."},
         "mean_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Average of per-generator balanced accuracy to reduce reward for class-prior shortcuts."},
+        "mean_real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on real images across generators, constraining over-triggered detectors that label too many real images as fake."},
+        "mean_fake_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on fake images across generators, measuring the detection benefit directly."},
         "std": {"higher_is_better": false, "coefficient": -0.4, "description": "Across-generator accuracy spread; lower spread indicates less generator-specific overfitting."},
         "reliability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean accuracy margin over random guessing normalized by across-generator spread."},
         "wce": {"higher_is_better": true, "coefficient": 0.4, "description": "Worst generator accuracy, rewarding methods that do not fail on a single source."},
