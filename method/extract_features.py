@@ -68,6 +68,7 @@ def load_dinov3_onnx(
 def preprocess_image(
     image: Image.Image,
     size: int = 224,
+    resize_short_edge: int = 256,
     mean: Tuple[float, float, float] = (0.485, 0.456, 0.406),
     std: Tuple[float, float, float] = (0.229, 0.224, 0.225),
 ) -> np.ndarray:
@@ -83,12 +84,15 @@ def preprocess_image(
     Returns:
         (3, H, W) numpy array of normalized pixels
     """
-    # Resize: 256 for short edge (224 / 224 * 256 = 256)
+    # Match the paper-style ImageNet preprocessing used elsewhere:
+    # resize the short edge to 256, then center-crop to 224.
     w, h = image.size
     if w < h:
-        new_w, new_h = int(size * w / h), size
+        new_w = resize_short_edge
+        new_h = int(round(resize_short_edge * h / w))
     else:
-        new_w, new_h = size, int(size * h / w)
+        new_h = resize_short_edge
+        new_w = int(round(resize_short_edge * w / h))
     image = image.resize((new_w, new_h), Image.BICUBIC)
 
     # Center crop
@@ -128,8 +132,10 @@ def extract_features_for_image_batch(
         (B, D) feature array, where D is 768 for ViT-Base
     """
     out = session.run([output_name], {input_name: images})[0]
-    # Mean pool over spatial dimension (excluding CLS/distill tokens)
-    # The ONNX output is (B, seq_len, D) where seq_len = (224/16)^2 + 5 = 201
+    # DINOv3 ViT-B/16 ONNX returns patch tokens plus 5 special/register tokens
+    # for 224x224 inputs. Pool only patch tokens when that sequence is present.
+    if out.ndim == 3 and out.shape[1] > 196:
+        out = out[:, -196:, :]
     feat = out.mean(axis=1)  # (B, D)
     return feat
 

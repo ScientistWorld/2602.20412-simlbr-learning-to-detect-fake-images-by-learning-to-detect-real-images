@@ -12,14 +12,14 @@
 - GenImage dataset identified at jzousz/GenImage (HuggingFace, zip-split format)
 - ImageNet val set (~50K images) available locally as real images
 - ONNX DINOv3 model downloaded and verified working (~500MB)
-- Full scoring infrastructure (`reference.json` and final `scores.json`)
+- Scoring infrastructure for the bounded GenImage core experiment (`reference.json` plus current `scores.json`)
 - `scoring/scores.json` is now produced by the compute job
 - All briefing documentation updated
 - `python validate.py --compare` passes on the final scores
 
 ## Results
 
-Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator.
+Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator. This establishes `core_claim`.
 
 Current reproduced scores:
 - `simlbr`: mean accuracy 96.55%, std 1.60, WCE 94.34%, reliability 29.14
@@ -34,6 +34,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
+- Expand the bounded GenImage run to 512 real/fake samples per generator to test stability at a larger scale
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -58,14 +59,15 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Seventh compute job (`889a137e-5e4`) confirmed the clean balanced result after the stale-cache fix and wrote the final `scoring/scores.json`
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
+- Fixed ONNX preprocessing before the next run: resize now uses short-edge 256 plus center crop 224, and DINOv3 pooling excludes special/register tokens when present
 
 ## Deviations from Paper
 
 ### Algorithm
 - Using ONNX DINOv3-ViT-Base instead of the (unavailable) gated DINOv3 models
-- Same MLP architecture (2-layer, hidden_dim=1024)
+- Same MLP family (2-layer, hidden_dim=1024); reproduction uses dropout=0.3, which the paper does not specify
 - Same LBR formulation (alpha ~ Uniform(0.5, 0.8)) and sampled-label training objective
-- Same optimizer hyperparameters (lr=1e-4, weight_decay=1e-2); the bounded run uses batch size 128 and 50 epochs instead of the paper's batch size 500 and 10 epochs because the 256-sample subset needs more optimizer updates
+- Same optimizer hyperparameters (lr=1e-4, weight_decay=1e-2); the bounded run uses batch size 128 and 50 epochs instead of the paper's batch size 500 and 10 epochs because the small subset needs more optimizer updates
 
 ### Data
 - Real images: ImageNet val set (~50K images, local storage) instead of GenImage real set

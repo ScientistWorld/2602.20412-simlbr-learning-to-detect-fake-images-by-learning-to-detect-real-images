@@ -24,10 +24,19 @@ for ckpt in "$@"; do
     args+=(--checkpoint "$ckpt")
 done
 
+generator_args=()
+if [ -n "${SIMLBR_GENERATORS:-}" ]; then
+    # shellcheck disable=SC2206
+    generator_args=(--generators ${SIMLBR_GENERATORS})
+elif [ "$EXPERIMENT" = "genimage" ]; then
+    generator_args=(--generators sd14 midjourney biggan)
+fi
+
 python3 -m eval.evaluate \
     "${args[@]}" \
     --features_dir "$FEATURES_DIR" \
     --experiment "$EXPERIMENT" \
+    "${generator_args[@]}" \
     --hidden_dim 1024 \
     --device "${SIMLBR_EVAL_DEVICE:-cuda}" \
     --output scoring/scores.json

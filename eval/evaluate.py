@@ -198,6 +198,8 @@ def main():
                         choices=["genimage", "aigc", "chameleon"],
                         help="Which experiment to evaluate")
     parser.add_argument("--hidden_dim", type=int, default=1024)
+    parser.add_argument("--generators", nargs="+", default=None,
+                        help="Explicit generator list to evaluate; overrides the experiment default")
     parser.add_argument("--output", type=str, default="scoring/scores.json")
     parser.add_argument("--device", type=str, default="cuda")
     args = parser.parse_args()
@@ -214,6 +216,9 @@ def main():
     elif args.experiment == "chameleon":
         generators = ["chameleon"]
         primary_metric = "accuracy"
+
+    if args.generators:
+        generators = args.generators
 
     print(f"\nEvaluating on {args.experiment} experiment:")
     print(f"Checkpoint: {args.checkpoint}")
@@ -248,6 +253,7 @@ def main():
                 "std": agg["std"],
                 "reliability": agg["reliability"],
                 "wce": agg["wce"],
+                "n_generators": agg["n_generators"],
             }
         else:
             chameleon_metrics = results.get("chameleon", {})

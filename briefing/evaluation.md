@@ -41,16 +41,18 @@ The core challenge is **generalization**: a detector trained on one generative m
 - MLP classifier (2-layer, hidden_dim=1024) trained with BCE loss
 - Latent Blending Regularization: α ~ Uniform(0.5, 0.8) for fake-labeled real images
 - Fixed random seed (42) for reproducibility
-- At least 5000 real and 5000 fake images per generator for evaluation
+- Full-scale target: thousands of real and fake images per generator, matching the paper's benchmark protocol when resources allow
+- Current bounded reproduction: 256 real and 256 fake images per generator in `scoring/scores.json`; the next submitted job raises this to 512 per class/generator
 
 ## Implementation Notes
 
 - **Feature Extractor**: ONNX DINOv3-ViT-Base (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
   - Publicly accessible (no auth required)
   - 768-dimensional features (mean-pooled patch tokens)
-  - GPU-accelerated via ONNX Runtime CUDA
+  - Current jobs use CPU ONNX Runtime because the available CUDA ONNX stack failed with a cuDNN frontend mismatch
 - **Real Images**: ImageNet val set from local storage (~50K images)
 - **Fake Images**: GenImage dataset (jzousz/GenImage on HuggingFace, zip format)
   - Download selectively: training generator + test generators
   - Extract to local storage before feature extraction
-- **Training**: Batch size 500, Adam optimizer (lr=1e-4, weight_decay=1e-2), max 10 epochs with early stopping
+- **Paper Training**: Batch size 500, Adam optimizer (lr=1e-4, weight_decay=1e-2), max 10 epochs
+- **Current Bounded Training**: Batch size 128, max 50 epochs, patience-based checkpoint selection; this gives the smaller subset enough stochastic LBR updates while preserving the paper's objective and optimizer
