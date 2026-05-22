@@ -3,69 +3,69 @@
     "genimage_classification": {
       "results": {
         "simlbr": {
-          "mean_accuracy": 54.6875,
-          "std": 0.0,
-          "reliability": 0,
-          "wce": 54.6875
+          "mean_accuracy": 97.91666666666667,
+          "std": 1.327869664998121,
+          "reliability": 36.08536886542587,
+          "wce": 96.09375
         },
         "simlbr_no_lbr": {
-          "mean_accuracy": 95.18229166666667,
-          "std": 4.469011016075655,
-          "reliability": 10.110132086078929,
-          "wce": 89.0625
+          "mean_accuracy": 97.74305555555554,
+          "std": 1.567315111568389,
+          "reliability": 30.461682659194025,
+          "wce": 95.57291666666666
         }
       },
       "details": {
         "simlbr": {
           "sd14": {
-            "accuracy": 54.6875,
-            "real_recall": 9.375,
+            "accuracy": 99.21875,
+            "real_recall": 97.65625,
             "fake_recall": 100.0,
-            "n_samples": 256,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           },
           "midjourney": {
-            "accuracy": 54.6875,
-            "real_recall": 9.375,
-            "fake_recall": 100.0,
-            "n_samples": 256,
+            "accuracy": 96.09375,
+            "real_recall": 97.65625,
+            "fake_recall": 95.3125,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           },
           "biggan": {
-            "accuracy": 54.6875,
-            "real_recall": 9.375,
-            "fake_recall": 100.0,
-            "n_samples": 256,
+            "accuracy": 98.4375,
+            "real_recall": 97.65625,
+            "fake_recall": 98.828125,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           }
         },
         "simlbr_no_lbr": {
           "sd14": {
-            "accuracy": 99.609375,
-            "real_recall": 99.21875,
+            "accuracy": 99.21875,
+            "real_recall": 97.65625,
             "fake_recall": 100.0,
-            "n_samples": 256,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           },
           "midjourney": {
-            "accuracy": 89.0625,
-            "real_recall": 99.21875,
-            "fake_recall": 78.90625,
-            "n_samples": 256,
+            "accuracy": 95.57291666666666,
+            "real_recall": 97.65625,
+            "fake_recall": 94.53125,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           },
           "biggan": {
-            "accuracy": 96.875,
-            "real_recall": 99.21875,
-            "fake_recall": 94.53125,
-            "n_samples": 256,
+            "accuracy": 98.4375,
+            "real_recall": 97.65625,
+            "fake_recall": 98.828125,
+            "n_samples": 384,
             "n_real": 128,
-            "n_fake": 128
+            "n_fake": 256
           }
         }
       }
