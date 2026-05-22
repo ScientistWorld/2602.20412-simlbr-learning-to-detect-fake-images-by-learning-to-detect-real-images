@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "GenImage deterministic stratified 50/50 split; 16 train method metrics and 16 test method metrics; simlbr mean_accuracy train/test 85.74/86.59 vs no_lbr 83.98/83.59; no saturation or byte-identical split; validation passes with method-output heuristic warnings only."
+milestone: core_claim
+notes: "Core claim supported at reduced GenImage scale: SimLBR beats no-LBR on mean_accuracy 86.17 vs 83.79, reliability 2.46 vs 2.32, and WCE 65.43 vs 64.45; split validation also passes with train/test mean_accuracy 85.74/86.59 vs no-LBR 83.98/83.59."

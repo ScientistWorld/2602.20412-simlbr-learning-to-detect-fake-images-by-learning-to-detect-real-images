@@ -19,6 +19,16 @@
 
 ## Results
 
+Push-forward audit on 2026-05-22: the repository evidence already satisfies
+`core_claim`, but the last `action.yaml` omitted a `milestone` field and was
+therefore interpreted as `none`. The corrected milestone metadata now points to
+the existing reduced-scale GenImage result: SimLBR beats the no-LBR ablation on
+mean accuracy (86.17% vs 83.79%), reliability (2.46 vs 2.32), and worst-case
+estimate (65.43% vs 64.45%), with the same paper-specific LBR objective and
+checkpoint artifacts. The train/test split audit also passed after schema
+repair, with SimLBR mean accuracy 85.74/86.59 on train/test versus
+83.98/83.59 for no-LBR.
+
 Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator. This establishes `core_claim`.
 
 Continuation audit note: the previous result used the older ONNX preprocessing implementation. Since that preprocessing was fixed after the run, the milestone was reset to `method_runs`.
