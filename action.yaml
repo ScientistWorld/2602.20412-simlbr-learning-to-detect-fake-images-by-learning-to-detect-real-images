@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Made download and script paths repo-relative and aligned evaluation feature paths with the generated GenImage cache."
+notes: "Container smoke test for corrected evaluator constraint metrics and expanded GenImage script modes."
