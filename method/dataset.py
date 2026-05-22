@@ -151,7 +151,7 @@ class GenImageFakeDataset(Dataset):
         if not gen_dir.exists():
             raise FileNotFoundError(f"GenImage generator not found: {gen_dir}")
 
-        for img_path in sorted(gen_dir.iterdir()):
+        for img_path in sorted(gen_dir.rglob("*")):
             if img_path.suffix.lower() in ['.jpg', '.jpeg', '.png', '.webp', '.JPEG']:
                 self.images.append(img_path)
                 self.labels.append(1)

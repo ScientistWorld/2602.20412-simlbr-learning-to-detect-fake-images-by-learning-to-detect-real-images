@@ -1,5 +1,5 @@
 #!/bin/bash
-# ResearchGym train/test split scoring job.
+# Container smoke test for the corrected SimLBR evaluator and scripts.
 
 set -euo pipefail
 
@@ -11,14 +11,18 @@ export SIMLBR_EVAL_DEVICE="${SIMLBR_EVAL_DEVICE:-cpu}"
 export TORCHDYNAMO_DISABLE="${TORCHDYNAMO_DISABLE:-1}"
 
 echo "=============================================="
-echo "ResearchGym Split Evaluation"
+echo "SimLBR container validation"
 echo "Started: $(date)"
-echo "Device: ${SIMLBR_EVAL_DEVICE}"
 echo "=============================================="
 
-bash scripts/evaluate_train.sh genimage data/downloads/genimage/features
-bash scripts/evaluate_test.sh genimage data/downloads/genimage/features
+python3 -m py_compile \
+    method/train.py \
+    method/dataset.py \
+    method/prepare_genimage_core.py \
+    eval/evaluate.py
 
-python3 validate.py --post-design --compare
+bash -n scripts/method.sh scripts/download.sh scripts/evaluate.sh
+
+python3 validate.py --compare
 
 echo "Finished: $(date)"

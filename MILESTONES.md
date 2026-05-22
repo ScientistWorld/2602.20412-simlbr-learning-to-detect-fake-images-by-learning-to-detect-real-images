@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-22 02:03] - core_claim
+- Preserved the existing reduced-scale `core_claim` result
+- Added evaluator output for all constraint metrics listed in `reference.json`
+- Added `genimage_plus`/`genimage_full` script support for expanding along the paper's generator axis
+
 ### [2026-05-22 01:30] - core_claim
 - Verified the corrected bounded GenImage reproduction with `python3 validate.py --compare`
 - SimLBR runs the paper's DINOv3 latent blending objective end-to-end and beats the no-LBR ablation on mean accuracy, reliability, and worst-case estimate

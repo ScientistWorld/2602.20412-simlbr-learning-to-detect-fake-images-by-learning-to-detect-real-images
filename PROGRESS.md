@@ -16,6 +16,8 @@
 - `scoring/scores.json` is now produced by the compute job
 - All briefing documentation updated
 - `python validate.py --compare` passes on the final scores
+- Evaluator now writes all GenImage constraint metrics listed in `reference.json`: balanced accuracy, real/fake recall means, and recall-gap penalty
+- `scripts/method.sh` supports `genimage_plus` and `genimage_full` modes; `genimage_full` defaults to the paper's batch size 500 and 10-epoch schedule
 
 ## Results
 
@@ -53,6 +55,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
+- Optional ADM expansion was prepared in code, but the 36 GB ADM archive download was stopped because transfer speed made same-turn completion impractical
 
 ## Issues Encountered
 
@@ -79,6 +82,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Corrected 512-sample job (`58c2d826-802`) completed the method and ablation runs, but strict validation rejected a diagnostic `n_generators` metric in `scores.json`; fixed `eval/evaluate.py` so official score metrics match `reference.json`
 - Validation job (`2533803b-441`) passed container scoring and structural validation with the corrected `scores.json`
 - Continuation audit fixed the portable download path layout: fetched GenImage archives, extracted images, and generated feature caches now default under `data/downloads/genimage/`; legacy local paths remain only as ignored cache artifacts on this machine
+- Continuation update: added full GenImage generator mappings and a `genimage_plus` script mode, backfilled `scores.json` with the constraint metrics already derivable from prior per-generator details, and verified `python3 validate.py --compare` locally
 
 ## Deviations from Paper
 

@@ -21,6 +21,11 @@ from method.extract_features import DinoV3ONNXExtractor
 
 GENERATOR_ARCHIVES = {
     "sd14": "stable_diffusion_v_1_4_imagenet_ai_0419_sdv4",
+    "sd15": "imagenet_ai_0424_sdv5",
+    "adm": "imagenet_ai_0508_adm",
+    "glide": "imagenet_glide",
+    "wukong": "imagenet_ai_0424_wukong",
+    "vqdm": "imagenet_ai_0419_vqdm",
     "biggan": "BigGAN_imagenet_ai_0419_biggan",
     "midjourney": "Midjourney_imagenet_midjourney",
 }

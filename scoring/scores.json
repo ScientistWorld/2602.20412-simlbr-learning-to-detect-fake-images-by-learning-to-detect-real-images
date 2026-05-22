@@ -4,15 +4,23 @@
       "results": {
         "simlbr": {
           "mean_accuracy": 86.16536458333333,
-          "std": 14.677993908610489,
-          "reliability": 2.4639173996466774,
-          "wce": 65.4296875
+          "mean_balanced_accuracy": 86.16536458333333,
+          "mean_real_recall": 94.7265625,
+          "mean_fake_recall": 77.60416666666667,
+          "std": 14.677993908610487,
+          "reliability": 2.463917399646678,
+          "wce": 65.4296875,
+          "mean_recall_gap": 21.940104166666668
         },
         "simlbr_no_lbr": {
           "mean_accuracy": 83.7890625,
+          "mean_balanced_accuracy": 83.7890625,
+          "mean_real_recall": 99.0234375,
+          "mean_fake_recall": 68.5546875,
           "std": 14.53886974001271,
           "reliability": 2.324050156870754,
-          "wce": 64.453125
+          "wce": 64.453125,
+          "mean_recall_gap": 31.119791666666668
         }
       },
       "details": {

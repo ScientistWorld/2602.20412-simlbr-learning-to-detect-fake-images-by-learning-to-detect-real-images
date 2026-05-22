@@ -255,6 +255,16 @@ def compute_aggregate_metrics(
     accuracies = [r["accuracy"] for r in per_generator_results.values()]
     if not accuracies:
         raise ValueError("No generator results were produced")
+    real_recalls = [r["real_recall"] for r in per_generator_results.values()]
+    fake_recalls = [r["fake_recall"] for r in per_generator_results.values()]
+    balanced_accuracies = [
+        (r["real_recall"] + r["fake_recall"]) / 2.0
+        for r in per_generator_results.values()
+    ]
+    recall_gaps = [
+        abs(r["real_recall"] - r["fake_recall"])
+        for r in per_generator_results.values()
+    ]
     mean_acc = np.mean(accuracies)
     std_acc = np.std(accuracies)
     wce = np.min(accuracies)  # Worst-case estimate
@@ -262,10 +272,13 @@ def compute_aggregate_metrics(
 
     return {
         "mean_accuracy": mean_acc,
+        "mean_balanced_accuracy": float(np.mean(balanced_accuracies)),
+        "mean_real_recall": float(np.mean(real_recalls)),
+        "mean_fake_recall": float(np.mean(fake_recalls)),
         "std": std_acc,
         "wce": wce,
         "reliability": reliability,
-        "n_generators": len(accuracies),
+        "mean_recall_gap": float(np.mean(recall_gaps)),
     }
 
 
@@ -342,15 +355,24 @@ def main():
             print(f"  Reliability: {agg['reliability']:.2f}")
             all_method_scores[method_name] = {
                 "mean_accuracy": agg["mean_accuracy"],
+                "mean_balanced_accuracy": agg["mean_balanced_accuracy"],
+                "mean_real_recall": agg["mean_real_recall"],
+                "mean_fake_recall": agg["mean_fake_recall"],
                 "std": agg["std"],
                 "reliability": agg["reliability"],
                 "wce": agg["wce"],
+                "mean_recall_gap": agg["mean_recall_gap"],
             }
         else:
             chameleon_metrics = results.get("chameleon", {})
+            real_recall = chameleon_metrics.get("real_recall", 0)
+            fake_recall = chameleon_metrics.get("fake_recall", 0)
             all_method_scores[method_name] = {
                 "accuracy": chameleon_metrics.get("accuracy", 0),
-                "fake_recall": chameleon_metrics.get("fake_recall", 0),
+                "balanced_accuracy": (real_recall + fake_recall) / 2.0,
+                "fake_recall": fake_recall,
+                "real_recall": real_recall,
+                "recall_gap": abs(real_recall - fake_recall),
             }
 
     experiment_name = f"{args.experiment}_classification" if args.experiment in ["genimage", "aigc"] else "chameleon_hard"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Download all data and model artifacts needed for the SimLBR core reproduction.
-# Estimated total download size / disk use: ~330 GB for the selected GenImage
-# archives (SD v1.4, BigGAN, Midjourney), ~500 MB for DINOv3 ONNX, and
+# Estimated total download size / disk use: ~366 GB for the selected GenImage
+# archives (SD v1.4, BigGAN, Midjourney, ADM), ~500 MB for DINOv3 ONNX, and
 # ~100 MB for Imagenette real-image fallback data.
 # Run this on an internet-enabled node before submitting compute jobs.
 
@@ -50,6 +50,7 @@ generators = {
     "stable_diffusion_v_1_4": "stable_diffusion_v_1_4_imagenet_ai_0419_sdv4",
     "BigGAN": "BigGAN_imagenet_ai_0419_biggan",
     "Midjourney": "Midjourney_imagenet_midjourney",
+    "ADM": "imagenet_ai_0508_adm",
 }
 
 api_url = "https://huggingface.co/api/datasets/jzousz/GenImage"

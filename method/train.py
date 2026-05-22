@@ -30,7 +30,7 @@ if not hasattr(sys, "set_int_max_str_digits"):
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, TensorDataset
+from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
 from method.model import FakeImageDetector
@@ -72,7 +72,7 @@ def lbr_forward(
     return blended
 
 
-class SimLBRDataset(torch.utils.data.TensorDataset):
+class SimLBRDataset(Dataset):
     """
     Dataset that supports Latent Blending Regularization.
 
@@ -89,7 +89,6 @@ class SimLBRDataset(torch.utils.data.TensorDataset):
         fake_features: np.ndarray,
         alpha_max: float = 0.8,
     ):
-        super().__init__()
         self.real_features = torch.from_numpy(real_features).float()
         self.fake_features = torch.from_numpy(fake_features).float()
         self.alpha_max = alpha_max
