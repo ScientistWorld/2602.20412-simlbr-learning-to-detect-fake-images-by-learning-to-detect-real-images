@@ -1,8 +1,17 @@
 # Constraints
 
-- Use the same real/fake binary classification task and report metrics from held-out generator artifacts.
-- Keep the evaluator independent from `method/`; methods must provide checkpoint artifacts compatible with `eval/evaluate.py` or prediction artifacts adapted to the same metric contract.
-- Do not improve scores by adding more training generators to an experiment whose protocol trains on a single source generator.
-- Do not replace the reliability metrics with wall-clock speed. Hardware-dependent runtime is not scored.
-- For the core GenImage reproduction, keep the frozen DINOv3 feature extraction and 2-layer MLP scale unless explicitly defining a new experiment.
-- Scores must come from running method artifacts and must be written to `scoring/scores.json`.
+- Keep the task as binary real/fake image classification.
+- Keep the single-source training protocol for `genimage_classification`; do not
+  train on held-out generator sources and report the result as the same
+  experiment.
+- Use the same evaluated sources and sample budget when comparing against the
+  current score. If a method changes data scale or sources, record it as a
+  separate experiment.
+- Keep evaluation independent from `method/`. Methods must provide artifacts
+  that satisfy the evaluator contract rather than requiring evaluator imports
+  from their implementation.
+- Do not score wall-clock runtime or throughput. Hardware-dependent speed is not
+  a reliable gym metric.
+- Scores must come from method outputs and must be written to
+  `scoring/scores.json`; do not copy values from the paper or from
+  `scoring/reference.json`.

@@ -1,24 +1,25 @@
 #!/bin/bash
-# End-to-end reproduction of SimLBR paper results.
+# End-to-end reproduction entrypoint.
 #
-# This script runs the full pipeline:
-# 1. Download GenImage dataset (if not already done)
-# 2. Extract features using ONNX DINOv3
-# 3. Train SimLBR with LBR
-# 4. Evaluate and write scores.json
+# Run `bash scripts/download.sh` first on a machine with internet access. Compute
+# nodes are expected to be offline, so this script assumes data/downloads/ has
+# already been populated. The optional first argument selects the reproduction
+# scope accepted by scripts/method.sh, defaulting to the current scored core
+# experiment.
 
 set -e
 
 cd "$(dirname "$0")/.."
 
+EXPERIMENT="${1:-genimage_core}"
+
 echo "=============================================="
-echo "SimLBR End-to-End Reproduction"
+echo "End-to-End Reproduction"
+echo "Experiment: ${EXPERIMENT}"
 echo "=============================================="
 
-# Run the main pipeline
-echo ""
-echo "Running full pipeline..."
-bash scripts/run.sh
+bash scripts/method.sh "$EXPERIMENT"
+python3 validate.py --compare
 
 echo ""
 echo "=============================================="

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-22 02:08] - core_claim
+- Completed final verification while preserving the existing `core_claim` milestone
+- Removed method-specific details from method-agnostic gym documentation
+- Verified download URLs, reusable evaluation scripts, validation, and shell/Python syntax checks
+
 ### [2026-05-22 02:03] - core_claim
 - Preserved the existing reduced-scale `core_claim` result
 - Added evaluator output for all constraint metrics listed in `reference.json`

@@ -56,6 +56,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
 - Optional ADM expansion was prepared in code, but the 36 GB ADM archive download was stopped because transfer speed made same-turn completion impractical
+- Final verification passed with the method-agnostic documentation repaired and
+  `scripts/reproduce.sh` corrected to call the actual reproduction pipeline.
 
 ## Issues Encountered
 

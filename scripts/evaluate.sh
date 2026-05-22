@@ -1,14 +1,14 @@
 #!/bin/bash
-# Evaluate detector checkpoints against the paper's reusable metrics.
+# Evaluate detector artifacts against the reusable gym metrics.
 #
 # Usage:
 #   bash scripts/evaluate.sh genimage data/downloads/genimage/features simlbr=checkpoints/.../best_model.pt [name=artifact ...]
 #
-# Artifacts can be SimLBR-compatible `.pt` checkpoints or method-independent
-# prediction artifacts. A prediction directory should contain one file per
-# generator, e.g. `sd14.npz`, `midjourney.npz`, `biggan.npz`, each with
-# `labels` and `preds` arrays. JSON/JSONL/CSV files with label/pred fields are
-# also supported.
+# Artifacts can be reference `.pt` checkpoints supported by eval/evaluate.py or
+# method-independent prediction artifacts. A prediction directory should contain
+# one file per generator, e.g. `sd14.npz`, `midjourney.npz`, `biggan.npz`, each
+# with `labels` and `preds` arrays. JSON/JSONL/CSV files with label/pred fields
+# are also supported.
 #
 # OUTPUT CONTRACT: writes scoring/scores.json.
 

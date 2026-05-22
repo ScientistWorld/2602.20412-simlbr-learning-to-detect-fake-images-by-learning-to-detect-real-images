@@ -1,11 +1,15 @@
 # Experiment Overview
 
-This file describes what each experiment in `scores.json` is trying to establish.
+This file describes the experiments that currently appear in
+`scoring/scores.json`.
 
 ## genimage_classification
 
-Tests whether a fake-image detector can generalize across generator families when trained on a single source generator. The bounded reproduction trains on Stable Diffusion v1.4 and evaluates on Stable Diffusion v1.4, Midjourney, and BigGAN.
+This experiment measures whether a binary real/fake image detector trained with
+one fake-image source remains accurate and stable when evaluated on both the
+training source and unseen generator sources.
 
-The task is binary classification: real versus AI-generated. Success means high average accuracy plus stable behavior across generator shifts, so the scored metrics include mean accuracy, cross-generator standard deviation, reliability, and worst-case estimate.
-
-The experiment also includes a no-regularization ablation with the same frozen features and classifier family. This comparison checks whether the robustness gain comes from the paper's regularized training objective rather than from the embedding model alone.
+The current bounded score uses SD v1.4, Midjourney, and BigGAN evaluation
+sources with equal real/fake sample counts per source. Success requires high
+average accuracy, low variation across sources, strong worst-case accuracy, and
+balanced behavior on real and fake images.
