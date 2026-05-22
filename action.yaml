@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: none
-notes: "Run CPU-only bounded SimLBR pipeline after ONNX CUDA/cuDNN crash: reuse extracted GenImage images, extract 128-sample DINOv3 features on CPU, train LBR and no-LBR MLPs, evaluate, and write scoring/scores.json."
+notes: "Retry bounded CPU SimLBR pipeline using cached 128-sample DINOv3 features after adding PyTorch sys.get_int_max_str_digits compatibility shim; train LBR and no-LBR MLPs, evaluate, and write scoring/scores.json."
