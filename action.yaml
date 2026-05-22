@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: method_runs
-notes: "Run corrected paper-form SimLBR sampled-label objective on 256-feature bounded GenImage subsets, retrain no-LBR ablation, evaluate, and overwrite scoring/scores.json; goal is to move from method_runs to core_claim."
+milestone: core_claim
+notes: "Confirm core-claim run after fixing stale generator real-feature aliases; refresh real features to 256 rows, retrain SimLBR/no-LBR, evaluate, and overwrite scoring/scores.json with balanced feature counts."
