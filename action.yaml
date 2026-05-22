@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: none
-notes: "Retry SimLBR core pipeline after fixing GenImage split ZIP extraction with 7z and packaging GPU ONNX Runtime; run bounded 500-sample GenImage train/eval and write scoring/scores.json."
+notes: "Run CPU-only bounded SimLBR pipeline after ONNX CUDA/cuDNN crash: reuse extracted GenImage images, extract 128-sample DINOv3 features on CPU, train LBR and no-LBR MLPs, evaluate, and write scoring/scores.json."
