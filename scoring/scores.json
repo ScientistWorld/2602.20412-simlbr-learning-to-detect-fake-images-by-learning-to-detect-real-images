@@ -1,0 +1,74 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 54.6875,
+          "std": 0.0,
+          "reliability": 0,
+          "wce": 54.6875
+        },
+        "simlbr_no_lbr": {
+          "mean_accuracy": 95.18229166666667,
+          "std": 4.469011016075655,
+          "reliability": 10.110132086078929,
+          "wce": 89.0625
+        }
+      },
+      "details": {
+        "simlbr": {
+          "sd14": {
+            "accuracy": 54.6875,
+            "real_recall": 9.375,
+            "fake_recall": 100.0,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          },
+          "midjourney": {
+            "accuracy": 54.6875,
+            "real_recall": 9.375,
+            "fake_recall": 100.0,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          },
+          "biggan": {
+            "accuracy": 54.6875,
+            "real_recall": 9.375,
+            "fake_recall": 100.0,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          }
+        },
+        "simlbr_no_lbr": {
+          "sd14": {
+            "accuracy": 99.609375,
+            "real_recall": 99.21875,
+            "fake_recall": 100.0,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          },
+          "midjourney": {
+            "accuracy": 89.0625,
+            "real_recall": 99.21875,
+            "fake_recall": 78.90625,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          },
+          "biggan": {
+            "accuracy": 96.875,
+            "real_recall": 99.21875,
+            "fake_recall": 94.53125,
+            "n_samples": 256,
+            "n_real": 128,
+            "n_fake": 128
+          }
+        }
+      }
+    }
+  }
+}
