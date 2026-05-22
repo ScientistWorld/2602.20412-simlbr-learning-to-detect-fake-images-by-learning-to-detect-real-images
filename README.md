@@ -292,7 +292,7 @@ The core challenge is **generalization**: a detector trained on one generative m
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
