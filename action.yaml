@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
-milestone: method_runs
-notes: "Re-run evaluation and validate corrected scores.json after removing diagnostic n_generators from official metrics. Uses completed 512-sample SimLBR and no-LBR checkpoints from job 58c2d826-802."
+test: false
+milestone: core_claim
+notes: "Container validation passed for the corrected 512-sample bounded GenImage reproduction. SimLBR improves mean accuracy, WCE, reliability, and shifted fake recall over the no-LBR ablation; environment is packaged and validated."
