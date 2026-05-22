@@ -345,7 +345,6 @@ def main():
                 "std": agg["std"],
                 "reliability": agg["reliability"],
                 "wce": agg["wce"],
-                "n_generators": agg["n_generators"],
             }
         else:
             chameleon_metrics = results.get("chameleon", {})

@@ -21,13 +21,15 @@
 
 Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator. This establishes `core_claim`.
 
-Continuation audit note: the previous result used the older ONNX preprocessing implementation. Since that preprocessing was fixed after the run, the milestone is temporarily reset to `method_runs` until the corrected 512-sample job completes.
+Continuation audit note: the previous result used the older ONNX preprocessing implementation. Since that preprocessing was fixed after the run, the milestone was reset to `method_runs`.
+
+Corrected 512-sample job `58c2d826-802` completed feature extraction, SimLBR training, no-LBR ablation training, and evaluation with fixed resize/crop preprocessing and patch-token pooling. It failed only at strict schema validation because the evaluator wrote a diagnostic `n_generators` field into `scores.json`; that evaluator bug is fixed and a validation-only job is being submitted.
 
 Current reproduced scores:
-- `simlbr`: mean accuracy 96.55%, std 1.60, WCE 94.34%, reliability 29.14
-- `simlbr_no_lbr`: mean accuracy 91.54%, std 8.65, WCE 79.49%, reliability 4.80
+- `simlbr`: mean accuracy 86.17%, std 14.68, WCE 65.43%, reliability 2.46
+- `simlbr_no_lbr`: mean accuracy 83.79%, std 14.54, WCE 64.45%, reliability 2.32
 
-This run supports the core claim at reduced scale. SimLBR improves mean accuracy, worst-case estimate, and reliability over the no-LBR ablation while preserving strong performance across SD v1.4, Midjourney, and BigGAN. The clearest robustness gap is on Midjourney: SimLBR reaches 94.34% accuracy and 92.58% fake recall, while no-LBR reaches 79.49% accuracy and 60.16% fake recall.
+This corrected run supports the core claim at reduced scale, pending schema-clean validation. SimLBR improves mean accuracy, worst-case estimate, and reliability over the no-LBR ablation. It also improves shifted fake recall on Midjourney (36.13% vs 29.88%) and BigGAN (96.68% vs 75.78%), while no-LBR has slightly higher real recall.
 
 Target metrics from paper (GenImage, SD v1.4 training):
 - Mean accuracy: 94.54% (vs AIDE 86.88%)
@@ -36,7 +38,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Expand the bounded GenImage run to 512 real/fake samples per generator to test stability at a larger scale
+- Run validation-only scoring after removing the diagnostic `n_generators` field from official scores
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -63,6 +65,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 - Fixed ONNX preprocessing before the next run: resize now uses short-edge 256 plus center crop 224, and DINOv3 pooling excludes special/register tokens when present
 - Added a generic prediction-artifact path to `eval/evaluate.py` so future methods can be scored without using the SimLBR checkpoint architecture
+- Corrected 512-sample job (`58c2d826-802`) completed the method and ablation runs, but strict validation rejected a diagnostic `n_generators` metric in `scores.json`; fixed `eval/evaluate.py` so official score metrics match `reference.json`
 
 ## Deviations from Paper
 
@@ -80,6 +83,6 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Scale
 - Using subset of generators (SD v1.4 for training, BigGAN + Midjourney for testing)
-- Final completed run used 256 real and 256 fake features per generator to fit the CPU job window while exercising the same SimLBR algorithm and no-LBR ablation
+- Current completed run used 512 real and 512 fake features per generator while exercising the same SimLBR algorithm and no-LBR ablation
 - The bounded-subset run uses 50 epochs rather than the paper's 10 epochs because small stochastic-label subsets otherwise give too few optimizer updates; the objective, optimizer, alpha range, and model architecture remain unchanged
 - 768-dim features (ViT-Base vs paper's exact model)

@@ -6,15 +6,13 @@
           "mean_accuracy": 86.16536458333333,
           "std": 14.677993908610489,
           "reliability": 2.4639173996466774,
-          "wce": 65.4296875,
-          "n_generators": 3
+          "wce": 65.4296875
         },
         "simlbr_no_lbr": {
           "mean_accuracy": 83.7890625,
           "std": 14.53886974001271,
           "reliability": 2.324050156870754,
-          "wce": 64.453125,
-          "n_generators": 3
+          "wce": 64.453125
         }
       },
       "details": {
