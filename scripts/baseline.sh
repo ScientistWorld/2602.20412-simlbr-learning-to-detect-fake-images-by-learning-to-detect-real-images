@@ -20,7 +20,7 @@ if [ "$EXPERIMENT" = "genimage" ]; then
     FEATURES_DIR="data/genimage_features"
 
     echo "Training baseline MLP (no LBR) on GenImage..."
-    python3 -m method.train_baseline \
+    python3 -m baseline.train_no_lbr \
         --real_features "$FEATURES_DIR/sd14_real_features.npy" \
         --fake_features "$FEATURES_DIR/sd14_fake_features.npy" \
         --output "$OUTPUT_DIR" \
@@ -47,7 +47,7 @@ elif [ "$EXPERIMENT" = "aigc" ]; then
     FEATURES_DIR="data/aigc_features"
 
     echo "Training baseline MLP (no LBR) on AIGC..."
-    python3 -m method.train_baseline \
+    python3 -m baseline.train_no_lbr \
         --real_features "$FEATURES_DIR/0_real_real_features.npy" \
         --fake_features "$FEATURES_DIR/progan_fake_features.npy" \
         --output "$OUTPUT_DIR" \

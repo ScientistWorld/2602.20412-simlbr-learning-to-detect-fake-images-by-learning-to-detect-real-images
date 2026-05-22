@@ -53,7 +53,7 @@ python3 -m method.train \
     --device "$SIMLBR_DEVICE"
 
 echo "=== Training no-LBR ablation baseline ==="
-python3 -m method.train_baseline \
+python3 -m baseline.train_no_lbr \
     --real_features "$FEATURES_DIR/sd14_real_features.npy" \
     --fake_features "$FEATURES_DIR/sd14_fake_features.npy" \
     --output "$BASELINE_DIR" \

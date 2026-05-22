@@ -1,8 +1,17 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-05-22 01:30] - core_claim
+- Verified the corrected bounded GenImage reproduction with `python3 validate.py --compare`
+- SimLBR runs the paper's DINOv3 latent blending objective end-to-end and beats the no-LBR ablation on mean accuracy, reliability, and worst-case estimate
+- Reproduction is reduced scale: SD v1.4 training source with SD v1.4, Midjourney, and BigGAN evaluation at 512 real/fake samples per generator
+
+### [2026-05-22 01:27] - method_runs
+- Completed container validation/rescore after fixing ONNX preprocessing and evaluator schema issues
+- Method artifacts and evaluation artifacts are present in `checkpoints/` and `scoring/scores.json`
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Core claim is established at bounded scale; remaining work would expand to AIGC, Chameleon, or the full GenImage generator matrix.
