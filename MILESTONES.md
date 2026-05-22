@@ -73,4 +73,4 @@
 - This forces model to learn tight boundary around real image distribution
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable bounded GenImage environment is packaged, scored, and validated. Higher milestones would require extending the same pipeline to additional paper datasets or the full GenImage generator matrix.
+- Completed at milestone `core_claim`.
