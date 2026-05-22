@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-22 00:35] - none
+- Reviewed failed job `717a0e37-e82`; CPU ONNX feature extraction completed successfully and wrote all bounded GenImage feature arrays.
+- Training failed before the first optimizer step because the container's Python build lacks `sys.get_int_max_str_digits`, which recent PyTorch imports through `torch._dynamo`.
+- Added a training-entrypoint compatibility shim and disabled TorchDynamo in the job environment.
+- No milestone advance yet because training and evaluation did not complete, but the DINOv3 feature cache is now ready for reuse.
+
 ### [2026-05-22 00:24] - none
 - Reviewed failed job `9ce7eb78-9a3`; split ZIP extraction succeeded for SD v1.4, BigGAN, and Midjourney, so the previous archive blocker is resolved.
 - The job crashed during ONNX CUDA feature extraction with a cuDNN frontend/sub-library mismatch before any features or checkpoints were written.

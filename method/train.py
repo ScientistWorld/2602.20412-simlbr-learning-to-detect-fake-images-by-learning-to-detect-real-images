@@ -29,6 +29,12 @@ from tqdm import tqdm
 from method.model import FakeImageDetector
 
 
+if not hasattr(sys, "get_int_max_str_digits"):
+    # Some cluster Python builds omit this CPython helper while recent PyTorch
+    # imports it through torch._dynamo during optimizer construction.
+    sys.get_int_max_str_digits = lambda: 0
+
+
 def set_seed(seed: int = 42):
     random.seed(seed)
     np.random.seed(seed)

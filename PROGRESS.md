@@ -32,7 +32,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Resubmitting a CPU-only bounded run after ONNX CUDA/cuDNN crashed during feature extraction
+- Resubmitting training/evaluation after successful CPU feature extraction exposed a PyTorch compatibility issue
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -47,6 +47,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Package installation is isolated in the scheduler-managed overlay through `environment/setup.sh`; no runtime pip installs are used in job scripts
 - Second compute job (`9ce7eb78-9a3`) confirmed split extraction works but crashed in ONNX CUDA with a cuDNN frontend/sub-library mismatch before writing feature arrays
 - Current job configuration avoids the unstable ONNX CUDA provider by using CPU `onnxruntime` feature extraction with explicit one-thread session options
+- Third compute job (`717a0e37-e82`) successfully wrote all 128-sample feature arrays, then failed when PyTorch optimizer initialization imported `torch._dynamo` and hit a missing `sys.get_int_max_str_digits` helper
+- Added a narrow compatibility shim in both training scripts and disabled TorchDynamo in `scripts/run.sh`
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
