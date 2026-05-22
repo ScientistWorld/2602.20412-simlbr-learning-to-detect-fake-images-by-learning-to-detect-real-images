@@ -9,7 +9,9 @@ set -euo pipefail
 cd /home/user
 
 EXPERIMENT="${1:-genimage_core}"
-FEATURES_DIR="data/genimage_features"
+FEATURES_DIR="${SIMLBR_FEATURES_DIR:-data/downloads/genimage/features}"
+GENIMAGE_DOWNLOADS_DIR="${SIMLBR_GENIMAGE_DOWNLOADS_DIR:-data/downloads/genimage/downloads}"
+GENIMAGE_EXTRACTED_DIR="${SIMLBR_GENIMAGE_EXTRACTED_DIR:-data/downloads/genimage/extracted}"
 SIMLBR_DIR="checkpoints/simlbr_genimage"
 BASELINE_DIR="checkpoints/baseline_genimage"
 SIMLBR_DEVICE="${SIMLBR_DEVICE:-cpu}"
@@ -27,8 +29,8 @@ fi
 
 echo "=== Preparing GenImage core features ==="
 python3 -m method.prepare_genimage_core \
-    --downloads_dir data/genimage/downloads \
-    --extracted_dir data/genimage/extracted \
+    --downloads_dir "$GENIMAGE_DOWNLOADS_DIR" \
+    --extracted_dir "$GENIMAGE_EXTRACTED_DIR" \
     --features_dir "$FEATURES_DIR" \
     --real_dir data/downloads/imagenet/train \
     --generators sd14 biggan midjourney \

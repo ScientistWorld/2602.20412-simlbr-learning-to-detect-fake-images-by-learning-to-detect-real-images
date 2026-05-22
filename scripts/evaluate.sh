@@ -2,7 +2,7 @@
 # Evaluate detector checkpoints against the paper's reusable metrics.
 #
 # Usage:
-#   bash scripts/evaluate.sh genimage data/genimage_features simlbr=checkpoints/.../best_model.pt [name=artifact ...]
+#   bash scripts/evaluate.sh genimage data/downloads/genimage/features simlbr=checkpoints/.../best_model.pt [name=artifact ...]
 #
 # Artifacts can be SimLBR-compatible `.pt` checkpoints or method-independent
 # prediction artifacts. A prediction directory should contain one file per
@@ -17,7 +17,7 @@ set -euo pipefail
 cd /home/user
 
 EXPERIMENT="${1:-genimage}"
-FEATURES_DIR="${2:-data/genimage_features}"
+FEATURES_DIR="${2:-data/downloads/genimage/features}"
 shift || true
 shift || true
 

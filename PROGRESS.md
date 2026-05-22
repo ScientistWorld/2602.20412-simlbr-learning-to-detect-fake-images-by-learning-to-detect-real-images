@@ -68,6 +68,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Added a generic prediction-artifact path to `eval/evaluate.py` so future methods can be scored without using the SimLBR checkpoint architecture
 - Corrected 512-sample job (`58c2d826-802`) completed the method and ablation runs, but strict validation rejected a diagnostic `n_generators` metric in `scores.json`; fixed `eval/evaluate.py` so official score metrics match `reference.json`
 - Validation job (`2533803b-441`) passed container scoring and structural validation with the corrected `scores.json`
+- Continuation audit fixed the portable download path layout: fetched GenImage archives, extracted images, and generated feature caches now default under `data/downloads/genimage/`; legacy local paths remain only as ignored cache artifacts on this machine
 
 ## Deviations from Paper
 

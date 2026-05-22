@@ -8,6 +8,7 @@ import os
 import numpy as np
 import onnxruntime as ort
 from PIL import Image
+from pathlib import Path
 from typing import Tuple, Optional
 from tqdm import tqdm
 
@@ -37,15 +38,29 @@ def load_dinov3_onnx(
         except Exception as exc:
             print(f"ONNX Runtime CUDA preload failed, provider selection will decide fallback: {exc}")
 
-    model_dir = os.path.join(
-        cache_dir,
-        f"models--{DINOV3_MODEL_ID.replace('/', '--')}/snapshots",
+    local_model_path = Path(
+        os.environ.get(
+            "SIMLBR_DINOV3_ONNX_PATH",
+            "/home/user/data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx/model.onnx",
+        )
     )
+    if local_model_path.exists():
+        model_path = str(local_model_path)
+    else:
+        model_dir = os.path.join(
+            cache_dir,
+            f"models--{DINOV3_MODEL_ID.replace('/', '--')}/snapshots",
+        )
+        if not os.path.isdir(model_dir):
+            raise FileNotFoundError(
+                "DINOv3 ONNX model not found. Run scripts/download.sh before "
+                "submitting compute jobs."
+            )
 
-    # Find the snapshot directory
-    snapshots = os.listdir(model_dir)
-    snapshot_dir = os.path.join(model_dir, snapshots[0], "onnx")
-    model_path = os.path.join(snapshot_dir, "model.onnx")
+        # Find the snapshot directory created by older HuggingFace-cache downloads.
+        snapshots = os.listdir(model_dir)
+        snapshot_dir = os.path.join(model_dir, snapshots[0], "onnx")
+        model_path = os.path.join(snapshot_dir, "model.onnx")
 
     session_options = ort.SessionOptions()
     session_options.intra_op_num_threads = int(os.environ.get("ORT_INTRA_OP_NUM_THREADS", "1"))

@@ -13,7 +13,7 @@ This is the scored gym target for the current reproduction. It tests whether a b
 Run the current scored comparison with:
 
 ```bash
-bash scripts/evaluate.sh genimage data/genimage_features \
+bash scripts/evaluate.sh genimage data/downloads/genimage/features \
   simlbr=checkpoints/simlbr_genimage/best_model.pt \
   simlbr_no_lbr=checkpoints/baseline_genimage/best_model.pt
 ```

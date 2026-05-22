@@ -15,34 +15,39 @@ export HF_HOME="/home/user/data/downloads/hf_cache"
 export HF_DATASETS_CACHE="/home/user/data/downloads/hf_cache/datasets"
 export HF_HUB_CACHE="/home/user/data/downloads/hf_cache/hub"
 export TRANSFORMERS_CACHE="/home/user/data/downloads/hf_cache/transformers"
-mkdir -p "$HF_HOME" "$HF_DATASETS_CACHE" "$HF_HUB_CACHE" data/genimage/downloads
-
-python3 - <<'PY'
-import importlib.util
-import subprocess
-import sys
-if importlib.util.find_spec("huggingface_hub") is None:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--user", "huggingface_hub", "tqdm"])
-PY
+mkdir -p "$HF_HOME" "$HF_DATASETS_CACHE" "$HF_HUB_CACHE" \
+    data/downloads/genimage/downloads \
+    data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx
 
 python3 <<'PY'
 import os
-from pathlib import Path
+import json
 import shutil
-from huggingface_hub import HfApi, hf_hub_download, snapshot_download
-from tqdm import tqdm
+import urllib.parse
+import urllib.request
+from pathlib import Path
 
 os.environ["HF_HOME"] = "/home/user/data/downloads/hf_cache"
 os.environ["HF_DATASETS_CACHE"] = "/home/user/data/downloads/hf_cache/datasets"
 os.environ["HF_HUB_CACHE"] = "/home/user/data/downloads/hf_cache/hub"
 os.environ["TRANSFORMERS_CACHE"] = "/home/user/data/downloads/hf_cache/transformers"
 
-snapshot_download(
-    "onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX",
-    cache_dir=os.environ["HF_HOME"],
-)
+def download(url: str, dest: Path):
+    if dest.exists():
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".tmp")
+    print(f"Downloading {url} -> {dest}")
+    with urllib.request.urlopen(url) as response, open(tmp, "wb") as out:
+        shutil.copyfileobj(response, out, length=1024 * 1024)
+    tmp.replace(dest)
 
-out_dir = Path("data/genimage/downloads")
+model_base = "https://huggingface.co/onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX/resolve/main/onnx"
+model_dir = Path("data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx")
+download(f"{model_base}/model.onnx", model_dir / "model.onnx")
+download(f"{model_base}/model.onnx_data", model_dir / "model.onnx_data")
+
+out_dir = Path("data/downloads/genimage/downloads")
 out_dir.mkdir(parents=True, exist_ok=True)
 
 generators = {
@@ -51,19 +56,23 @@ generators = {
     "Midjourney": "Midjourney_imagenet_midjourney",
 }
 
-api = HfApi()
-files = [s.rfilename for s in api.dataset_info("jzousz/GenImage").siblings]
+api_url = "https://huggingface.co/api/datasets/jzousz/GenImage"
+with urllib.request.urlopen(api_url) as response:
+    dataset_info = json.load(response)
+files = [s["rfilename"] for s in dataset_info["siblings"]]
 for gen_key, archive_base in generators.items():
     wanted = sorted(f for f in files if f.startswith(gen_key + "/"))
     if not wanted:
         raise RuntimeError(f"No GenImage files found for {gen_key}")
     print(f"{gen_key}: {len(wanted)} files")
-    for remote in tqdm(wanted, desc=gen_key):
+    for idx, remote in enumerate(wanted, start=1):
         dest = out_dir / remote.replace("/", "_")
         if dest.exists():
             continue
-        cached = hf_hub_download("jzousz/GenImage", remote, repo_type="dataset")
-        shutil.copy2(cached, dest)
+        quoted = urllib.parse.quote(remote)
+        url = f"https://huggingface.co/datasets/jzousz/GenImage/resolve/main/{quoted}"
+        print(f"[{gen_key} {idx}/{len(wanted)}] {remote}")
+        download(url, dest)
 PY
 
 if [ ! -d data/downloads/imagenet/train ]; then

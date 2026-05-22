@@ -1,7 +1,7 @@
 """Prepare a bounded GenImage feature cache for the SimLBR core claim.
 
 This module runs on compute nodes after `scripts/download.sh` has populated
-`data/genimage/downloads` and the shared HuggingFace cache. It extracts a
+`data/downloads/genimage/downloads` and the local HuggingFace cache. It extracts a
 limited number of images from the already-downloaded split archives, computes
 frozen DINOv3 ONNX features, and writes the artifact names consumed by
 `scripts/method.sh` and `scripts/evaluate.sh`.
