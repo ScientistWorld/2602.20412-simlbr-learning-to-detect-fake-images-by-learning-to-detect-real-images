@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 export PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
@@ -16,8 +16,8 @@ echo "Started: $(date)"
 echo "Device: ${SIMLBR_EVAL_DEVICE}"
 echo "=============================================="
 
-bash scripts/evaluate_train.sh genimage data/genimage_features
-bash scripts/evaluate_test.sh genimage data/genimage_features
+bash scripts/evaluate_train.sh genimage data/downloads/genimage/features
+bash scripts/evaluate_test.sh genimage data/downloads/genimage/features
 
 python3 validate.py --post-design --compare
 

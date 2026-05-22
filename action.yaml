@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim supported at reduced GenImage scale: SimLBR beats no-LBR on mean_accuracy 86.17 vs 83.79, reliability 2.46 vs 2.32, and WCE 65.43 vs 64.45; split validation also passes with train/test mean_accuracy 85.74/86.59 vs no-LBR 83.98/83.59."
+notes: "Made download and script paths repo-relative and aligned evaluation feature paths with the generated GenImage cache."

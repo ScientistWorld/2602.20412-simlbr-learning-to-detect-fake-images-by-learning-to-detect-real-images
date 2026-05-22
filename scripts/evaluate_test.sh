@@ -2,7 +2,7 @@
 # Evaluate the held-out test slice of the research-gym scoring split.
 #
 # Usage mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_test.sh genimage data/genimage_features method=artifact [name=artifact ...]
+#   bash scripts/evaluate_test.sh genimage data/downloads/genimage/features method=artifact [name=artifact ...]
 #
 # If scoring/scores_train.json exists, this script scores the same method
 # entries recorded there. Explicit artifacts may override or supplement paths,
@@ -12,10 +12,10 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 EXPERIMENT="${1:-genimage}"
-FEATURES_DIR="${2:-data/genimage_features}"
+FEATURES_DIR="${2:-data/downloads/genimage/features}"
 shift || true
 shift || true
 

@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 EXPERIMENT="${1:-genimage_core}"
 FEATURES_DIR="${SIMLBR_FEATURES_DIR:-data/downloads/genimage/features}"

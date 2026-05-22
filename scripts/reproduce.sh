@@ -9,7 +9,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 echo "=============================================="
 echo "SimLBR End-to-End Reproduction"

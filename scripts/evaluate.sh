@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 EXPERIMENT="${1:-genimage}"
 FEATURES_DIR="${2:-data/downloads/genimage/features}"

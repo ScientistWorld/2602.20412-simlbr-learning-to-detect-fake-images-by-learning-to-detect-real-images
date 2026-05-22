@@ -2,7 +2,7 @@
 # Evaluate the visible train slice of the research-gym scoring split.
 #
 # Usage mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_train.sh genimage data/genimage_features method=artifact [name=artifact ...]
+#   bash scripts/evaluate_train.sh genimage data/downloads/genimage/features method=artifact [name=artifact ...]
 #
 # If no artifacts are provided, the evaluator enumerates method artifacts from
 # disk instead of falling back to a hardcoded method name.
@@ -11,10 +11,10 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 EXPERIMENT="${1:-genimage}"
-FEATURES_DIR="${2:-data/genimage_features}"
+FEATURES_DIR="${2:-data/downloads/genimage/features}"
 shift || true
 shift || true
 

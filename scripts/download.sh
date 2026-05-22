@@ -8,13 +8,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+DOWNLOAD_ROOT="$PWD/data/downloads"
 
 echo "=== SimLBR downloads ==="
 
-export HF_HOME="/home/user/data/downloads/hf_cache"
-export HF_DATASETS_CACHE="/home/user/data/downloads/hf_cache/datasets"
-export HF_HUB_CACHE="/home/user/data/downloads/hf_cache/hub"
-export TRANSFORMERS_CACHE="/home/user/data/downloads/hf_cache/transformers"
+export HF_HOME="$DOWNLOAD_ROOT/hf_cache"
+export HF_DATASETS_CACHE="$DOWNLOAD_ROOT/hf_cache/datasets"
+export HF_HUB_CACHE="$DOWNLOAD_ROOT/hf_cache/hub"
+export TRANSFORMERS_CACHE="$DOWNLOAD_ROOT/hf_cache/transformers"
 mkdir -p "$HF_HOME" "$HF_DATASETS_CACHE" "$HF_HUB_CACHE" \
     data/downloads/genimage/downloads \
     data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx
@@ -26,11 +27,6 @@ import shutil
 import urllib.parse
 import urllib.request
 from pathlib import Path
-
-os.environ["HF_HOME"] = "/home/user/data/downloads/hf_cache"
-os.environ["HF_DATASETS_CACHE"] = "/home/user/data/downloads/hf_cache/datasets"
-os.environ["HF_HUB_CACHE"] = "/home/user/data/downloads/hf_cache/hub"
-os.environ["TRANSFORMERS_CACHE"] = "/home/user/data/downloads/hf_cache/transformers"
 
 def download(url: str, dest: Path):
     if dest.exists():

@@ -9,7 +9,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 EXPERIMENT="${1:-genimage}"
 
@@ -17,7 +17,7 @@ echo "=== Baseline (MLP without LBR): $EXPERIMENT ==="
 
 if [ "$EXPERIMENT" = "genimage" ]; then
     OUTPUT_DIR="checkpoints/baseline_genimage"
-    FEATURES_DIR="data/genimage_features"
+    FEATURES_DIR="data/downloads/genimage/features"
 
     echo "Training baseline MLP (no LBR) on GenImage..."
     python3 -m baseline.train_no_lbr \

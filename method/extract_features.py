@@ -30,7 +30,7 @@ def load_dinov3_onnx(
         output_name: name of the output tensor
     """
     if cache_dir is None:
-        cache_dir = os.environ.get("HF_HOME", "/home/user/data/downloads/hf_cache")
+        cache_dir = os.environ.get("HF_HOME", "data/downloads/hf_cache")
 
     if device == "cuda" and hasattr(ort, "preload_dlls"):
         try:
@@ -41,7 +41,7 @@ def load_dinov3_onnx(
     local_model_path = Path(
         os.environ.get(
             "SIMLBR_DINOV3_ONNX_PATH",
-            "/home/user/data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx/model.onnx",
+            "data/downloads/dinov3-vitb16-pretrain-lvd1689m-ONNX/onnx/model.onnx",
         )
     )
     if local_model_path.exists():
