@@ -32,7 +32,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Resubmitting after fixing split ZIP extraction and GPU ONNX Runtime packaging
+- Resubmitting a CPU-only bounded run after ONNX CUDA/cuDNN crashed during feature extraction
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -44,8 +44,9 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Used ONNX community version of DINOv3-ViT-Base (publicly accessible, 768-dim features)
 - First compute job (`b1efb858-4e1`) failed before training because Info-ZIP cannot extract selected files from GenImage true split ZIP volumes
 - Fixed split archive extraction by adding `p7zip-full` to the container and using `7z` for selected image members
-- Switched dependency from CPU `onnxruntime` to GPU `onnxruntime-gpu` plus `nvidia-cudnn-cu12`; the extractor preloads CUDA DLLs when available and falls back by provider selection
 - Package installation is isolated in the scheduler-managed overlay through `environment/setup.sh`; no runtime pip installs are used in job scripts
+- Second compute job (`9ce7eb78-9a3`) confirmed split extraction works but crashed in ONNX CUDA with a cuDNN frontend/sub-library mismatch before writing feature arrays
+- Current job configuration avoids the unstable ONNX CUDA provider by using CPU `onnxruntime` feature extraction with explicit one-thread session options
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
@@ -65,5 +66,5 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Scale
 - Using subset of generators (SD v1.4 for training, BigGAN + Midjourney for testing)
-- Current resubmitted run uses 500 real and 500 fake images per generator to fit the one-hour job window while exercising the same SimLBR algorithm and ablation
+- Current resubmitted run uses 128 real and 128 fake images per generator to fit the one-hour CPU job window while exercising the same SimLBR algorithm and ablation
 - 768-dim features (ViT-Base vs paper's exact model)

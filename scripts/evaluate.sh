@@ -29,5 +29,5 @@ python3 -m eval.evaluate \
     --features_dir "$FEATURES_DIR" \
     --experiment "$EXPERIMENT" \
     --hidden_dim 1024 \
-    --device cuda \
+    --device "${SIMLBR_EVAL_DEVICE:-cuda}" \
     --output scoring/scores.json

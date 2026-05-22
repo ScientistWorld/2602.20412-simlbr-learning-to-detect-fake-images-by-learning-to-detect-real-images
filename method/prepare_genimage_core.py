@@ -100,8 +100,10 @@ def select_images(root: Path, limit: int, seed: int):
 def extract_if_needed(extractor: DinoV3ONNXExtractor, paths, output: Path):
     if output.exists():
         arr = np.load(output)
-        print(f"{output.name}: cached {arr.shape}")
-        return
+        if arr.shape[0] >= len(paths):
+            print(f"{output.name}: cached {arr.shape}")
+            return
+        print(f"{output.name}: cached {arr.shape}, recomputing for {len(paths)} paths")
     feats, _, _ = extractor.extract(paths)
     if len(feats) == 0:
         raise RuntimeError(f"No features extracted for {output}")

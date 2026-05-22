@@ -12,6 +12,10 @@ EXPERIMENT="${1:-genimage_core}"
 FEATURES_DIR="data/genimage_features"
 SIMLBR_DIR="checkpoints/simlbr_genimage"
 BASELINE_DIR="checkpoints/baseline_genimage"
+SIMLBR_DEVICE="${SIMLBR_DEVICE:-cpu}"
+SIMLBR_MAX_REAL="${SIMLBR_MAX_REAL:-128}"
+SIMLBR_MAX_FAKE="${SIMLBR_MAX_FAKE:-128}"
+SIMLBR_EXTRACT_BATCH="${SIMLBR_EXTRACT_BATCH:-8}"
 
 if [ "$EXPERIMENT" != "genimage_core" ] && [ "$EXPERIMENT" != "genimage" ]; then
     echo "Unknown experiment: $EXPERIMENT"
@@ -25,10 +29,10 @@ python3 -m method.prepare_genimage_core \
     --features_dir "$FEATURES_DIR" \
     --real_dir data/downloads/imagenet/train \
     --generators sd14 biggan midjourney \
-    --max_real 500 \
-    --max_fake 500 \
-    --batch_size 32 \
-    --device cuda
+    --max_real "$SIMLBR_MAX_REAL" \
+    --max_fake "$SIMLBR_MAX_FAKE" \
+    --batch_size "$SIMLBR_EXTRACT_BATCH" \
+    --device "$SIMLBR_DEVICE"
 
 echo "=== Training SimLBR with latent blending regularization ==="
 python3 -m method.train \
@@ -43,7 +47,7 @@ python3 -m method.train \
     --max_epochs 10 \
     --patience 3 \
     --alpha_max 0.8 \
-    --device cuda
+    --device "$SIMLBR_DEVICE"
 
 echo "=== Training no-LBR ablation baseline ==="
 python3 -m method.train_baseline \
@@ -56,9 +60,10 @@ python3 -m method.train_baseline \
     --batch_size 500 \
     --max_epochs 10 \
     --patience 3 \
-    --device cuda
+    --device "$SIMLBR_DEVICE"
 
 echo "=== Evaluating method artifacts ==="
+SIMLBR_EVAL_DEVICE="$SIMLBR_DEVICE" \
 bash scripts/evaluate.sh genimage "$FEATURES_DIR" \
     simlbr="$SIMLBR_DIR/best_model.pt" \
     simlbr_no_lbr="$BASELINE_DIR/best_model.pt"

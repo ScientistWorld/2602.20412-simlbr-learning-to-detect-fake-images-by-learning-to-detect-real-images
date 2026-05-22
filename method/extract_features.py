@@ -47,13 +47,18 @@ def load_dinov3_onnx(
     snapshot_dir = os.path.join(model_dir, snapshots[0], "onnx")
     model_path = os.path.join(snapshot_dir, "model.onnx")
 
+    session_options = ort.SessionOptions()
+    session_options.intra_op_num_threads = int(os.environ.get("ORT_INTRA_OP_NUM_THREADS", "1"))
+    session_options.inter_op_num_threads = int(os.environ.get("ORT_INTER_OP_NUM_THREADS", "1"))
+    session_options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+
     # Determine ONNX Runtime providers
     if device == "cuda" and "CUDAExecutionProvider" in ort.get_available_providers():
         providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
     else:
         providers = ["CPUExecutionProvider"]
 
-    session = ort.InferenceSession(model_path, providers=providers)
+    session = ort.InferenceSession(model_path, sess_options=session_options, providers=providers)
     input_name = session.get_inputs()[0].name
     output_name = session.get_outputs()[0].name
 

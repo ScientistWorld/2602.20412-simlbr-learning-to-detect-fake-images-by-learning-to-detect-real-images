@@ -19,6 +19,13 @@ export HF_HOME="/home/user/data/downloads/hf_cache"
 export HF_DATASETS_CACHE="/home/user/data/downloads/hf_cache/datasets"
 export HF_HUB_CACHE="/home/user/data/downloads/hf_cache/hub"
 export TRANSFORMERS_CACHE="/home/user/data/downloads/hf_cache/transformers"
+export ORT_INTRA_OP_NUM_THREADS="${ORT_INTRA_OP_NUM_THREADS:-1}"
+export ORT_INTER_OP_NUM_THREADS="${ORT_INTER_OP_NUM_THREADS:-1}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export SIMLBR_DEVICE="${SIMLBR_DEVICE:-cpu}"
+export SIMLBR_MAX_REAL="${SIMLBR_MAX_REAL:-128}"
+export SIMLBR_MAX_FAKE="${SIMLBR_MAX_FAKE:-128}"
+export SIMLBR_EXTRACT_BATCH="${SIMLBR_EXTRACT_BATCH:-8}"
 
 python3 - <<'PY'
 import onnxruntime as ort

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-22 00:24] - none
+- Reviewed failed job `9ce7eb78-9a3`; split ZIP extraction succeeded for SD v1.4, BigGAN, and Midjourney, so the previous archive blocker is resolved.
+- The job crashed during ONNX CUDA feature extraction with a cuDNN frontend/sub-library mismatch before any features or checkpoints were written.
+- Reconfigured the bounded first run to use CPU ONNX feature extraction and CPU MLP training/evaluation at 128 real/fake samples per generator, preserving the SimLBR algorithm while avoiding the unstable CUDA provider.
+- Added explicit ONNX Runtime thread limits to avoid affinity and resource issues on one-CPU scheduler allocations.
+
 ### [2026-05-21 23:56] - none
 - Reviewed failed job `b1efb858-4e1`; it failed during GenImage split ZIP extraction before feature extraction or training.
 - Replaced selected-member extraction with `7z` support for true split ZIP archives and added `p7zip-full` to the container.
