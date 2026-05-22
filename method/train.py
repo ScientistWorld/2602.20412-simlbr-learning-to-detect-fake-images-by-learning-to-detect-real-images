@@ -76,10 +76,11 @@ class SimLBRDataset(torch.utils.data.TensorDataset):
     """
     Dataset that supports Latent Blending Regularization.
 
-    Each epoch contains clean real samples, clean fake samples, and an added
-    LBR stream where a real feature is blended with a fake feature and labeled
-    fake. This preserves the supervised BCE terms while adding the paper's
-    latent blending regularizer.
+    The paper samples a binary label for each real image. If the sampled label
+    is real, the clean real feature is used. If the label is fake, the real
+    feature is blended with a randomly sampled fake feature and the blended
+    latent is labeled fake. Clean fake features guide the perturbation but are
+    not used as direct positive samples in the SimLBR objective.
     """
 
     def __init__(
@@ -96,19 +97,14 @@ class SimLBRDataset(torch.utils.data.TensorDataset):
         self.n_fake = len(self.fake_features)
 
     def __len__(self):
-        return self.n_real + self.n_fake + self.n_real
+        return self.n_real
 
     def __getitem__(self, idx: int):
-        if idx < self.n_real:
+        if random.randint(0, 1) == 0:
             return self.real_features[idx], torch.tensor(0)
 
-        if idx < self.n_real + self.n_fake:
-            fake_idx = idx - self.n_real
-            return self.fake_features[fake_idx], torch.tensor(1)
-
-        real_idx = idx - self.n_real - self.n_fake
         fake_idx = random.randint(0, self.n_fake - 1)
-        real_feat = self.real_features[real_idx]
+        real_feat = self.real_features[idx]
         fake_feat = self.fake_features[fake_idx]
         alpha = sample_alpha(self.alpha_max).item()
         blended = alpha * real_feat + (1 - alpha) * fake_feat

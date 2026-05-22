@@ -13,9 +13,12 @@ FEATURES_DIR="data/genimage_features"
 SIMLBR_DIR="checkpoints/simlbr_genimage"
 BASELINE_DIR="checkpoints/baseline_genimage"
 SIMLBR_DEVICE="${SIMLBR_DEVICE:-cpu}"
-SIMLBR_MAX_REAL="${SIMLBR_MAX_REAL:-128}"
-SIMLBR_MAX_FAKE="${SIMLBR_MAX_FAKE:-128}"
+SIMLBR_MAX_REAL="${SIMLBR_MAX_REAL:-256}"
+SIMLBR_MAX_FAKE="${SIMLBR_MAX_FAKE:-256}"
 SIMLBR_EXTRACT_BATCH="${SIMLBR_EXTRACT_BATCH:-8}"
+SIMLBR_TRAIN_BATCH="${SIMLBR_TRAIN_BATCH:-128}"
+SIMLBR_MAX_EPOCHS="${SIMLBR_MAX_EPOCHS:-50}"
+SIMLBR_BASELINE_EPOCHS="${SIMLBR_BASELINE_EPOCHS:-50}"
 
 if [ "$EXPERIMENT" != "genimage_core" ] && [ "$EXPERIMENT" != "genimage" ]; then
     echo "Unknown experiment: $EXPERIMENT"
@@ -43,8 +46,8 @@ python3 -m method.train \
     --dropout 0.3 \
     --lr 1e-4 \
     --weight_decay 1e-2 \
-    --batch_size 500 \
-    --max_epochs 10 \
+    --batch_size "$SIMLBR_TRAIN_BATCH" \
+    --max_epochs "$SIMLBR_MAX_EPOCHS" \
     --patience 3 \
     --alpha_max 0.8 \
     --device "$SIMLBR_DEVICE"
@@ -57,8 +60,8 @@ python3 -m method.train_baseline \
     --hidden_dim 1024 \
     --lr 1e-4 \
     --weight_decay 1e-2 \
-    --batch_size 500 \
-    --max_epochs 10 \
+    --batch_size "$SIMLBR_TRAIN_BATCH" \
+    --max_epochs "$SIMLBR_BASELINE_EPOCHS" \
     --patience 3 \
     --device "$SIMLBR_DEVICE"
 

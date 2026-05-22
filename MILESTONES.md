@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-05-22 00:41] - method_runs
+- Job `58862413-00d` completed the full bounded pipeline: cached DINOv3 features, SimLBR training, no-LBR ablation training, evaluation, and `scoring/scores.json`.
+- The completed run reached `method_runs`, but not `core_claim`: SimLBR collapsed toward fake predictions (54.69% mean accuracy, 9.38% real recall) while no-LBR reached 95.18% mean accuracy.
+- Diagnosed a method mismatch: the implementation used clean real, clean fake, and blended fake samples as one imbalanced dataset, while the paper samples a binary label for each real image and uses either the clean real latent or a blended fake-labeled real latent.
+- Repaired the SimLBR dataset construction and resubmitting with 256-feature bounded subsets plus more update steps.
 
 ### [2026-05-22 00:37] - none
 - Reviewed failed job `88aff016-85a`; cached feature reuse worked and the run failed at the same optimizer-construction point.
