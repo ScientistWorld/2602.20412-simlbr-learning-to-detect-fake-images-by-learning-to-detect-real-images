@@ -5,27 +5,27 @@
 - SimLBR method implementation with Latent Blending Regularization
 - ONNX DINOv3-ViT-Base feature extraction (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
 - MLP classifier (2-layer, hidden_dim=1024, dropout=0.3)
-- LBR with α ~ Uniform(0.5, 0.8), with clean real, clean fake, and blended fake-labeled latent samples in each epoch
+- LBR with alpha ~ Uniform(0.5, 0.8), using the paper's sampled-label objective: clean real latents for real labels and blended real/fake latents for fake labels
 - BCEWithLogitsLoss training with Adam (lr=1e-4, weight_decay=1e-2)
 - Evaluation pipeline computing: accuracy, fake recall, real recall, std, reliability, WCE
 - Per-generator and aggregate metrics
 - GenImage dataset identified at jzousz/GenImage (HuggingFace, zip-split format)
 - ImageNet val set (~50K images) available locally as real images
 - ONNX DINOv3 model downloaded and verified working (~500MB)
-- Full scoring infrastructure (`reference.json`; `scores.json` will be written by the submitted job)
+- Full scoring infrastructure (`reference.json` and final `scores.json`)
 - `scoring/scores.json` is now produced by the compute job
 - All briefing documentation updated
-- `python validate.py --compare` passes before submission
+- `python validate.py --compare` passes on the final scores
 
 ## Results
 
-Job `fd26958d-797` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective.
+Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator.
 
 Current reproduced scores:
-- `simlbr`: mean accuracy 97.92%, WCE 96.09%, reliability 36.09
-- `simlbr_no_lbr`: mean accuracy 97.74%, WCE 95.57%, reliability 30.46
+- `simlbr`: mean accuracy 96.55%, std 1.60, WCE 94.34%, reliability 29.14
+- `simlbr_no_lbr`: mean accuracy 91.54%, std 8.65, WCE 79.49%, reliability 4.80
 
-This run supports the core claim at reduced scale. SimLBR is slightly better than the no-LBR ablation on mean accuracy, worst-case estimate, and reliability while maintaining high real recall (97.66%) and fake recall across SD v1.4, Midjourney, and BigGAN.
+This run supports the core claim at reduced scale. SimLBR improves mean accuracy, worst-case estimate, and reliability over the no-LBR ablation while preserving strong performance across SD v1.4, Midjourney, and BigGAN. The clearest robustness gap is on Midjourney: SimLBR reaches 94.34% accuracy and 92.58% fake recall, while no-LBR reaches 79.49% accuracy and 60.16% fake recall.
 
 Target metrics from paper (GenImage, SD v1.4 training):
 - Mean accuracy: 94.54% (vs AIDE 86.88%)
@@ -34,7 +34,6 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Resubmit a cleaner confirmation run after fixing stale per-generator real feature aliases so real and fake feature counts both refresh to the requested 256 samples
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -56,6 +55,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Fixed SimLBR training to use the paper's per-real binary label sampling procedure; for the bounded subset, increased the default feature count to 256 and training epochs to 50 so stochastic LBR sees enough data and updates
 - Sixth compute job (`fd26958d-797`) reached `core_claim`: corrected SimLBR beat no-LBR on mean accuracy, WCE, and reliability in the bounded GenImage setting
 - The sixth job exposed a stale cache issue where generator-specific real feature files stayed at 128 rows after `_shared_real_features.npy` was recomputed to 256; fixed `prepare_genimage_core.py` to refresh those aliases when their row count is stale
+- Seventh compute job (`889a137e-5e4`) confirmed the clean balanced result after the stale-cache fix and wrote the final `scoring/scores.json`
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
@@ -64,8 +64,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 ### Algorithm
 - Using ONNX DINOv3-ViT-Base instead of the (unavailable) gated DINOv3 models
 - Same MLP architecture (2-layer, hidden_dim=1024)
-- Same LBR formulation (α ~ Uniform(0.5, 0.8))
-- Same training hyperparameters (lr=1e-4, weight_decay=1e-2, batch_size=500)
+- Same LBR formulation (alpha ~ Uniform(0.5, 0.8)) and sampled-label training objective
+- Same optimizer hyperparameters (lr=1e-4, weight_decay=1e-2); the bounded run uses batch size 128 and 50 epochs instead of the paper's batch size 500 and 10 epochs because the 256-sample subset needs more optimizer updates
 
 ### Data
 - Real images: ImageNet val set (~50K images, local storage) instead of GenImage real set
@@ -75,6 +75,6 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ### Scale
 - Using subset of generators (SD v1.4 for training, BigGAN + Midjourney for testing)
-- Current completed run used 128 real and 128 fake images per generator to fit the one-hour CPU job window while exercising the same SimLBR algorithm and ablation
-- The bounded-subset retry uses 256 real/fake features per generator and 50 epochs rather than the paper's 10 epochs because small stochastic-label subsets otherwise give too few optimizer updates; the objective, optimizer, alpha range, and model architecture remain unchanged
+- Final completed run used 256 real and 256 fake features per generator to fit the CPU job window while exercising the same SimLBR algorithm and no-LBR ablation
+- The bounded-subset run uses 50 epochs rather than the paper's 10 epochs because small stochastic-label subsets otherwise give too few optimizer updates; the objective, optimizer, alpha range, and model architecture remain unchanged
 - 768-dim features (ViT-Base vs paper's exact model)

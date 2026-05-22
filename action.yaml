@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim
-notes: "Confirm core-claim run after fixing stale generator real-feature aliases; refresh real features to 256 rows, retrain SimLBR/no-LBR, evaluate, and overwrite scoring/scores.json with balanced feature counts."
+notes: "Confirmed core claim on bounded GenImage reproduction with balanced 256 real/fake features: SimLBR mean accuracy 96.55, WCE 94.34, reliability 29.14 vs no-LBR 91.54, WCE 79.49, reliability 4.80. Environment packaged and validated."

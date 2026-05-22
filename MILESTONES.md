@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-22 01:05] - core_claim
+- Job `889a137e-5e4` completed the balanced confirmation run with 256 real and 256 fake features per generator after refreshing stale feature aliases.
+- SimLBR outperformed the no-LBR ablation on mean accuracy (96.55% vs. 91.54%), reliability (29.14 vs. 4.80), and WCE (94.34% vs. 79.49%).
+- The largest generator-shift effect was on Midjourney fake recall: SimLBR reached 92.58% vs. 60.16% for the no-LBR ablation.
+- `python validate.py --compare` passes with the final `scoring/scores.json`.
+
 ### [2026-05-22 00:53] - core_claim
 - Job `fd26958d-797` completed the corrected sampled-label SimLBR objective and overwrote `scoring/scores.json`.
 - On the bounded GenImage reproduction, SimLBR improved over the no-LBR ablation on mean accuracy (97.92% vs. 97.74%), reliability (36.09 vs. 30.46), and WCE (96.09% vs. 95.57%).
@@ -67,4 +73,4 @@
 - This forces model to learn tight boundary around real image distribution
 
 ## Stop Justification
-- Not stopped; submitting a compute job to validate the repaired pipeline.
+- Stopping at `core_claim`: the reusable bounded GenImage environment is packaged, scored, and validated. Higher milestones would require extending the same pipeline to additional paper datasets or the full GenImage generator matrix.

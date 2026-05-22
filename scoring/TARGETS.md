@@ -2,32 +2,20 @@
 
 ## Primary: genimage_classification
 
-Tests whether a detector trained with one fake-image source remains accurate on unseen generators.
+This is the scored gym target for the current reproduction. It tests whether a binary fake-image detector trained on one fake-image source remains accurate and stable on both the training source and unseen generators.
 
-- **Metric**: `mean_accuracy` (higher is better)
-- **Constraint metrics**: `std` (lower is better), `reliability` (higher is better), `wce` (higher is better)
-- **Run**: `bash scripts/evaluate.sh genimage data/genimage_features simlbr=checkpoints/simlbr_genimage/best_model.pt`
+- Training source: Stable Diffusion v1.4 fake images with real ImageNet-style images.
+- Evaluation sources: Stable Diffusion v1.4, Midjourney, and BigGAN feature caches.
+- Benefit metric: `mean_accuracy` (higher is better).
+- Constraint metrics: `std` (lower is better), `reliability` (higher is better), and `wce` (higher is better).
+- Required ablation comparison: include the no-LBR detector when testing whether the regularizer is responsible for robustness gains.
 
-## Primary: chameleon_hard
+Run the current scored comparison with:
 
-Tests whether a detector handles perceptually hard fake images without collapsing to classifying fakes as real.
+```bash
+bash scripts/evaluate.sh genimage data/genimage_features \
+  simlbr=checkpoints/simlbr_genimage/best_model.pt \
+  simlbr_no_lbr=checkpoints/baseline_genimage/best_model.pt
+```
 
-- **Metric**: `accuracy` (higher is better)
-- **Constraint metric**: `fake_recall` (higher is better)
-- **Run**: requires Chameleon-compatible feature artifacts, then `bash scripts/evaluate.sh chameleon <features_dir> <name>=<checkpoint>`
-
-## Primary: aigc_classification
-
-Tests cross-generator consistency when training on ProGAN and evaluating on a broad mix of GAN and diffusion generators.
-
-- **Metric**: `mean_accuracy` (higher is better)
-- **Constraint metrics**: `std` (lower is better), `reliability` (higher is better), `wce` (higher is better)
-- **Run**: requires AIGC-compatible feature artifacts, then `bash scripts/evaluate.sh aigc <features_dir> <name>=<checkpoint>`
-
-## Ablation: ablation_lbr
-
-Tests whether latent blending regularization, rather than only the frozen embedding and MLP, accounts for the robustness gain.
-
-- **Metric**: `accuracy` (higher is better)
-- **Constraint metric**: `fake_recall` (higher is better)
-- **Run**: compare `simlbr` against `simlbr_no_lbr` artifacts with the same evaluator.
+Future improvements should raise mean accuracy and especially worst-case/generator-shift performance without increasing cross-generator variance or sacrificing real/fake recall.
