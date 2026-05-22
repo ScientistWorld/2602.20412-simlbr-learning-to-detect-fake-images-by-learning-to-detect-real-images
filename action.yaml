@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: none
-notes: "Retry bounded CPU SimLBR pipeline using cached 128-sample DINOv3 features after adding both PyTorch sys int-digit compatibility shims; train LBR and no-LBR MLPs, evaluate, and write scoring/scores.json."
+milestone: method_runs
+notes: "Run corrected paper-form SimLBR sampled-label objective on 256-feature bounded GenImage subsets, retrain no-LBR ablation, evaluate, and overwrite scoring/scores.json; goal is to move from method_runs to core_claim."
