@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-22 00:37] - none
+- Reviewed failed job `88aff016-85a`; cached feature reuse worked and the run failed at the same optimizer-construction point.
+- The previous shim covered `sys.get_int_max_str_digits`; PyTorch then required the paired `sys.set_int_max_str_digits`.
+- Moved the compatibility shim before PyTorch import and added the missing setter.
+- No milestone advance yet because training has still not completed.
+
 ### [2026-05-22 00:35] - none
 - Reviewed failed job `717a0e37-e82`; CPU ONNX feature extraction completed successfully and wrote all bounded GenImage feature arrays.
 - Training failed before the first optimizer step because the container's Python build lacks `sys.get_int_max_str_digits`, which recent PyTorch imports through `torch._dynamo`.

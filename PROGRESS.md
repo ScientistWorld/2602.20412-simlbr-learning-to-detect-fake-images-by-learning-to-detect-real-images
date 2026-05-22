@@ -48,7 +48,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Second compute job (`9ce7eb78-9a3`) confirmed split extraction works but crashed in ONNX CUDA with a cuDNN frontend/sub-library mismatch before writing feature arrays
 - Current job configuration avoids the unstable ONNX CUDA provider by using CPU `onnxruntime` feature extraction with explicit one-thread session options
 - Third compute job (`717a0e37-e82`) successfully wrote all 128-sample feature arrays, then failed when PyTorch optimizer initialization imported `torch._dynamo` and hit a missing `sys.get_int_max_str_digits` helper
-- Added a narrow compatibility shim in both training scripts and disabled TorchDynamo in `scripts/run.sh`
+- Fourth compute job (`88aff016-85a`) reused cached features successfully, then PyTorch required the paired `sys.set_int_max_str_digits` helper
+- Added both CPython int-digit helper shims before PyTorch import in both training scripts and disabled TorchDynamo in `scripts/run.sh`
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 

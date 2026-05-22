@@ -20,6 +20,13 @@ from pathlib import Path
 from datetime import datetime
 from typing import Optional
 
+if not hasattr(sys, "get_int_max_str_digits"):
+    # Some cluster Python builds omit these CPython helpers while recent
+    # PyTorch imports them through torch._dynamo during optimizer setup.
+    sys.get_int_max_str_digits = lambda: 0
+if not hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits = lambda maxdigits: None
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -27,12 +34,6 @@ from torch.utils.data import DataLoader, TensorDataset
 from tqdm import tqdm
 
 from method.model import FakeImageDetector
-
-
-if not hasattr(sys, "get_int_max_str_digits"):
-    # Some cluster Python builds omit this CPython helper while recent PyTorch
-    # imports it through torch._dynamo during optimizer construction.
-    sys.get_int_max_str_digits = lambda: 0
 
 
 def set_seed(seed: int = 42):
