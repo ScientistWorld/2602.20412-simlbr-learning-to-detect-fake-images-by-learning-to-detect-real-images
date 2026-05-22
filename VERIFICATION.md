@@ -2,50 +2,44 @@
 
 ## Initial Assessment
 
-The workspace started at milestone `core_claim`. The claimed milestone was
-justified: the reduced GenImage experiment has real method and ablation
-checkpoints, `scoring/scores.json` comes from running those artifacts, and the
-paper method improves mean accuracy, reliability, worst-case accuracy, and
-fake-image recall over the ablated comparator on the active scored setting.
+The workspace started at milestone `core_claim`. The claim remains justified:
+the active GenImage score is produced from real method and ablation artifacts,
+the evaluator reads those artifacts rather than paper values, and the reproduced
+method improves the no-LBR ablation on the main benefit metric and most
+constraint metrics in the reduced core setting.
 
 ## Issues Found
 
-- Critical: method-agnostic documentation leaked implementation details in
-  `briefing/evaluation.md` and `scoring/EXPERIMENTS.md`.
-- Minor: `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and
-  `scoring/DIRECTION.md` were more method-specific than future from-scratch
-  agents need.
-- Minor: `scripts/reproduce.sh` delegated to `scripts/run.sh`, which currently
-  performs a smoke test rather than the end-to-end reproduction path.
-- Minor: `validate.py --compare` reports warnings for the train/test split
-  evaluators because they use deterministic RNG slicing. Manual inspection
-  confirmed they slice existing method artifacts or prediction files rather
-  than regenerating the method.
+- Minor: `scripts/baseline.sh` contained an unused AIGC branch that referenced
+  data not downloaded by this gym, and it called the evaluator module directly
+  instead of the reusable `scripts/evaluate.sh` interface.
+- Minor: generated job logs, trajectory logs, and CUDA cache files were tracked
+  in git even though they are ignored generated artifacts.
+- Minor: `validate.py --compare` warns about deterministic RNG slicing in
+  `eval/train/` and `eval/test/`. Manual inspection confirms these evaluators
+  slice existing features, prediction files, or checkpoints and do not import
+  from `method/` or rerun the paper algorithm.
 
 ## Fixes Applied
 
-- Rewrote `briefing/evaluation.md` and `scoring/EXPERIMENTS.md` to describe
-  the task, metrics, artifact contract, and active experiment without exposing
-  architecture, algorithm, loss, or training recipe details.
-- Refined `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and
-  `scoring/DIRECTION.md` to keep the allowed research direction and constraints
-  high-level.
-- Updated `scripts/reproduce.sh` so it runs `scripts/method.sh` for the selected
-  scope and then validates scores with `python3 validate.py --compare`.
-- Verified representative download URLs from `scripts/download.sh` with HTTP
-  200 responses, including the model files, GenImage API, selected GenImage
-  archive paths, and Imagenette fallback archive.
-- Ran `python3 validate.py --compare`, `bash -n scripts/*.sh`, and
-  `python3 -m py_compile eval/evaluate.py eval/train/evaluate.py
-  eval/test/evaluate.py`.
+- Simplified `scripts/baseline.sh` to cover the active GenImage target only and
+  route scoring through `scripts/evaluate.sh`.
+- Removed tracked generated `jobs/`, `trajectory/`, and `.nv/ComputeCache`
+  artifacts from the repository.
+- Verified representative URLs in `scripts/download.sh`: DINOv3 ONNX files,
+  the GenImage Hugging Face API, SD v1.4/Midjourney/BigGAN GenImage archives,
+  and the Imagenette fallback archive all resolve successfully.
+- Re-ran lightweight checks: `python3 validate.py --compare`,
+  `bash -n scripts/*.sh`, and Python bytecode compilation for tracked method,
+  baseline, eval, and data Python files.
 
 ## Final Judgment
 
 The workspace is ready to serve as a research gym. Improve-mode agents can use
 the reproduced method, checkpoints, and scores; from-scratch agents can use the
-method-agnostic problem, data, and evaluator contract without needing the paper
-implementation. The main limitation is scale: only the reduced GenImage core
-setting is currently active in `scoring/scores.json`.
+method-agnostic problem statement, evaluator contract, and data download path
+without relying on the paper implementation. The main limitation is scale:
+`scoring/scores.json` currently covers only the reduced GenImage core setting.
 
 - Milestone: core_claim
 - Ready for gym use: yes

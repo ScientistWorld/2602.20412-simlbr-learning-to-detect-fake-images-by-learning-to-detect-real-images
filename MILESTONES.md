@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-22 02:19] - core_claim
+- Completed final quality verification while preserving the existing `core_claim` milestone
+- Verified method/problem separation, scoring semantics, train/test scorer wiring, and representative download URLs
+- Cleaned tracked generated logs/caches and tightened the packaged baseline script to use the reusable evaluator
+
 ### [2026-05-22 02:14] - core_claim
 - Preserved the existing reduced-scale `core_claim` result
 - Fixed optional packaging issues found by subagent review: stale feature helper, baseline CLI dropout flag, and explicit download scopes for GenImage expansion modes
