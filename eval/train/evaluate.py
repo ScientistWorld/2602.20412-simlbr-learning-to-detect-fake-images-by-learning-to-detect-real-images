@@ -285,6 +285,8 @@ def method_name_from_path(path: Path) -> str:
     for suffix in ("_genimage", "_checkpoint", "_predictions"):
         if name.endswith(suffix):
             name = name[:-len(suffix)]
+    if name == "baseline":
+        return "simlbr_no_lbr"
     return name
 
 
