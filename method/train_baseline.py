@@ -127,6 +127,7 @@ def main():
     parser.add_argument("--fake_features", type=str, required=True)
     parser.add_argument("--output", type=str, default="checkpoints/baseline")
     parser.add_argument("--hidden_dim", type=int, default=1024)
+    parser.add_argument("--dropout", type=float, default=0.3)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--weight_decay", type=float, default=1e-2)
     parser.add_argument("--batch_size", type=int, default=500)
@@ -143,6 +144,7 @@ def main():
         real_features=real_feats,
         fake_features=fake_feats,
         hidden_dim=args.hidden_dim,
+        dropout=args.dropout,
         lr=args.lr,
         weight_decay=args.weight_decay,
         batch_size=args.batch_size,

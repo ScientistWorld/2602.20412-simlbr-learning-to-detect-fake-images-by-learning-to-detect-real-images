@@ -18,8 +18,16 @@
 - `python validate.py --compare` passes on the final scores
 - Evaluator now writes all GenImage constraint metrics listed in `reference.json`: balanced accuracy, real/fake recall means, and recall-gap penalty
 - `scripts/method.sh` supports `genimage_plus` and `genimage_full` modes; `genimage_full` defaults to the paper's batch size 500 and 10-epoch schedule
+- `scripts/download.sh` now has explicit `SIMLBR_DOWNLOAD_SCOPE=core|plus|full` archive sets so the optional full GenImage mode has a documented download path
+- `scripts/baseline.sh` is compatible with the no-LBR trainer's CLI, including the dropout flag
+- The obsolete `method.extract_all` entrypoint now delegates to the maintained GenImage feature-preparation path instead of importing removed dataset helpers
 
 ## Results
+
+Packaging audit on 2026-05-22 02:14 UTC: subagent review confirmed that the
+implemented computation is recognizable SimLBR/LBR. Follow-up fixes repaired a
+broken optional baseline CLI flag, replaced a stale helper entrypoint, and made
+the GenImage download scope explicit. No reproduced scores changed.
 
 Push-forward audit on 2026-05-22: the repository evidence already satisfies
 `core_claim`, but the last `action.yaml` omitted a `milestone` field and was
@@ -58,6 +66,10 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Optional ADM expansion was prepared in code, but the 36 GB ADM archive download was stopped because transfer speed made same-turn completion impractical
 - Final verification passed with the method-agnostic documentation repaired and
   `scripts/reproduce.sh` corrected to call the actual reproduction pipeline.
+- Subagent audit found optional packaging issues after final verification: a
+  stale `method.extract_all` helper, a no-LBR CLI mismatch in `scripts/baseline.sh`,
+  and unclear download coverage for optional GenImage expansion modes. These
+  have been fixed; the active scored core path is unchanged.
 
 ## Issues Encountered
 
@@ -105,3 +117,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Current completed run used 512 real and 512 fake features per generator while exercising the same SimLBR algorithm and no-LBR ablation
 - The bounded-subset run uses 50 epochs rather than the paper's 10 epochs because small stochastic-label subsets otherwise give too few optimizer updates; the objective, optimizer, alpha range, and model architecture remain unchanged
 - 768-dim features (ViT-Base vs paper's exact model)
+- The default download/reproduction scope remains the bounded GenImage core
+  setting; optional larger GenImage scopes require setting
+  `SIMLBR_DOWNLOAD_SCOPE=plus` or `SIMLBR_DOWNLOAD_SCOPE=full` before running
+  `scripts/download.sh`.
