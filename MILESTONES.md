@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -8,3 +8,8 @@
 - Implemented SimLBR's DINOv3 latent feature pipeline, sampled-label Latent Blending Regularization objective, and MLP detector.
 - Ran the bounded GenImage core experiment using SD v1.4 training fakes and shifted Midjourney/BigGAN test fakes.
 - Reproduced the paper's central effect at reduced scale: SimLBR beat the no-LBR ablation on mean accuracy, reliability, and worst-case estimate.
+
+### [2026-05-22 01:04] - method_runs
+- Continued audit reset the milestone to `method_runs`.
+- Found that the previous `core_claim` scores used a feature preprocessing path that resized non-square images incorrectly.
+- Fixed preprocessing, patch-token pooling, and generic prediction-artifact evaluation; submitting a corrected run to re-establish `core_claim`.

@@ -19,3 +19,5 @@ bash scripts/evaluate.sh genimage data/genimage_features \
 ```
 
 Future improvements should raise mean accuracy and especially worst-case/generator-shift performance without increasing cross-generator variance or sacrificing real/fake recall.
+
+`scripts/evaluate.sh` accepts either SimLBR-compatible checkpoints or generic prediction artifacts. For a method with a different architecture, write a prediction directory containing `sd14`, `midjourney`, and `biggan` files in NPZ, JSON/JSONL, or CSV format with labels and predicted labels; the evaluator will score those artifacts without importing `method/`.

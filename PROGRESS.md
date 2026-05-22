@@ -21,6 +21,8 @@
 
 Job `889a137e-5e4` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective and balanced 256 real/fake feature caches per generator. This establishes `core_claim`.
 
+Continuation audit note: the previous result used the older ONNX preprocessing implementation. Since that preprocessing was fixed after the run, the milestone is temporarily reset to `method_runs` until the corrected 512-sample job completes.
+
 Current reproduced scores:
 - `simlbr`: mean accuracy 96.55%, std 1.60, WCE 94.34%, reliability 29.14
 - `simlbr_no_lbr`: mean accuracy 91.54%, std 8.65, WCE 79.49%, reliability 4.80
@@ -60,6 +62,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 - Fixed ONNX preprocessing before the next run: resize now uses short-edge 256 plus center crop 224, and DINOv3 pooling excludes special/register tokens when present
+- Added a generic prediction-artifact path to `eval/evaluate.py` so future methods can be scored without using the SimLBR checkpoint architecture
 
 ## Deviations from Paper
 

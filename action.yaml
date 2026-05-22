@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Run corrected SimLBR bounded GenImage reproduction at 512 real/fake samples per generator with fixed DINO preprocessing and explicit 3-generator evaluation."
+milestone: method_runs
+notes: "Audit found the prior core-claim scores used stale preprocessing. Run corrected SimLBR bounded GenImage reproduction at 512 real/fake samples per generator with fixed DINO preprocessing, patch-token pooling, and explicit 3-generator evaluation."

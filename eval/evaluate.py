@@ -7,6 +7,7 @@ accuracy, recall, reliability score, and worst-case estimates.
 import os
 import json
 import argparse
+import csv
 import numpy as np
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional
@@ -81,6 +82,66 @@ def evaluate_model_on_features(
     }
 
 
+def metrics_from_arrays(labels: np.ndarray, preds: np.ndarray) -> Dict[str, float]:
+    """Compute detector metrics from generic prediction artifacts."""
+    labels = labels.astype(np.int64)
+    preds = preds.astype(np.int64)
+    if labels.shape != preds.shape:
+        raise ValueError(f"labels and preds shape mismatch: {labels.shape} vs {preds.shape}")
+    if len(labels) == 0:
+        raise ValueError("empty prediction artifact")
+
+    correct = preds == labels
+    real_mask = labels == 0
+    fake_mask = labels == 1
+    real_recall = correct[real_mask].mean() if real_mask.any() else 0.0
+    fake_recall = correct[fake_mask].mean() if fake_mask.any() else 0.0
+    return {
+        "accuracy": float(correct.mean() * 100),
+        "real_recall": float(real_recall * 100),
+        "fake_recall": float(fake_recall * 100),
+        "n_samples": int(len(labels)),
+        "n_real": int(real_mask.sum()),
+        "n_fake": int(fake_mask.sum()),
+    }
+
+
+def load_prediction_artifact(path: Path) -> Tuple[np.ndarray, np.ndarray]:
+    """Load a method-independent prediction artifact.
+
+    Supported formats:
+    - NPZ with `labels` and either `preds`, `predictions`, or `y_pred`
+    - JSON/JSONL records with `label` and `pred`/`prediction`
+    - CSV with `label` and `pred`/`prediction` columns
+    """
+    if path.suffix == ".npz":
+        arr = np.load(path)
+        labels = arr["labels"]
+        pred_key = next(k for k in ("preds", "predictions", "y_pred") if k in arr)
+        return labels, arr[pred_key]
+
+    if path.suffix in {".json", ".jsonl"}:
+        rows = []
+        with open(path) as f:
+            if path.suffix == ".jsonl":
+                rows = [json.loads(line) for line in f if line.strip()]
+            else:
+                data = json.load(f)
+                rows = data["predictions"] if isinstance(data, dict) and "predictions" in data else data
+        labels = np.array([row["label"] for row in rows])
+        preds = np.array([row.get("pred", row.get("prediction")) for row in rows])
+        return labels, preds
+
+    if path.suffix == ".csv":
+        with open(path, newline="") as f:
+            rows = list(csv.DictReader(f))
+        labels = np.array([int(row["label"]) for row in rows])
+        preds = np.array([int(row.get("pred", row.get("prediction"))) for row in rows])
+        return labels, preds
+
+    raise ValueError(f"Unsupported prediction artifact format: {path}")
+
+
 def load_model(
     checkpoint_path: str,
     feature_dim: int,
@@ -115,7 +176,37 @@ def evaluate_all_generators(
     Returns:
         Dict mapping generator name -> metrics dict
     """
-    # Load a sample feature to get the dimension
+    artifact = Path(checkpoint_path)
+    if artifact.is_dir():
+        results = {}
+        missing = []
+        for gen in generators:
+            candidates = [
+                artifact / f"{gen}.npz",
+                artifact / f"{gen}.json",
+                artifact / f"{gen}.jsonl",
+                artifact / f"{gen}.csv",
+            ]
+            pred_path = next((p for p in candidates if p.exists()), None)
+            if pred_path is None:
+                missing.append(gen)
+                continue
+            labels, preds = load_prediction_artifact(pred_path)
+            metrics = metrics_from_arrays(labels, preds)
+            results[gen] = metrics
+            print(f"  {gen}: acc={metrics['accuracy']:.2f}, "
+                  f"fake_recall={metrics['fake_recall']:.2f}, "
+                  f"real_recall={metrics['real_recall']:.2f}, "
+                  f"n={metrics['n_samples']}")
+        if missing:
+            raise FileNotFoundError(f"Missing prediction artifacts for generators: {missing}")
+        return results
+
+    if artifact.suffix in {".npz", ".json", ".jsonl", ".csv"}:
+        labels, preds = load_prediction_artifact(artifact)
+        return {"aggregate": metrics_from_arrays(labels, preds)}
+
+    # Load a sample feature to get the dimension for SimLBR-compatible checkpoints.
     sample_path = Path(features_dir)
     sample_files = list(sample_path.glob("*_features.npy"))
     if sample_files:
@@ -132,8 +223,7 @@ def evaluate_all_generators(
         fake_path = Path(features_dir) / f"{gen}_fake_features.npy"
 
         if not real_path.exists() or not fake_path.exists():
-            print(f"Warning: features not found for generator {gen}")
-            continue
+            raise FileNotFoundError(f"Features not found for generator {gen}: {real_path}, {fake_path}")
 
         real_feats = np.load(real_path)
         fake_feats = np.load(fake_path)
@@ -163,6 +253,8 @@ def compute_aggregate_metrics(
         Dict with mean_accuracy, std, reliability, wce, etc.
     """
     accuracies = [r["accuracy"] for r in per_generator_results.values()]
+    if not accuracies:
+        raise ValueError("No generator results were produced")
     mean_acc = np.mean(accuracies)
     std_acc = np.std(accuracies)
     wce = np.min(accuracies)  # Worst-case estimate
