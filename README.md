@@ -357,6 +357,25 @@ The core challenge is **generalization**: a detector trained on one generative m
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 17 total (4 completed, 12 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-22 01:30] - core_claim
+- Verified the corrected bounded GenImage reproduction with `python3 validate.py --compare`
+- SimLBR runs the paper's DINOv3 latent blending objective end-to-end and beats the no-LBR ablation on mean accuracy, reliability, and worst-case estimate
+- Reproduction is reduced scale: SD v1.4 training source with SD v1.4, Midjourney, and BigGAN evaluation at 512 real/fake samples per generator
+
+### [2026-05-22 01:27] - method_runs
+- Completed container validation/rescore after fixing ONNX preprocessing and evaluator schema issues
+- Method artifacts and evaluation artifacts are present in `checkpoints/` and `scoring/scores.json`
+
+</details>
+
 
 ---
 
