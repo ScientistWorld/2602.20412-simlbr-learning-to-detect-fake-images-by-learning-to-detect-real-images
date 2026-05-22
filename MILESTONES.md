@@ -14,4 +14,4 @@
 - Method artifacts and evaluation artifacts are present in `checkpoints/` and `scoring/scores.json`
 
 ## Stop Justification
-- Core claim is established at bounded scale; remaining work would expand to AIGC, Chameleon, or the full GenImage generator matrix.
+- Completed at milestone `core_claim`.
