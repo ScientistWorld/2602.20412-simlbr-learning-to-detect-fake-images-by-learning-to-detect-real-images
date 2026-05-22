@@ -29,6 +29,7 @@ DEFAULT_GENERATORS = {
         "sd14", "sd15", "vqdm", "wukong", "dalle2",
     ],
     "chameleon": ["chameleon"],
+    "ablation": ["chameleon"],
 }
 
 
@@ -94,10 +95,14 @@ def metrics_from_arrays(labels: np.ndarray, preds: np.ndarray) -> Dict[str, floa
     fake_mask = labels == 1
     real_recall = correct[real_mask].mean() if real_mask.any() else 0.0
     fake_recall = correct[fake_mask].mean() if fake_mask.any() else 0.0
+    balanced_accuracy = 0.5 * (real_recall + fake_recall)
+    recall_gap = abs(real_recall - fake_recall)
     return {
         "accuracy": float(correct.mean() * 100),
+        "balanced_accuracy": float(balanced_accuracy * 100),
         "real_recall": float(real_recall * 100),
         "fake_recall": float(fake_recall * 100),
+        "recall_gap": float(recall_gap * 100),
         "n_samples": int(len(labels)),
         "n_real": int(real_mask.sum()),
         "n_fake": int(fake_mask.sum()),
@@ -179,10 +184,14 @@ def evaluate_model_on_features(
         fake_mask = labels_t == 1
         real_recall = correct[real_mask].float().mean().item() if real_mask.any() else 0.0
         fake_recall = correct[fake_mask].float().mean().item() if fake_mask.any() else 0.0
+        balanced_accuracy = 0.5 * (real_recall + fake_recall)
+        recall_gap = abs(real_recall - fake_recall)
         return {
             "accuracy": float(correct.float().mean().item() * 100),
+            "balanced_accuracy": float(balanced_accuracy * 100),
             "real_recall": float(real_recall * 100),
             "fake_recall": float(fake_recall * 100),
+            "recall_gap": float(recall_gap * 100),
             "n_samples": int(len(labels_t)),
             "n_real": int(real_mask.sum().item()),
             "n_fake": int(fake_mask.sum().item()),
@@ -250,6 +259,10 @@ def evaluate_artifact(
 
 def aggregate(per_generator_results: Dict[str, Dict[str, float]], baseline_acc: float = 50.0) -> Dict[str, float]:
     accuracies = np.array([r["accuracy"] for r in per_generator_results.values()], dtype=float)
+    balanced_accuracies = np.array([r["balanced_accuracy"] for r in per_generator_results.values()], dtype=float)
+    real_recalls = np.array([r["real_recall"] for r in per_generator_results.values()], dtype=float)
+    fake_recalls = np.array([r["fake_recall"] for r in per_generator_results.values()], dtype=float)
+    recall_gaps = np.array([r["recall_gap"] for r in per_generator_results.values()], dtype=float)
     if len(accuracies) == 0:
         raise ValueError("No generator results were produced")
     mean_acc = float(np.mean(accuracies))
@@ -257,6 +270,10 @@ def aggregate(per_generator_results: Dict[str, Dict[str, float]], baseline_acc: 
     reliability = float((mean_acc - baseline_acc) / std_acc) if std_acc > 0 else 0.0
     return {
         "mean_accuracy": mean_acc,
+        "mean_balanced_accuracy": float(np.mean(balanced_accuracies)),
+        "mean_real_recall": float(np.mean(real_recalls)),
+        "mean_fake_recall": float(np.mean(fake_recalls)),
+        "mean_recall_gap": float(np.mean(recall_gaps)),
         "std": std_acc,
         "reliability": reliability,
         "wce": float(np.min(accuracies)),
@@ -315,6 +332,8 @@ def discover_method_artifacts(generators: List[str]) -> Dict[str, str]:
 def experiment_output_name(experiment: str) -> str:
     if experiment in {"genimage", "aigc"}:
         return f"{experiment}_classification"
+    if experiment == "ablation":
+        return "ablation_lbr"
     return "chameleon_hard"
 
 
@@ -331,7 +350,7 @@ def main() -> None:
                         help="Method artifact. Use NAME=PATH or PATH. If omitted, artifacts are enumerated from disk.")
     parser.add_argument("--features_dir", type=str, required=True)
     parser.add_argument("--experiment", type=str, default="genimage",
-                        choices=["genimage", "aigc", "chameleon"])
+                        choices=["genimage", "aigc", "chameleon", "ablation"])
     parser.add_argument("--hidden_dim", type=int, default=1024)
     parser.add_argument("--generators", nargs="+", default=None)
     parser.add_argument("--output", type=str, default="scoring/scores_train.json")
@@ -356,7 +375,10 @@ def main() -> None:
             chameleon_metrics = results.get("chameleon", {})
             all_method_scores[method_name] = {
                 "accuracy": chameleon_metrics.get("accuracy", 0.0),
+                "balanced_accuracy": chameleon_metrics.get("balanced_accuracy", 0.0),
+                "real_recall": chameleon_metrics.get("real_recall", 0.0),
                 "fake_recall": chameleon_metrics.get("fake_recall", 0.0),
+                "recall_gap": chameleon_metrics.get("recall_gap", 0.0),
             }
 
     exp_name = experiment_output_name(args.experiment)
