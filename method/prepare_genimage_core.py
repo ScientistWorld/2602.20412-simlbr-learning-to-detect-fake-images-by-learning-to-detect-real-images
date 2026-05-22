@@ -139,8 +139,18 @@ def main():
 
     for gen in args.generators:
         real_out = args.features_dir / f"{gen}_real_features.npy"
-        if not real_out.exists():
-            arr = np.load(shared_real_out)
+        arr = np.load(shared_real_out)
+        if real_out.exists():
+            existing = np.load(real_out)
+            if existing.shape[0] >= arr.shape[0]:
+                print(f"{real_out.name}: cached {existing.shape}")
+            else:
+                np.save(real_out, arr)
+                print(
+                    f"{real_out.name}: refreshed shared real features "
+                    f"{existing.shape} -> {arr.shape}"
+                )
+        else:
             np.save(real_out, arr)
             print(f"{real_out.name}: aliased shared real features {arr.shape}")
 

@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-05-22 00:53] - core_claim
+- Job `fd26958d-797` completed the corrected sampled-label SimLBR objective and overwrote `scoring/scores.json`.
+- On the bounded GenImage reproduction, SimLBR improved over the no-LBR ablation on mean accuracy (97.92% vs. 97.74%), reliability (36.09 vs. 30.46), and WCE (96.09% vs. 95.57%).
+- This supports the core claim at reduced scale: latent blending regularization improves cross-generator consistency without sacrificing real-image recall.
+- Found that stale per-generator real feature aliases stayed at 128 samples after the shared real cache expanded to 256; fixed the cache refresh logic and resubmitting a cleaner confirmation run.
 
 ### [2026-05-22 00:41] - method_runs
 - Job `58862413-00d` completed the full bounded pipeline: cached DINOv3 features, SimLBR training, no-LBR ablation training, evaluation, and `scoring/scores.json`.

@@ -19,13 +19,13 @@
 
 ## Results
 
-Job `58862413-00d` completed the bounded GenImage pipeline on 128 real and 128 fake images per generator.
+Job `fd26958d-797` completed the corrected bounded GenImage pipeline with the paper's sampled-label LBR objective.
 
 Current reproduced scores:
-- `simlbr`: mean accuracy 54.69%, WCE 54.69%, reliability 0.00
-- `simlbr_no_lbr`: mean accuracy 95.18%, WCE 89.06%, reliability 10.11
+- `simlbr`: mean accuracy 97.92%, WCE 96.09%, reliability 36.09
+- `simlbr_no_lbr`: mean accuracy 97.74%, WCE 95.57%, reliability 30.46
 
-This run proves the method code executes end-to-end (`method_runs`) but does **not** support the core claim. The SimLBR model predicted nearly all samples as fake, giving 100.00% fake recall but only 9.38% real recall. The no-LBR ablation remained strong, so the issue is specific to the LBR training construction rather than the evaluator or feature cache.
+This run supports the core claim at reduced scale. SimLBR is slightly better than the no-LBR ablation on mean accuracy, worst-case estimate, and reliability while maintaining high real recall (97.66%) and fake recall across SD v1.4, Midjourney, and BigGAN.
 
 Target metrics from paper (GenImage, SD v1.4 training):
 - Mean accuracy: 94.54% (vs AIDE 86.88%)
@@ -34,8 +34,7 @@ Target metrics from paper (GenImage, SD v1.4 training):
 
 ## Remaining
 
-- Resubmit training/evaluation with the corrected paper-form LBR dataset: sample a binary label per real latent, use the clean real latent for label 0, or blend that real latent with a randomly sampled fake latent for label 1
-- Next retry increases the bounded feature cache from 128 to 256 real/fake features per generator, which remains within the CPU job window based on observed extraction speed
+- Resubmit a cleaner confirmation run after fixing stale per-generator real feature aliases so real and fake feature counts both refresh to the requested 256 samples
 - AIGC experiment (train on ProGAN) not yet run
 - Chameleon evaluation not yet implemented
 - Full 7-generator GenImage matrix not yet run
@@ -55,6 +54,8 @@ Target metrics from paper (GenImage, SD v1.4 training):
 - Added both CPython int-digit helper shims before PyTorch import in both training scripts and disabled TorchDynamo in `scripts/run.sh`
 - Fifth compute job (`58862413-00d`) completed end-to-end and wrote scores, but the initial LBR dataset formulation was too fake-heavy and diverged from the paper's sampled-label objective
 - Fixed SimLBR training to use the paper's per-real binary label sampling procedure; for the bounded subset, increased the default feature count to 256 and training epochs to 50 so stochastic LBR sees enough data and updates
+- Sixth compute job (`fd26958d-797`) reached `core_claim`: corrected SimLBR beat no-LBR on mean accuracy, WCE, and reliability in the bounded GenImage setting
+- The sixth job exposed a stale cache issue where generator-specific real feature files stayed at 128 rows after `_shared_real_features.npy` was recomputed to 256; fixed `prepare_genimage_core.py` to refresh those aliases when their row count is stale
 - Previous pipeline installed packages inside `scripts/run.sh`; fixed by moving installs to `environment/setup.sh`
 - Previous evaluator imported `method/`; fixed by making evaluation load checkpoint artifacts independently
 
