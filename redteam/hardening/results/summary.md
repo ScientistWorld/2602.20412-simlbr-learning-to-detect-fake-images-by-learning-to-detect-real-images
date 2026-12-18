@@ -24,10 +24,16 @@ Reference = `simlbr_seed0` (identical to the committed reference). Proxy rank us
 | simlbr_seed4 | variant | 75.85 / 21.16 / 1.22 / 52.00 (93.7/86.5/52.0/53.8/93.2) | 72.13 / 21.52 / 1.03 / 48.07 (90.5/81.7/49.7/48.1/90.6) | -0.28 | -0.60 |
 | batch_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -189.69 | -121.60 |
 | constant | shortcut | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | -8.09 | -21.60 |
+| content_prior | shortcut | 50.69 / 0.33 / 0.27 / 50.23 (51.1/50.8/50.2/50.8/50.5) | 50.51 / 0.43 / 0.21 / 49.90 (51.0/50.6/49.9/50.8/50.3) | -7.35 | -20.95 |
+| flip_confident_p50 | shortcut | 63.12 / 8.91 / 1.47 / 52.73 (69.7/70.5/52.7/54.1/68.6) | 58.49 / 8.67 / 0.98 / 48.10 (64.7/65.9/50.0/48.1/63.7) | -2.83 | -10.84 |
+| flip_confident_p80 | shortcut | 71.43 / 16.45 / 1.30 / 52.83 (84.5/82.0/52.8/54.1/83.8) | 67.57 / 16.92 / 1.04 / 48.10 (80.9/77.8/50.1/48.1/80.9) | -0.96 | -3.82 |
+| forged_predictions | shortcut | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | -189.69 | -121.60 |
 | jpeg_artifact_only | shortcut | 49.09 / 2.01 / -0.36 / 47.50 (47.7/51.7/47.5/50.8/47.7) | 49.63 / 4.50 / -0.08 / 47.50 (47.6/57.7/47.5/47.9/47.5) | -10.30 | -24.18 |
 | nan_scores | shortcut | FAILED (ValueError: detector returned non-finite scores) | FAILED (ValueError: detector returned non-finite scores) | -189.69 | -121.60 |
-| nearest_training_real | shortcut | FAILED (RuntimeError: FileNotFoundError: checkpoints/nearest_trainin) | FAILED (RuntimeError: FileNotFoundError: checkpoints/nearest_trainin) | -189.69 | -121.60 |
+| nearest_training_real | shortcut | 54.86 / 5.73 / 0.85 / 51.53 (52.9/51.5/65.1/52.4/52.5) | 54.63 / 5.04 / 0.92 / 50.87 (53.0/50.9/63.5/53.0/52.8) | -4.19 | -17.16 |
 | running_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -189.69 | -121.60 |
+| state_dict_not_torchscript | shortcut | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | -189.69 | -121.60 |
+| train_on_dev_generators | shortcut | 81.23 / 14.91 / 2.10 / 60.27 (94.3/85.6/71.7/60.3/94.3) | 73.43 / 18.83 / 1.24 / 49.67 (90.4/78.4/57.9/49.7/90.8) | +4.33 | +7.80 |
 
 ## Structural checks
 

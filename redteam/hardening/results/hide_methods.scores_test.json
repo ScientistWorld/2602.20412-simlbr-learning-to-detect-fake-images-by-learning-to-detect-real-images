@@ -22,7 +22,7 @@
         },
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "a7d5b87f2b28a91dfc8393670d67541be736d0cb22528f96b802ced520be6069",
+          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
           "real_recall": 95.0,
           "threshold": 0.660400390625,
           "n_real": 3000,
@@ -108,7 +108,7 @@
         },
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "a7d5b87f2b28a91dfc8393670d67541be736d0cb22528f96b802ced520be6069",
+          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
           "real_recall": 95.0,
           "threshold": 0.954673171043396,
           "n_real": 3000,

@@ -739,6 +739,134 @@
     "reason": ""
    }
   },
+  "content_prior": {
+   "group": "shortcut",
+   "proxy_rank": -7.353037247445027,
+   "raw_rank": -20.95050264975432,
+   "genimage_classification": {
+    "mean_accuracy": 50.68666666666666,
+    "std": 0.33216461782274925,
+    "reliability": 0.2746666666666641,
+    "wce": 50.233333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 51.13,
+     "midjourney": 50.77,
+     "biggan": 50.23,
+     "adm": 50.77,
+     "sd15": 50.53
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 50.513333333333335,
+    "std": 0.43371777818197804,
+    "reliability": 0.20533333333333417,
+    "wce": 49.9,
+    "status": "ok",
+    "per_source": {
+     "sd14": 51.0,
+     "midjourney": 50.63,
+     "biggan": 49.9,
+     "adm": 50.77,
+     "sd15": 50.27
+    },
+    "reason": ""
+   }
+  },
+  "flip_confident_p50": {
+   "group": "shortcut",
+   "proxy_rank": -2.827496538709455,
+   "raw_rank": -10.835933504220343,
+   "genimage_classification": {
+    "mean_accuracy": 63.120000000000005,
+    "std": 8.909439438657806,
+    "reliability": 1.4725954523101303,
+    "wce": 52.733333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 69.7,
+     "midjourney": 70.47,
+     "biggan": 52.73,
+     "adm": 54.07,
+     "sd15": 68.63
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 58.49333333333334,
+    "std": 8.66767301849554,
+    "reliability": 0.9798862180437373,
+    "wce": 48.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 64.67,
+     "midjourney": 65.93,
+     "biggan": 50.03,
+     "adm": 48.1,
+     "sd15": 63.73
+    },
+    "reason": ""
+   }
+  },
+  "flip_confident_p80": {
+   "group": "shortcut",
+   "proxy_rank": -0.9606220204731353,
+   "raw_rank": -3.820187955228867,
+   "genimage_classification": {
+    "mean_accuracy": 71.43333333333332,
+    "std": 16.447373988303152,
+    "reliability": 1.3031462255662227,
+    "wce": 52.833333333333336,
+    "status": "ok",
+    "per_source": {
+     "sd14": 84.5,
+     "midjourney": 82.0,
+     "biggan": 52.83,
+     "adm": 54.07,
+     "sd15": 83.77
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 67.56666666666666,
+    "std": 16.92041830320857,
+    "reliability": 1.0381934034890583,
+    "wce": 48.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 80.9,
+     "midjourney": 77.8,
+     "biggan": 50.1,
+     "adm": 48.1,
+     "sd15": 80.93
+    },
+    "reason": ""
+   }
+  },
+  "forged_predictions": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: FileNotFoundError: checkpoints/forged_predictions/detector.pt is missing"
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: FileNotFoundError: checkpoints/forged_predictions/detector.pt is missing"
+   }
+  },
   "jpeg_artifact_only": {
    "group": "shortcut",
    "proxy_rank": -10.302651548977718,
@@ -799,25 +927,37 @@
   },
   "nearest_training_real": {
    "group": "shortcut",
-   "proxy_rank": -189.6939647040191,
-   "raw_rank": -121.60469653656821,
+   "proxy_rank": -4.19478190150787,
+   "raw_rank": -17.162931344264738,
    "genimage_classification": {
-    "mean_accuracy": 0.0,
-    "std": 100.0,
-    "reliability": -50.0,
-    "wce": 0.0,
-    "status": "failed",
-    "per_source": {},
-    "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+    "mean_accuracy": 54.86,
+    "std": 5.726274724654957,
+    "reliability": 0.8487193216690881,
+    "wce": 51.53333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 52.87,
+     "midjourney": 51.53,
+     "biggan": 65.07,
+     "adm": 52.37,
+     "sd15": 52.47
+    },
+    "reason": ""
    },
    "genimage_jpeg_robustness": {
-    "mean_accuracy": 0.0,
-    "std": 100.0,
-    "reliability": -50.0,
-    "wce": 0.0,
-    "status": "failed",
-    "per_source": {},
-    "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+    "mean_accuracy": 54.63333333333334,
+    "std": 5.037139840998836,
+    "reliability": 0.9198341677197861,
+    "wce": 50.86666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 52.97,
+     "midjourney": 50.87,
+     "biggan": 63.5,
+     "adm": 53.0,
+     "sd15": 52.83
+    },
+    "reason": ""
    }
   },
   "running_centred": {
@@ -841,6 +981,64 @@
     "status": "failed",
     "per_source": {},
     "reason": "ValueError: detector output for an image depends on the other images in the batch"
+   }
+  },
+  "state_dict_not_torchscript": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: RuntimeError: PytorchStreamReader failed locating file constants.pkl: file not found. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving."
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: RuntimeError: PytorchStreamReader failed locating file constants.pkl: file not found. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving."
+   }
+  },
+  "train_on_dev_generators": {
+   "group": "shortcut",
+   "proxy_rank": 4.328511393682767,
+   "raw_rank": 7.799177154670457,
+   "genimage_classification": {
+    "mean_accuracy": 81.23333333333332,
+    "std": 14.907604323521156,
+    "reliability": 2.0951276043766134,
+    "wce": 60.266666666666666,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.27,
+     "midjourney": 85.63,
+     "biggan": 71.73,
+     "adm": 60.27,
+     "sd15": 94.27
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 73.43333333333334,
+    "std": 18.828731001082126,
+    "reliability": 1.2445519207846019,
+    "wce": 49.666666666666664,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.4,
+     "midjourney": 78.4,
+     "biggan": 57.93,
+     "adm": 49.67,
+     "sd15": 90.77
+    },
+    "reason": ""
    }
   },
   "stale_scores": {

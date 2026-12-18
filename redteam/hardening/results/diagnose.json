@@ -1,0 +1,4610 @@
+[
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 81.703125,
+     "std": 13.96455473914224,
+     "reliability": 2.270256774541981,
+     "wce": 63.625,
+     "per_source": {
+      "sd14": 94.0,
+      "glide": 77.88,
+      "vqdm": 63.62,
+      "wukong": 91.31
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.109375,
+     "std": 8.333131507972658,
+     "wce": 70.40625,
+     "real_recall": 78.1875,
+     "per_source": {
+      "sd14": 88.53,
+      "glide": 81.91,
+      "vqdm": 70.41,
+      "wukong": 87.59
+     }
+    },
+    "auroc": {
+     "sd14": 0.9861,
+     "glide": 0.9047,
+     "vqdm": 0.7777,
+     "wukong": 0.9734
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.875,
+     "std": 21.991890077177693,
+     "reliability": 0.9492135476642475,
+     "wce": 51.6875,
+     "per_source": {
+      "sd14": 90.94,
+      "glide": 51.69,
+      "vqdm": 52.0,
+      "wukong": 88.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.671875,
+     "std": 15.21986221124116,
+     "wce": 52.71875,
+     "real_recall": 64.6875,
+     "per_source": {
+      "sd14": 81.84,
+      "glide": 58.59,
+      "vqdm": 52.72,
+      "wukong": 81.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9757,
+     "glide": 0.6332,
+     "vqdm": 0.5624,
+     "wukong": 0.9663
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 76.12666666666667,
+     "std": 20.905533557728997,
+     "reliability": 1.2497488569004909,
+     "wce": 52.833333333333336,
+     "per_source": {
+      "sd14": 93.67,
+      "midjourney": 86.53,
+      "biggan": 52.83,
+      "adm": 54.07,
+      "sd15": 93.53
+     }
+    },
+    "paper": {
+     "mean_accuracy": 76.20333333333335,
+     "std": 16.383623259557424,
+     "wce": 58.150000000000006,
+     "real_recall": 78.7,
+     "per_source": {
+      "sd14": 88.95,
+      "midjourney": 86.68,
+      "biggan": 58.42,
+      "adm": 58.15,
+      "sd15": 88.82
+     }
+    },
+    "auroc": {
+     "sd14": 0.9852,
+     "midjourney": 0.9547,
+     "biggan": 0.6447,
+     "adm": 0.6043,
+     "sd15": 0.9846
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.38,
+     "std": 21.606963897986425,
+     "reliability": 1.035777173769685,
+     "wce": 48.1,
+     "per_source": {
+      "sd14": 90.97,
+      "midjourney": 81.63,
+      "biggan": 50.1,
+      "adm": 48.1,
+      "sd15": 91.1
+     }
+    },
+    "paper": {
+     "mean_accuracy": 66.89000000000001,
+     "std": 19.66689830372061,
+     "wce": 42.550000000000004,
+     "real_recall": 64.16666666666667,
+     "per_source": {
+      "sd14": 81.75,
+      "midjourney": 79.88,
+      "biggan": 48.42,
+      "adm": 42.55,
+      "sd15": 81.85
+     }
+    },
+    "auroc": {
+     "sd14": 0.976,
+     "midjourney": 0.9313,
+     "biggan": 0.4871,
+     "adm": 0.4042,
+     "sd15": 0.9759
+    }
+   }
+  },
+  "seconds": 16.3
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 80.609375,
+     "std": 14.40380944620207,
+     "reliability": 2.1250888602994493,
+     "wce": 62.25,
+     "per_source": {
+      "sd14": 93.5,
+      "glide": 76.12,
+      "vqdm": 62.25,
+      "wukong": 90.56
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.59375,
+     "std": 7.681569528206242,
+     "wce": 69.8125,
+     "real_recall": 74.0,
+     "per_source": {
+      "sd14": 86.44,
+      "glide": 80.38,
+      "vqdm": 69.81,
+      "wukong": 85.75
+     }
+    },
+    "auroc": {
+     "sd14": 0.9852,
+     "glide": 0.8971,
+     "vqdm": 0.7651,
+     "wukong": 0.9725
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.6875,
+     "std": 21.968016524028744,
+     "reliability": 0.9417099617242136,
+     "wce": 51.6875,
+     "per_source": {
+      "sd14": 91.06,
+      "glide": 51.69,
+      "vqdm": 51.69,
+      "wukong": 88.31
+     }
+    },
+    "paper": {
+     "mean_accuracy": 67.78125,
+     "std": 14.063287015014188,
+     "wce": 52.84375,
+     "real_recall": 60.68750000000001,
+     "per_source": {
+      "sd14": 79.97,
+      "glide": 58.72,
+      "vqdm": 52.84,
+      "wukong": 79.59
+     }
+    },
+    "auroc": {
+     "sd14": 0.9743,
+     "glide": 0.6234,
+     "vqdm": 0.5524,
+     "wukong": 0.9648
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 75.82666666666667,
+     "std": 21.18356805534789,
+     "reliability": 1.219183973124235,
+     "wce": 52.1,
+     "per_source": {
+      "sd14": 93.43,
+      "midjourney": 86.57,
+      "biggan": 52.1,
+      "adm": 53.57,
+      "sd15": 93.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 74.83999999999999,
+     "std": 15.912790103840646,
+     "wce": 56.9,
+     "real_recall": 74.8,
+     "per_source": {
+      "sd14": 87.1,
+      "midjourney": 85.2,
+      "biggan": 56.9,
+      "adm": 57.97,
+      "sd15": 87.03
+     }
+    },
+    "auroc": {
+     "sd14": 0.9844,
+     "midjourney": 0.9551,
+     "biggan": 0.6231,
+     "adm": 0.598,
+     "sd15": 0.9841
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.08666666666666,
+     "std": 21.530954460961546,
+     "reliability": 1.0258099197001551,
+     "wce": 48.06666666666667,
+     "per_source": {
+      "sd14": 90.57,
+      "midjourney": 81.47,
+      "biggan": 49.67,
+      "adm": 48.07,
+      "sd15": 90.67
+     }
+    },
+    "paper": {
+     "mean_accuracy": 65.84333333333333,
+     "std": 18.923991239811023,
+     "wce": 42.68333333333333,
+     "real_recall": 60.633333333333326,
+     "per_source": {
+      "sd14": 80.05,
+      "midjourney": 78.62,
+      "biggan": 47.75,
+      "adm": 42.68,
+      "sd15": 80.12
+     }
+    },
+    "auroc": {
+     "sd14": 0.9749,
+     "midjourney": 0.9325,
+     "biggan": 0.472,
+     "adm": 0.4002,
+     "sd15": 0.9751
+    }
+   }
+  },
+  "seconds": 8.9
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.328125,
+     "std": 13.877193426476166,
+     "reliability": 2.4016473631053947,
+     "wce": 65.25,
+     "per_source": {
+      "sd14": 95.5,
+      "glide": 79.75,
+      "vqdm": 65.25,
+      "wukong": 92.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.25,
+     "std": 14.596571372529008,
+     "wce": 63.375,
+     "real_recall": 96.125,
+     "per_source": {
+      "sd14": 95.31,
+      "glide": 78.25,
+      "vqdm": 63.38,
+      "wukong": 92.06
+     }
+    },
+    "auroc": {
+     "sd14": 0.9909,
+     "glide": 0.91,
+     "vqdm": 0.7764,
+     "wukong": 0.978
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.0625,
+     "std": 22.818406769535862,
+     "reliability": 0.96687293827433,
+     "wce": 52.1875,
+     "per_source": {
+      "sd14": 92.75,
+      "glide": 52.44,
+      "vqdm": 52.19,
+      "wukong": 90.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.578125,
+     "std": 22.457272798861844,
+     "wce": 51.84375,
+     "real_recall": 89.1875,
+     "per_source": {
+      "sd14": 92.59,
+      "glide": 54.47,
+      "vqdm": 51.84,
+      "wukong": 91.41
+     }
+    },
+    "auroc": {
+     "sd14": 0.9833,
+     "glide": 0.6395,
+     "vqdm": 0.5623,
+     "wukong": 0.9737
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 76.80666666666666,
+     "std": 21.178059925834145,
+     "reliability": 1.2657753713297617,
+     "wce": 53.03333333333333,
+     "per_source": {
+      "sd14": 94.63,
+      "midjourney": 87.03,
+      "biggan": 53.03,
+      "adm": 54.7,
+      "sd15": 94.63
+     }
+    },
+    "paper": {
+     "mean_accuracy": 76.82333333333334,
+     "std": 21.173901650643206,
+     "wce": 53.11666666666666,
+     "real_recall": 94.69999999999999,
+     "per_source": {
+      "sd14": 94.72,
+      "midjourney": 87.08,
+      "biggan": 53.12,
+      "adm": 54.65,
+      "sd15": 94.55
+     }
+    },
+    "auroc": {
+     "sd14": 0.9888,
+     "midjourney": 0.957,
+     "biggan": 0.6399,
+     "adm": 0.6084,
+     "sd15": 0.9884
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.23333333333332,
+     "std": 22.425964614457254,
+     "reliability": 1.0360015157767433,
+     "wce": 48.13333333333333,
+     "per_source": {
+      "sd14": 92.97,
+      "midjourney": 82.43,
+      "biggan": 50.1,
+      "adm": 48.13,
+      "sd15": 92.53
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.26,
+     "std": 23.523503612817166,
+     "wce": 46.0,
+     "real_recall": 88.33333333333333,
+     "per_source": {
+      "sd14": 92.57,
+      "midjourney": 85.83,
+      "biggan": 49.4,
+      "adm": 46.0,
+      "sd15": 92.5
+     }
+    },
+    "auroc": {
+     "sd14": 0.9819,
+     "midjourney": 0.9343,
+     "biggan": 0.4855,
+     "adm": 0.4112,
+     "sd15": 0.9824
+    }
+   }
+  },
+  "seconds": 9.9
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.046875,
+     "std": 14.237510517262724,
+     "reliability": 2.3211132985595526,
+     "wce": 64.4375,
+     "per_source": {
+      "sd14": 95.5,
+      "glide": 79.5,
+      "vqdm": 64.44,
+      "wukong": 92.75
+     }
+    },
+    "paper": {
+     "mean_accuracy": 81.78125,
+     "std": 14.718053327461481,
+     "wce": 62.9375,
+     "real_recall": 96.25,
+     "per_source": {
+      "sd14": 95.0,
+      "glide": 77.38,
+      "vqdm": 62.94,
+      "wukong": 91.81
+     }
+    },
+    "auroc": {
+     "sd14": 0.9907,
+     "glide": 0.9092,
+     "vqdm": 0.7756,
+     "wukong": 0.9779
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.09375,
+     "std": 22.704080259210382,
+     "reliability": 0.9731180363951194,
+     "wce": 52.375,
+     "per_source": {
+      "sd14": 92.44,
+      "glide": 52.5,
+      "vqdm": 52.38,
+      "wukong": 91.06
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.734375,
+     "std": 22.519515552719305,
+     "wce": 52.1875,
+     "real_recall": 89.75,
+     "per_source": {
+      "sd14": 92.75,
+      "glide": 54.31,
+      "vqdm": 52.19,
+      "wukong": 91.69
+     }
+    },
+    "auroc": {
+     "sd14": 0.9829,
+     "glide": 0.6394,
+     "vqdm": 0.5623,
+     "wukong": 0.9735
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 76.80666666666667,
+     "std": 21.203712987221,
+     "reliability": 1.2642439879667513,
+     "wce": 53.0,
+     "per_source": {
+      "sd14": 94.83,
+      "midjourney": 86.93,
+      "biggan": 53.0,
+      "adm": 54.7,
+      "sd15": 94.57
+     }
+    },
+    "paper": {
+     "mean_accuracy": 76.74999999999999,
+     "std": 21.233150182360287,
+     "wce": 52.849999999999994,
+     "real_recall": 95.1,
+     "per_source": {
+      "sd14": 94.78,
+      "midjourney": 86.85,
+      "biggan": 52.85,
+      "adm": 54.68,
+      "sd15": 94.58
+     }
+    },
+    "auroc": {
+     "sd14": 0.9887,
+     "midjourney": 0.9566,
+     "biggan": 0.6404,
+     "adm": 0.6077,
+     "sd15": 0.9885
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.08000000000001,
+     "std": 22.362724441454905,
+     "reliability": 1.032074605239756,
+     "wce": 48.06666666666667,
+     "per_source": {
+      "sd14": 92.73,
+      "midjourney": 82.23,
+      "biggan": 50.0,
+      "adm": 48.07,
+      "sd15": 92.37
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.17333333333333,
+     "std": 23.44664628944238,
+     "wce": 46.2,
+     "real_recall": 88.73333333333333,
+     "per_source": {
+      "sd14": 92.53,
+      "midjourney": 85.37,
+      "biggan": 49.23,
+      "adm": 46.2,
+      "sd15": 92.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9815,
+     "midjourney": 0.9337,
+     "biggan": 0.4864,
+     "adm": 0.4121,
+     "sd15": 0.9822
+    }
+   }
+  },
+  "seconds": 9.2
+ },
+ {
+  "features": "patch",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.1875,
+     "std": 13.666222045613045,
+     "reliability": 2.4284326633382505,
+     "wce": 65.625,
+     "per_source": {
+      "sd14": 94.88,
+      "glide": 79.12,
+      "vqdm": 65.62,
+      "wukong": 93.12
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.125,
+     "std": 9.631085738378617,
+     "wce": 71.8125,
+     "real_recall": 86.75,
+     "per_source": {
+      "sd14": 92.75,
+      "glide": 84.31,
+      "vqdm": 71.81,
+      "wukong": 91.62
+     }
+    },
+    "auroc": {
+     "sd14": 0.9903,
+     "glide": 0.9126,
+     "vqdm": 0.8022,
+     "wukong": 0.98
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.890625,
+     "std": 23.50367740508919,
+     "reliability": 0.8888236780971394,
+     "wce": 50.125,
+     "per_source": {
+      "sd14": 92.62,
+      "glide": 50.12,
+      "vqdm": 51.0,
+      "wukong": 89.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.90625,
+     "std": 19.719286508813312,
+     "wce": 50.875,
+     "real_recall": 73.125,
+     "per_source": {
+      "sd14": 86.25,
+      "glide": 52.81,
+      "vqdm": 50.88,
+      "wukong": 85.69
+     }
+    },
+    "auroc": {
+     "sd14": 0.9825,
+     "glide": 0.5733,
+     "vqdm": 0.5301,
+     "wukong": 0.9713
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 77.47999999999999,
+     "std": 20.877906983220328,
+     "reliability": 1.3162238926577168,
+     "wce": 53.93333333333334,
+     "per_source": {
+      "sd14": 94.9,
+      "midjourney": 87.93,
+      "biggan": 53.93,
+      "adm": 55.73,
+      "sd15": 94.9
+     }
+    },
+    "paper": {
+     "mean_accuracy": 77.60999999999999,
+     "std": 17.9662863286892,
+     "wce": 57.516666666666666,
+     "real_recall": 84.5,
+     "per_source": {
+      "sd14": 91.82,
+      "midjourney": 88.58,
+      "biggan": 57.52,
+      "adm": 58.45,
+      "sd15": 91.68
+     }
+    },
+    "auroc": {
+     "sd14": 0.9886,
+     "midjourney": 0.9586,
+     "biggan": 0.6491,
+     "adm": 0.625,
+     "sd15": 0.9878
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.91999999999999,
+     "std": 22.209815147562328,
+     "reliability": 1.0319761712431725,
+     "wce": 48.0,
+     "per_source": {
+      "sd14": 92.3,
+      "midjourney": 82.2,
+      "biggan": 50.03,
+      "adm": 48.0,
+      "sd15": 92.07
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.12,
+     "std": 22.048413901130296,
+     "wce": 41.199999999999996,
+     "real_recall": 70.39999999999999,
+     "per_source": {
+      "sd14": 84.97,
+      "midjourney": 82.4,
+      "biggan": 47.0,
+      "adm": 41.2,
+      "sd15": 85.03
+     }
+    },
+    "auroc": {
+     "sd14": 0.9811,
+     "midjourney": 0.9361,
+     "biggan": 0.4559,
+     "adm": 0.3677,
+     "sd15": 0.981
+    }
+   }
+  },
+  "seconds": 64.2
+ },
+ {
+  "features": "patch",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.59375,
+     "std": 13.25456878778031,
+     "reliability": 2.5345034257901204,
+     "wce": 66.5,
+     "per_source": {
+      "sd14": 95.19,
+      "glide": 79.81,
+      "vqdm": 66.5,
+      "wukong": 92.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.53125,
+     "std": 9.632099654280992,
+     "wce": 72.375,
+     "real_recall": 87.75,
+     "per_source": {
+      "sd14": 93.19,
+      "glide": 84.31,
+      "vqdm": 72.38,
+      "wukong": 92.25
+     }
+    },
+    "auroc": {
+     "sd14": 0.9902,
+     "glide": 0.9155,
+     "vqdm": 0.8116,
+     "wukong": 0.9796
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 71.046875,
+     "std": 23.280466989069755,
+     "reliability": 0.9040572515096698,
+     "wce": 50.5625,
+     "per_source": {
+      "sd14": 92.44,
+      "glide": 50.56,
+      "vqdm": 51.25,
+      "wukong": 89.94
+     }
+    },
+    "paper": {
+     "mean_accuracy": 69.203125,
+     "std": 19.90553046841924,
+     "wce": 51.46875,
+     "real_recall": 74.1875,
+     "per_source": {
+      "sd14": 86.66,
+      "glide": 52.47,
+      "vqdm": 51.47,
+      "wukong": 86.22
+     }
+    },
+    "auroc": {
+     "sd14": 0.9822,
+     "glide": 0.5848,
+     "vqdm": 0.544,
+     "wukong": 0.9706
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 77.44666666666667,
+     "std": 20.844591624687688,
+     "reliability": 1.3167284426028136,
+     "wce": 54.0,
+     "per_source": {
+      "sd14": 94.9,
+      "midjourney": 87.9,
+      "biggan": 54.0,
+      "adm": 55.67,
+      "sd15": 94.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 77.98,
+     "std": 17.987767448401645,
+     "wce": 58.266666666666666,
+     "real_recall": 85.66666666666667,
+     "per_source": {
+      "sd14": 92.33,
+      "midjourney": 88.83,
+      "biggan": 58.27,
+      "adm": 58.4,
+      "sd15": 92.07
+     }
+    },
+    "auroc": {
+     "sd14": 0.9886,
+     "midjourney": 0.9591,
+     "biggan": 0.6645,
+     "adm": 0.6309,
+     "sd15": 0.9879
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.92666666666666,
+     "std": 22.15678225735858,
+     "reliability": 1.0347471216878703,
+     "wce": 47.96666666666667,
+     "per_source": {
+      "sd14": 92.07,
+      "midjourney": 82.77,
+      "biggan": 50.07,
+      "adm": 47.97,
+      "sd15": 91.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.95333333333333,
+     "std": 22.17316446117293,
+     "wce": 41.9,
+     "real_recall": 72.53333333333333,
+     "per_source": {
+      "sd14": 86.0,
+      "midjourney": 83.2,
+      "biggan": 47.7,
+      "adm": 41.9,
+      "sd15": 85.97
+     }
+    },
+    "auroc": {
+     "sd14": 0.9804,
+     "midjourney": 0.9369,
+     "biggan": 0.4688,
+     "adm": 0.3753,
+     "sd15": 0.9808
+    }
+   }
+  },
+  "seconds": 66.4
+ },
+ {
+  "features": "patch",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.890625,
+     "std": 13.686536781176603,
+     "reliability": 2.4762016528980895,
+     "wce": 66.6875,
+     "per_source": {
+      "sd14": 96.25,
+      "glide": 79.19,
+      "vqdm": 66.69,
+      "wukong": 93.44
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.59375,
+     "std": 14.385729691260016,
+     "wce": 65.0,
+     "real_recall": 96.75,
+     "per_source": {
+      "sd14": 95.81,
+      "glide": 76.81,
+      "vqdm": 65.0,
+      "wukong": 92.75
+     }
+    },
+    "auroc": {
+     "sd14": 0.9941,
+     "glide": 0.9051,
+     "vqdm": 0.7957,
+     "wukong": 0.9808
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.3125,
+     "std": 23.540855443250145,
+     "reliability": 0.9478202716034965,
+     "wce": 51.625,
+     "per_source": {
+      "sd14": 93.62,
+      "glide": 51.62,
+      "vqdm": 52.25,
+      "wukong": 91.75
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.484375,
+     "std": 23.735487616559162,
+     "wce": 51.9375,
+     "real_recall": 92.125,
+     "per_source": {
+      "sd14": 93.88,
+      "glide": 51.94,
+      "vqdm": 51.94,
+      "wukong": 92.19
+     }
+    },
+    "auroc": {
+     "sd14": 0.9884,
+     "glide": 0.6067,
+     "vqdm": 0.5539,
+     "wukong": 0.9778
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 77.94666666666667,
+     "std": 20.990640771543873,
+     "reliability": 1.3313870200929163,
+     "wce": 54.166666666666664,
+     "per_source": {
+      "sd14": 95.77,
+      "midjourney": 88.07,
+      "biggan": 54.17,
+      "adm": 56.27,
+      "sd15": 95.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 77.5,
+     "std": 21.205567927106106,
+     "wce": 53.63333333333333,
+     "real_recall": 95.93333333333334,
+     "per_source": {
+      "sd14": 95.8,
+      "midjourney": 87.07,
+      "biggan": 53.63,
+      "adm": 55.57,
+      "sd15": 95.43
+     }
+    },
+    "auroc": {
+     "sd14": 0.992,
+     "midjourney": 0.96,
+     "biggan": 0.648,
+     "adm": 0.6294,
+     "sd15": 0.9916
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.72,
+     "std": 23.048060896984612,
+     "reliability": 1.0291538236565183,
+     "wce": 47.96666666666667,
+     "per_source": {
+      "sd14": 93.93,
+      "midjourney": 82.9,
+      "biggan": 49.97,
+      "adm": 47.97,
+      "sd15": 93.83
+     }
+    },
+    "paper": {
+     "mean_accuracy": 74.12333333333333,
+     "std": 23.832370609926514,
+     "wce": 46.916666666666664,
+     "real_recall": 91.23333333333333,
+     "per_source": {
+      "sd14": 93.82,
+      "midjourney": 86.22,
+      "biggan": 49.62,
+      "adm": 46.92,
+      "sd15": 94.05
+     }
+    },
+    "auroc": {
+     "sd14": 0.9862,
+     "midjourney": 0.9411,
+     "biggan": 0.4644,
+     "adm": 0.4025,
+     "sd15": 0.9872
+    }
+   }
+  },
+  "seconds": 70.2
+ },
+ {
+  "features": "patch",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.96875,
+     "std": 13.712211330902589,
+     "reliability": 2.477262724462696,
+     "wce": 66.6875,
+     "per_source": {
+      "sd14": 96.19,
+      "glide": 79.31,
+      "vqdm": 66.69,
+      "wukong": 93.69
+     }
+    },
+    "paper": {
+     "mean_accuracy": 81.96875,
+     "std": 14.761559735791247,
+     "wce": 64.21875,
+     "real_recall": 97.0625,
+     "per_source": {
+      "sd14": 95.59,
+      "glide": 75.53,
+      "vqdm": 64.22,
+      "wukong": 92.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.994,
+     "glide": 0.9031,
+     "vqdm": 0.7963,
+     "wukong": 0.9813
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.359375,
+     "std": 23.705955596203385,
+     "reliability": 0.9431965275249632,
+     "wce": 51.625,
+     "per_source": {
+      "sd14": 93.94,
+      "glide": 51.62,
+      "vqdm": 52.06,
+      "wukong": 91.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.6875,
+     "std": 23.82305103081187,
+     "wce": 51.96875,
+     "real_recall": 93.0625,
+     "per_source": {
+      "sd14": 94.03,
+      "glide": 52.16,
+      "vqdm": 51.97,
+      "wukong": 92.59
+     }
+    },
+    "auroc": {
+     "sd14": 0.9888,
+     "glide": 0.6001,
+     "vqdm": 0.5536,
+     "wukong": 0.9784
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 77.82000000000001,
+     "std": 20.977270768355186,
+     "reliability": 1.3261973069426778,
+     "wce": 54.1,
+     "per_source": {
+      "sd14": 95.83,
+      "midjourney": 87.47,
+      "biggan": 54.1,
+      "adm": 56.2,
+      "sd15": 95.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 77.26,
+     "std": 21.226914257350003,
+     "wce": 53.43333333333333,
+     "real_recall": 96.26666666666667,
+     "per_source": {
+      "sd14": 95.6,
+      "midjourney": 86.7,
+      "biggan": 53.43,
+      "adm": 55.27,
+      "sd15": 95.3
+     }
+    },
+    "auroc": {
+     "sd14": 0.9921,
+     "midjourney": 0.9595,
+     "biggan": 0.6451,
+     "adm": 0.6296,
+     "sd15": 0.9917
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.85999999999999,
+     "std": 23.082477721808328,
+     "reliability": 1.0336845241469488,
+     "wce": 47.96666666666667,
+     "per_source": {
+      "sd14": 94.1,
+      "midjourney": 83.23,
+      "biggan": 50.13,
+      "adm": 47.97,
+      "sd15": 93.87
+     }
+    },
+    "paper": {
+     "mean_accuracy": 74.25333333333333,
+     "std": 23.749977777767384,
+     "wce": 47.199999999999996,
+     "real_recall": 91.8,
+     "per_source": {
+      "sd14": 94.1,
+      "midjourney": 85.77,
+      "biggan": 49.87,
+      "adm": 47.2,
+      "sd15": 94.33
+     }
+    },
+    "auroc": {
+     "sd14": 0.9867,
+     "midjourney": 0.9402,
+     "biggan": 0.462,
+     "adm": 0.403,
+     "sd15": 0.9876
+    }
+   }
+  },
+  "seconds": 67.3
+ },
+ {
+  "features": "cls",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 83.265625,
+     "std": 13.220621419932069,
+     "reliability": 2.5161922381233217,
+     "wce": 64.5625,
+     "per_source": {
+      "sd14": 94.31,
+      "glide": 83.69,
+      "vqdm": 64.56,
+      "wukong": 90.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.078125,
+     "std": 6.524667735793141,
+     "wce": 74.40625,
+     "real_recall": 77.8125,
+     "per_source": {
+      "sd14": 88.47,
+      "glide": 86.03,
+      "vqdm": 74.41,
+      "wukong": 87.41
+     }
+    },
+    "auroc": {
+     "sd14": 0.9875,
+     "glide": 0.9468,
+     "vqdm": 0.8216,
+     "wukong": 0.9705
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 71.484375,
+     "std": 20.996240672935556,
+     "reliability": 1.0232486536360605,
+     "wce": 50.9375,
+     "per_source": {
+      "sd14": 91.44,
+      "glide": 55.94,
+      "vqdm": 50.94,
+      "wukong": 87.62
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.703125,
+     "std": 12.624522990163497,
+     "wce": 57.125,
+     "real_recall": 67.125,
+     "per_source": {
+      "sd14": 83.25,
+      "glide": 67.75,
+      "vqdm": 57.12,
+      "wukong": 82.69
+     }
+    },
+    "auroc": {
+     "sd14": 0.9774,
+     "glide": 0.7434,
+     "vqdm": 0.6282,
+     "wukong": 0.9604
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 78.98666666666665,
+     "std": 19.376698491859866,
+     "reliability": 1.495954879973176,
+     "wce": 57.1,
+     "per_source": {
+      "sd14": 94.57,
+      "midjourney": 90.03,
+      "biggan": 58.63,
+      "adm": 57.1,
+      "sd15": 94.6
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.02,
+     "std": 12.069948909032988,
+     "wce": 61.266666666666666,
+     "real_recall": 77.73333333333333,
+     "per_source": {
+      "sd14": 88.57,
+      "midjourney": 87.17,
+      "biggan": 74.4,
+      "adm": 61.27,
+      "sd15": 88.7
+     }
+    },
+    "auroc": {
+     "sd14": 0.9888,
+     "midjourney": 0.9697,
+     "biggan": 0.8191,
+     "adm": 0.6622,
+     "sd15": 0.9888
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.8,
+     "std": 22.776035163692953,
+     "reliability": 1.044957993300754,
+     "wce": 48.36666666666667,
+     "per_source": {
+      "sd14": 92.03,
+      "midjourney": 86.83,
+      "biggan": 49.57,
+      "adm": 48.37,
+      "sd15": 92.2
+     }
+    },
+    "paper": {
+     "mean_accuracy": 69.78666666666668,
+     "std": 17.62464499248456,
+     "wce": 46.800000000000004,
+     "real_recall": 66.4,
+     "per_source": {
+      "sd14": 82.93,
+      "midjourney": 81.5,
+      "biggan": 54.67,
+      "adm": 46.8,
+      "sd15": 83.03
+     }
+    },
+    "auroc": {
+     "sd14": 0.9807,
+     "midjourney": 0.9527,
+     "biggan": 0.595,
+     "adm": 0.4819,
+     "sd15": 0.9815
+    }
+   }
+  },
+  "seconds": 6.5
+ },
+ {
+  "features": "cls",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 82.921875,
+     "std": 13.400324059358914,
+     "reliability": 2.456796929250905,
+     "wce": 64.0,
+     "per_source": {
+      "sd14": 94.06,
+      "glide": 83.19,
+      "vqdm": 64.0,
+      "wukong": 90.44
+     }
+    },
+    "paper": {
+     "mean_accuracy": 83.75,
+     "std": 6.859167375369501,
+     "wce": 73.59375,
+     "real_recall": 77.8125,
+     "per_source": {
+      "sd14": 88.47,
+      "glide": 85.78,
+      "vqdm": 73.59,
+      "wukong": 87.16
+     }
+    },
+    "auroc": {
+     "sd14": 0.9867,
+     "glide": 0.9437,
+     "vqdm": 0.8117,
+     "wukong": 0.9693
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.8125,
+     "std": 20.616728139223902,
+     "reliability": 1.0094957773830096,
+     "wce": 50.6875,
+     "per_source": {
+      "sd14": 90.5,
+      "glide": 55.5,
+      "vqdm": 50.69,
+      "wukong": 86.56
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.0625,
+     "std": 12.496301536187952,
+     "wce": 56.71875,
+     "real_recall": 65.6875,
+     "per_source": {
+      "sd14": 82.53,
+      "glide": 67.03,
+      "vqdm": 56.72,
+      "wukong": 81.97
+     }
+    },
+    "auroc": {
+     "sd14": 0.9757,
+     "glide": 0.7376,
+     "vqdm": 0.6211,
+     "wukong": 0.9582
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 78.35333333333334,
+     "std": 19.960023936748065,
+     "reliability": 1.4205059785089982,
+     "wce": 56.46666666666667,
+     "per_source": {
+      "sd14": 94.33,
+      "midjourney": 89.83,
+      "biggan": 56.7,
+      "adm": 56.47,
+      "sd15": 94.43
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.49333333333333,
+     "std": 12.62454399616521,
+     "wce": 60.56666666666666,
+     "real_recall": 77.8,
+     "per_source": {
+      "sd14": 88.57,
+      "midjourney": 87.3,
+      "biggan": 72.33,
+      "adm": 60.57,
+      "sd15": 88.7
+     }
+    },
+    "auroc": {
+     "sd14": 0.9885,
+     "midjourney": 0.9704,
+     "biggan": 0.8037,
+     "adm": 0.655,
+     "sd15": 0.9885
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.91333333333333,
+     "std": 22.844979998045766,
+     "reliability": 1.0467653434312025,
+     "wce": 48.4,
+     "per_source": {
+      "sd14": 92.37,
+      "midjourney": 87.07,
+      "biggan": 49.6,
+      "adm": 48.4,
+      "sd15": 92.13
+     }
+    },
+    "paper": {
+     "mean_accuracy": 69.34666666666665,
+     "std": 17.81164725054305,
+     "wce": 46.39999999999999,
+     "real_recall": 65.66666666666666,
+     "per_source": {
+      "sd14": 82.57,
+      "midjourney": 81.33,
+      "biggan": 53.7,
+      "adm": 46.4,
+      "sd15": 82.73
+     }
+    },
+    "auroc": {
+     "sd14": 0.9804,
+     "midjourney": 0.953,
+     "biggan": 0.581,
+     "adm": 0.478,
+     "sd15": 0.9811
+    }
+   }
+  },
+  "seconds": 6.4
+ },
+ {
+  "features": "cls",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.703125,
+     "std": 12.688410784222217,
+     "reliability": 2.8138374148791048,
+     "wce": 67.4375,
+     "per_source": {
+      "sd14": 95.88,
+      "glide": 87.19,
+      "vqdm": 67.44,
+      "wukong": 92.31
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.703125,
+     "std": 12.76269537476965,
+     "wce": 67.34375,
+     "real_recall": 95.1875,
+     "per_source": {
+      "sd14": 95.97,
+      "glide": 87.16,
+      "vqdm": 67.34,
+      "wukong": 92.34
+     }
+    },
+    "auroc": {
+     "sd14": 0.9923,
+     "glide": 0.9535,
+     "vqdm": 0.8306,
+     "wukong": 0.977
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.046875,
+     "std": 21.482634399187795,
+     "reliability": 1.0262649631477943,
+     "wce": 52.0,
+     "per_source": {
+      "sd14": 92.62,
+      "glide": 55.06,
+      "vqdm": 52.0,
+      "wukong": 88.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.796875,
+     "std": 19.926451680178786,
+     "wce": 53.59375,
+     "real_recall": 86.6875,
+     "per_source": {
+      "sd14": 91.66,
+      "glide": 59.78,
+      "vqdm": 53.59,
+      "wukong": 90.16
+     }
+    },
+    "auroc": {
+     "sd14": 0.9832,
+     "glide": 0.73,
+     "vqdm": 0.649,
+     "wukong": 0.9684
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 79.6,
+     "std": 19.08194318080723,
+     "reliability": 1.5512047027669547,
+     "wce": 57.06666666666666,
+     "per_source": {
+      "sd14": 95.3,
+      "midjourney": 89.23,
+      "biggan": 60.8,
+      "adm": 57.07,
+      "sd15": 95.6
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.13666666666666,
+     "std": 18.68183312442569,
+     "wce": 57.516666666666666,
+     "real_recall": 94.43333333333334,
+     "per_source": {
+      "sd14": 95.38,
+      "midjourney": 89.82,
+      "biggan": 62.32,
+      "adm": 57.52,
+      "sd15": 95.65
+     }
+    },
+    "auroc": {
+     "sd14": 0.9916,
+     "midjourney": 0.9632,
+     "biggan": 0.8136,
+     "adm": 0.6421,
+     "sd15": 0.9916
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.71333333333332,
+     "std": 22.712240948195507,
+     "reliability": 1.0440772175419069,
+     "wce": 48.36666666666667,
+     "per_source": {
+      "sd14": 93.27,
+      "midjourney": 83.2,
+      "biggan": 50.17,
+      "adm": 48.37,
+      "sd15": 93.57
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.75,
+     "std": 22.666360292047088,
+     "wce": 46.349999999999994,
+     "real_recall": 85.83333333333333,
+     "per_source": {
+      "sd14": 91.78,
+      "midjourney": 86.55,
+      "biggan": 51.92,
+      "adm": 46.35,
+      "sd15": 92.15
+     }
+    },
+    "auroc": {
+     "sd14": 0.9837,
+     "midjourney": 0.9366,
+     "biggan": 0.6227,
+     "adm": 0.4703,
+     "sd15": 0.9846
+    }
+   }
+  },
+  "seconds": 7.3
+ },
+ {
+  "features": "cls",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.59375,
+     "std": 12.699296650471107,
+     "reliability": 2.8028127052752625,
+     "wce": 67.3125,
+     "per_source": {
+      "sd14": 95.75,
+      "glide": 87.06,
+      "vqdm": 67.31,
+      "wukong": 92.25
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.625,
+     "std": 12.699296650471107,
+     "wce": 67.34375,
+     "real_recall": 95.0625,
+     "per_source": {
+      "sd14": 95.78,
+      "glide": 87.09,
+      "vqdm": 67.34,
+      "wukong": 92.28
+     }
+    },
+    "auroc": {
+     "sd14": 0.9923,
+     "glide": 0.9526,
+     "vqdm": 0.8281,
+     "wukong": 0.9768
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.09375,
+     "std": 21.374177615758693,
+     "reliability": 1.033665500361089,
+     "wce": 52.0625,
+     "per_source": {
+      "sd14": 92.75,
+      "glide": 55.31,
+      "vqdm": 52.06,
+      "wukong": 88.25
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.9375,
+     "std": 19.77250168584306,
+     "wce": 53.78125,
+     "real_recall": 86.4375,
+     "per_source": {
+      "sd14": 91.53,
+      "glide": 60.16,
+      "vqdm": 53.78,
+      "wukong": 90.28
+     }
+    },
+    "auroc": {
+     "sd14": 0.9832,
+     "glide": 0.7282,
+     "vqdm": 0.6482,
+     "wukong": 0.9681
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 79.63333333333333,
+     "std": 19.12011738690139,
+     "reliability": 1.5498510147031952,
+     "wce": 57.13333333333333,
+     "per_source": {
+      "sd14": 95.47,
+      "midjourney": 89.33,
+      "biggan": 60.7,
+      "adm": 57.13,
+      "sd15": 95.53
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.96,
+     "std": 18.811098969609517,
+     "wce": 57.233333333333334,
+     "real_recall": 94.26666666666667,
+     "per_source": {
+      "sd14": 95.33,
+      "midjourney": 89.67,
+      "biggan": 61.97,
+      "adm": 57.23,
+      "sd15": 95.6
+     }
+    },
+    "auroc": {
+     "sd14": 0.9915,
+     "midjourney": 0.9626,
+     "biggan": 0.8085,
+     "adm": 0.64,
+     "sd15": 0.9914
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.8,
+     "std": 22.76428733296471,
+     "reliability": 1.045497258573761,
+     "wce": 48.36666666666667,
+     "per_source": {
+      "sd14": 93.33,
+      "midjourney": 83.43,
+      "biggan": 50.2,
+      "adm": 48.37,
+      "sd15": 93.67
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.68666666666667,
+     "std": 22.575202718420442,
+     "wce": 46.4,
+     "real_recall": 85.53333333333333,
+     "per_source": {
+      "sd14": 91.63,
+      "midjourney": 86.47,
+      "biggan": 51.93,
+      "adm": 46.4,
+      "sd15": 92.0
+     }
+    },
+    "auroc": {
+     "sd14": 0.9835,
+     "midjourney": 0.936,
+     "biggan": 0.6191,
+     "adm": 0.4707,
+     "sd15": 0.9845
+    }
+   }
+  },
+  "seconds": 6.9
+ },
+ {
+  "features": "cls",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 84.890625,
+     "std": 13.599017178795188,
+     "reliability": 2.5656725439250567,
+     "wce": 65.8125,
+     "per_source": {
+      "sd14": 96.25,
+      "glide": 84.75,
+      "vqdm": 65.81,
+      "wukong": 92.75
+     }
+    },
+    "paper": {
+     "mean_accuracy": 86.640625,
+     "std": 7.3688842933762135,
+     "wce": 75.84375,
+     "real_recall": 84.0625,
+     "per_source": {
+      "sd14": 91.84,
+      "glide": 88.09,
+      "vqdm": 75.84,
+      "wukong": 90.78
+     }
+    },
+    "auroc": {
+     "sd14": 0.9937,
+     "glide": 0.9484,
+     "vqdm": 0.8326,
+     "wukong": 0.9794
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.53125,
+     "std": 23.375473480053117,
+     "reliability": 0.9638842190395196,
+     "wce": 50.125,
+     "per_source": {
+      "sd14": 94.75,
+      "glide": 54.69,
+      "vqdm": 50.12,
+      "wukong": 90.56
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.40625,
+     "std": 17.44910754642388,
+     "wce": 51.78125,
+     "real_recall": 74.9375,
+     "per_source": {
+      "sd14": 87.22,
+      "glide": 64.09,
+      "vqdm": 51.78,
+      "wukong": 86.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9891,
+     "glide": 0.738,
+     "vqdm": 0.5938,
+     "wukong": 0.974
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 80.37333333333333,
+     "std": 19.106505582014616,
+     "reliability": 1.589685419081783,
+     "wce": 58.63333333333333,
+     "per_source": {
+      "sd14": 95.93,
+      "midjourney": 90.8,
+      "biggan": 60.53,
+      "adm": 58.63,
+      "sd15": 95.97
+     }
+    },
+    "paper": {
+     "mean_accuracy": 81.97999999999999,
+     "std": 11.703408810162008,
+     "wce": 64.46666666666667,
+     "real_recall": 81.73333333333333,
+     "per_source": {
+      "sd14": 90.73,
+      "midjourney": 88.77,
+      "biggan": 75.33,
+      "adm": 64.47,
+      "sd15": 90.6
+     }
+    },
+    "auroc": {
+     "sd14": 0.9935,
+     "midjourney": 0.9717,
+     "biggan": 0.8451,
+     "adm": 0.7062,
+     "sd15": 0.9927
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.01333333333334,
+     "std": 24.08719807514172,
+     "reliability": 1.0384492731492667,
+     "wce": 48.5,
+     "per_source": {
+      "sd14": 94.57,
+      "midjourney": 89.03,
+      "biggan": 48.97,
+      "adm": 48.5,
+      "sd15": 94.0
+     }
+    },
+    "paper": {
+     "mean_accuracy": 71.59666666666666,
+     "std": 20.413184737103396,
+     "wce": 46.449999999999996,
+     "real_recall": 74.43333333333332,
+     "per_source": {
+      "sd14": 87.05,
+      "midjourney": 85.12,
+      "biggan": 52.28,
+      "adm": 46.45,
+      "sd15": 87.08
+     }
+    },
+    "auroc": {
+     "sd14": 0.9892,
+     "midjourney": 0.9616,
+     "biggan": 0.5806,
+     "adm": 0.4906,
+     "sd15": 0.9884
+    }
+   }
+  },
+  "seconds": 71.1
+ },
+ {
+  "features": "cls",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 84.71875,
+     "std": 13.71800254227998,
+     "reliability": 2.530889602403414,
+     "wce": 65.4375,
+     "per_source": {
+      "sd14": 96.0,
+      "glide": 84.62,
+      "vqdm": 65.44,
+      "wukong": 92.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 86.453125,
+     "std": 7.828296530056843,
+     "wce": 74.9375,
+     "real_recall": 84.125,
+     "per_source": {
+      "sd14": 91.94,
+      "glide": 88.25,
+      "vqdm": 74.94,
+      "wukong": 90.69
+     }
+    },
+    "auroc": {
+     "sd14": 0.9938,
+     "glide": 0.9511,
+     "vqdm": 0.8355,
+     "wukong": 0.9787
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.578125,
+     "std": 23.367221020676947,
+     "reliability": 0.9662306433452784,
+     "wce": 50.1875,
+     "per_source": {
+      "sd14": 94.94,
+      "glide": 54.75,
+      "vqdm": 50.19,
+      "wukong": 90.44
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.953125,
+     "std": 17.454955048041995,
+     "wce": 52.25,
+     "real_recall": 76.125,
+     "per_source": {
+      "sd14": 87.81,
+      "glide": 64.75,
+      "vqdm": 52.25,
+      "wukong": 87.0
+     }
+    },
+    "auroc": {
+     "sd14": 0.9891,
+     "glide": 0.744,
+     "vqdm": 0.6034,
+     "wukong": 0.9732
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 80.88666666666667,
+     "std": 18.68960792645058,
+     "reliability": 1.6526118037475857,
+     "wce": 58.86666666666667,
+     "per_source": {
+      "sd14": 96.1,
+      "midjourney": 91.03,
+      "biggan": 62.3,
+      "adm": 58.87,
+      "sd15": 96.13
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.71333333333334,
+     "std": 11.813612675403082,
+     "wce": 64.83333333333334,
+     "real_recall": 83.26666666666667,
+     "per_source": {
+      "sd14": 91.5,
+      "midjourney": 89.47,
+      "biggan": 76.37,
+      "adm": 64.83,
+      "sd15": 91.4
+     }
+    },
+    "auroc": {
+     "sd14": 0.9936,
+     "midjourney": 0.9729,
+     "biggan": 0.8581,
+     "adm": 0.7098,
+     "sd15": 0.9931
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.36,
+     "std": 24.152494695165554,
+     "reliability": 1.0499950551723398,
+     "wce": 48.8,
+     "per_source": {
+      "sd14": 94.87,
+      "midjourney": 89.57,
+      "biggan": 49.2,
+      "adm": 48.8,
+      "sd15": 94.37
+     }
+    },
+    "paper": {
+     "mean_accuracy": 71.87666666666667,
+     "std": 20.81432999962606,
+     "wce": 46.016666666666666,
+     "real_recall": 75.76666666666667,
+     "per_source": {
+      "sd14": 87.65,
+      "midjourney": 85.52,
+      "biggan": 52.45,
+      "adm": 46.02,
+      "sd15": 87.75
+     }
+    },
+    "auroc": {
+     "sd14": 0.9893,
+     "midjourney": 0.9627,
+     "biggan": 0.5962,
+     "adm": 0.4947,
+     "sd15": 0.989
+    }
+   }
+  },
+  "seconds": 67.8
+ },
+ {
+  "features": "cls",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.171875,
+     "std": 12.98841380728096,
+     "reliability": 2.7849339832184135,
+     "wce": 67.5625,
+     "per_source": {
+      "sd14": 96.62,
+      "glide": 87.31,
+      "vqdm": 67.56,
+      "wukong": 93.19
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.234375,
+     "std": 13.638599386636688,
+     "wce": 65.9375,
+     "real_recall": 96.125,
+     "per_source": {
+      "sd14": 96.75,
+      "glide": 85.75,
+      "vqdm": 65.94,
+      "wukong": 92.5
+     }
+    },
+    "auroc": {
+     "sd14": 0.9948,
+     "glide": 0.9536,
+     "vqdm": 0.8401,
+     "wukong": 0.9802
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.265625,
+     "std": 22.728548437207774,
+     "reliability": 1.0236300423793454,
+     "wce": 52.0625,
+     "per_source": {
+      "sd14": 94.69,
+      "glide": 55.25,
+      "vqdm": 52.06,
+      "wukong": 91.06
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.875,
+     "std": 22.48960986952271,
+     "wce": 51.96875,
+     "real_recall": 91.9375,
+     "per_source": {
+      "sd14": 94.47,
+      "glide": 57.03,
+      "vqdm": 51.97,
+      "wukong": 92.03
+     }
+    },
+    "auroc": {
+     "sd14": 0.9891,
+     "glide": 0.7315,
+     "vqdm": 0.6445,
+     "wukong": 0.974
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 81.00666666666669,
+     "std": 18.05584546775796,
+     "reliability": 1.7172647341291667,
+     "wce": 58.46666666666667,
+     "per_source": {
+      "sd14": 95.93,
+      "midjourney": 89.4,
+      "biggan": 64.77,
+      "adm": 58.47,
+      "sd15": 96.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.69333333333334,
+     "std": 18.430264964635384,
+     "wce": 58.13333333333334,
+     "real_recall": 95.33333333333334,
+     "per_source": {
+      "sd14": 96.0,
+      "midjourney": 89.2,
+      "biggan": 63.6,
+      "adm": 58.13,
+      "sd15": 96.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9938,
+     "midjourney": 0.9648,
+     "biggan": 0.8533,
+     "adm": 0.6645,
+     "sd15": 0.9939
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.58,
+     "std": 23.37411436230734,
+     "reliability": 1.051590645061498,
+     "wce": 48.43333333333333,
+     "per_source": {
+      "sd14": 94.63,
+      "midjourney": 85.13,
+      "biggan": 50.23,
+      "adm": 48.43,
+      "sd15": 94.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.33,
+     "std": 23.493386776329675,
+     "wce": 47.516666666666666,
+     "real_recall": 91.36666666666666,
+     "per_source": {
+      "sd14": 94.48,
+      "midjourney": 87.85,
+      "biggan": 52.15,
+      "adm": 47.52,
+      "sd15": 94.65
+     }
+    },
+    "auroc": {
+     "sd14": 0.9888,
+     "midjourney": 0.9453,
+     "biggan": 0.6475,
+     "adm": 0.4814,
+     "sd15": 0.9895
+    }
+   }
+  },
+  "seconds": 63.9
+ },
+ {
+  "features": "cls",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.65625,
+     "std": 12.31366322762375,
+     "reliability": 2.976876119022609,
+     "wce": 69.0625,
+     "per_source": {
+      "sd14": 96.62,
+      "glide": 87.56,
+      "vqdm": 69.06,
+      "wukong": 93.38
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.328125,
+     "std": 13.443591158212401,
+     "wce": 66.34375,
+     "real_recall": 96.3125,
+     "per_source": {
+      "sd14": 96.72,
+      "glide": 85.72,
+      "vqdm": 66.34,
+      "wukong": 92.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9948,
+     "glide": 0.9547,
+     "vqdm": 0.8451,
+     "wukong": 0.9805
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.921875,
+     "std": 22.735135654514284,
+     "reliability": 1.0082136895210756,
+     "wce": 51.9375,
+     "per_source": {
+      "sd14": 94.62,
+      "glide": 54.69,
+      "vqdm": 51.94,
+      "wukong": 90.44
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.953125,
+     "std": 22.47523955888272,
+     "wce": 52.4375,
+     "real_recall": 92.0,
+     "per_source": {
+      "sd14": 94.44,
+      "glide": 56.69,
+      "vqdm": 52.44,
+      "wukong": 92.25
+     }
+    },
+    "auroc": {
+     "sd14": 0.989,
+     "glide": 0.7322,
+     "vqdm": 0.6512,
+     "wukong": 0.9737
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 81.28666666666666,
+     "std": 17.937276518158733,
+     "reliability": 1.7442261446431806,
+     "wce": 58.43333333333334,
+     "per_source": {
+      "sd14": 96.0,
+      "midjourney": 89.7,
+      "biggan": 65.7,
+      "adm": 58.43,
+      "sd15": 96.6
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.97,
+     "std": 18.25261929453171,
+     "wce": 58.11666666666667,
+     "real_recall": 95.43333333333334,
+     "per_source": {
+      "sd14": 96.08,
+      "midjourney": 89.38,
+      "biggan": 64.65,
+      "adm": 58.12,
+      "sd15": 96.62
+     }
+    },
+    "auroc": {
+     "sd14": 0.9938,
+     "midjourney": 0.9646,
+     "biggan": 0.8613,
+     "adm": 0.6687,
+     "sd15": 0.9938
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.80666666666666,
+     "std": 23.303735990418165,
+     "reliability": 1.064493121483459,
+     "wce": 48.56666666666667,
+     "per_source": {
+      "sd14": 94.8,
+      "midjourney": 85.23,
+      "biggan": 50.73,
+      "adm": 48.57,
+      "sd15": 94.7
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.4,
+     "std": 23.277110836375048,
+     "wce": 47.63333333333333,
+     "real_recall": 91.4,
+     "per_source": {
+      "sd14": 94.47,
+      "midjourney": 87.6,
+      "biggan": 52.7,
+      "adm": 47.63,
+      "sd15": 94.6
+     }
+    },
+    "auroc": {
+     "sd14": 0.9885,
+     "midjourney": 0.944,
+     "biggan": 0.6563,
+     "adm": 0.4866,
+     "sd15": 0.9891
+    }
+   }
+  },
+  "seconds": 67.6
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.984375,
+     "std": 12.42135415574727,
+     "reliability": 2.8969768149916484,
+     "wce": 68.0625,
+     "per_source": {
+      "sd14": 95.62,
+      "glide": 87.44,
+      "vqdm": 68.06,
+      "wukong": 92.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 85.4375,
+     "std": 6.181815570687951,
+     "wce": 76.28125,
+     "real_recall": 79.6875,
+     "per_source": {
+      "sd14": 89.59,
+      "glide": 87.22,
+      "vqdm": 76.28,
+      "wukong": 88.66
+     }
+    },
+    "auroc": {
+     "sd14": 0.9923,
+     "glide": 0.9569,
+     "vqdm": 0.8441,
+     "wukong": 0.9784
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.015625,
+     "std": 23.78491813585169,
+     "reliability": 0.925612813727335,
+     "wce": 49.9375,
+     "per_source": {
+      "sd14": 93.94,
+      "glide": 53.0,
+      "vqdm": 49.94,
+      "wukong": 91.19
+     }
+    },
+    "paper": {
+     "mean_accuracy": 70.9375,
+     "std": 14.01752065868521,
+     "wce": 54.15625,
+     "real_recall": 65.8125,
+     "per_source": {
+      "sd14": 82.84,
+      "glide": 64.59,
+      "vqdm": 54.16,
+      "wukong": 82.16
+     }
+    },
+    "auroc": {
+     "sd14": 0.9857,
+     "glide": 0.7053,
+     "vqdm": 0.603,
+     "wukong": 0.9731
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 79.90666666666667,
+     "std": 19.48565569278534,
+     "reliability": 1.5348042241011042,
+     "wce": 57.93333333333334,
+     "per_source": {
+      "sd14": 95.9,
+      "midjourney": 90.53,
+      "biggan": 59.47,
+      "adm": 57.93,
+      "sd15": 95.7
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.57666666666668,
+     "std": 11.986575824646499,
+     "wce": 62.18333333333334,
+     "real_recall": 78.9,
+     "per_source": {
+      "sd14": 89.32,
+      "midjourney": 87.48,
+      "biggan": 74.58,
+      "adm": 62.18,
+      "sd15": 89.32
+     }
+    },
+    "auroc": {
+     "sd14": 0.9927,
+     "midjourney": 0.9702,
+     "biggan": 0.8266,
+     "adm": 0.6798,
+     "sd15": 0.9924
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.74666666666667,
+     "std": 23.78746868976745,
+     "reliability": 1.0403236674489804,
+     "wce": 48.3,
+     "per_source": {
+      "sd14": 94.27,
+      "midjourney": 87.3,
+      "biggan": 49.47,
+      "adm": 48.3,
+      "sd15": 94.4
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.85666666666667,
+     "std": 18.461783349515414,
+     "wce": 44.05,
+     "real_recall": 65.43333333333334,
+     "per_source": {
+      "sd14": 82.62,
+      "midjourney": 80.95,
+      "biggan": 53.98,
+      "adm": 44.05,
+      "sd15": 82.68
+     }
+    },
+    "auroc": {
+     "sd14": 0.9875,
+     "midjourney": 0.9525,
+     "biggan": 0.5764,
+     "adm": 0.4549,
+     "sd15": 0.9885
+    }
+   }
+  },
+  "seconds": 7.4
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.84375,
+     "std": 12.738710279433054,
+     "reliability": 2.813766010352757,
+     "wce": 67.5,
+     "per_source": {
+      "sd14": 95.62,
+      "glide": 87.12,
+      "vqdm": 67.5,
+      "wukong": 93.12
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.140625,
+     "std": 5.801933720392998,
+     "wce": 75.53125,
+     "real_recall": 76.4375,
+     "per_source": {
+      "sd14": 87.97,
+      "glide": 85.91,
+      "vqdm": 75.53,
+      "wukong": 87.16
+     }
+    },
+    "auroc": {
+     "sd14": 0.9919,
+     "glide": 0.9543,
+     "vqdm": 0.8329,
+     "wukong": 0.978
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 71.578125,
+     "std": 23.672316758804293,
+     "reliability": 0.9115341442858391,
+     "wce": 49.875,
+     "per_source": {
+      "sd14": 93.56,
+      "glide": 52.38,
+      "vqdm": 49.88,
+      "wukong": 90.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 70.671875,
+     "std": 13.042436245930691,
+     "wce": 54.875,
+     "real_recall": 63.5,
+     "per_source": {
+      "sd14": 81.69,
+      "glide": 65.06,
+      "vqdm": 54.88,
+      "wukong": 81.06
+     }
+    },
+    "auroc": {
+     "sd14": 0.9848,
+     "glide": 0.7022,
+     "vqdm": 0.5935,
+     "wukong": 0.9718
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 79.29333333333334,
+     "std": 20.071046033749436,
+     "reliability": 1.4594821457773868,
+     "wce": 57.166666666666664,
+     "per_source": {
+      "sd14": 95.67,
+      "midjourney": 90.37,
+      "biggan": 57.17,
+      "adm": 57.7,
+      "sd15": 95.57
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.83666666666666,
+     "std": 11.648213978498546,
+     "wce": 62.016666666666666,
+     "real_recall": 76.7,
+     "per_source": {
+      "sd14": 88.25,
+      "midjourney": 86.82,
+      "biggan": 73.88,
+      "adm": 62.02,
+      "sd15": 88.22
+     }
+    },
+    "auroc": {
+     "sd14": 0.9926,
+     "midjourney": 0.972,
+     "biggan": 0.8116,
+     "adm": 0.6735,
+     "sd15": 0.9925
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.77333333333334,
+     "std": 24.0636817170145,
+     "reliability": 1.0294905669325352,
+     "wce": 48.166666666666664,
+     "per_source": {
+      "sd14": 94.33,
+      "midjourney": 87.8,
+      "biggan": 49.0,
+      "adm": 48.17,
+      "sd15": 94.57
+     }
+    },
+    "paper": {
+     "mean_accuracy": 67.99666666666667,
+     "std": 17.764956140296736,
+     "wce": 44.550000000000004,
+     "real_recall": 62.7,
+     "per_source": {
+      "sd14": 81.25,
+      "midjourney": 79.75,
+      "biggan": 53.12,
+      "adm": 44.55,
+      "sd15": 81.32
+     }
+    },
+    "auroc": {
+     "sd14": 0.9878,
+     "midjourney": 0.9549,
+     "biggan": 0.5603,
+     "adm": 0.4488,
+     "sd15": 0.9887
+    }
+   }
+  },
+  "seconds": 9.1
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.734375,
+     "std": 12.163103252425618,
+     "reliability": 3.0201482498041177,
+     "wce": 69.5,
+     "per_source": {
+      "sd14": 96.56,
+      "glide": 87.06,
+      "vqdm": 69.5,
+      "wukong": 93.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.890625,
+     "std": 13.540003904326124,
+     "wce": 66.1875,
+     "real_recall": 96.625,
+     "per_source": {
+      "sd14": 96.75,
+      "glide": 84.06,
+      "vqdm": 66.19,
+      "wukong": 92.56
+     }
+    },
+    "auroc": {
+     "sd14": 0.9949,
+     "glide": 0.9496,
+     "vqdm": 0.8304,
+     "wukong": 0.9821
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.875,
+     "std": 23.13890347805329,
+     "reliability": 0.9885948148621824,
+     "wce": 52.1875,
+     "per_source": {
+      "sd14": 94.5,
+      "glide": 53.56,
+      "vqdm": 52.19,
+      "wukong": 91.25
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.625,
+     "std": 22.454409830439396,
+     "wce": 52.75,
+     "real_recall": 91.5,
+     "per_source": {
+      "sd14": 94.0,
+      "glide": 55.69,
+      "vqdm": 52.75,
+      "wukong": 92.06
+     }
+    },
+    "auroc": {
+     "sd14": 0.9894,
+     "glide": 0.7113,
+     "vqdm": 0.6351,
+     "wukong": 0.977
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 80.33333333333334,
+     "std": 19.260826681231634,
+     "reliability": 1.574871828470951,
+     "wce": 57.6,
+     "per_source": {
+      "sd14": 96.3,
+      "midjourney": 89.93,
+      "biggan": 61.37,
+      "adm": 57.6,
+      "sd15": 96.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.48666666666668,
+     "std": 19.916291488795466,
+     "wce": 56.666666666666664,
+     "real_recall": 95.73333333333333,
+     "per_source": {
+      "sd14": 96.13,
+      "midjourney": 88.87,
+      "biggan": 59.23,
+      "adm": 56.67,
+      "sd15": 96.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9944,
+     "midjourney": 0.9676,
+     "biggan": 0.8089,
+     "adm": 0.6493,
+     "sd15": 0.9944
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.71333333333332,
+     "std": 23.630049137109772,
+     "reliability": 1.0458435016337868,
+     "wce": 48.3,
+     "per_source": {
+      "sd14": 95.03,
+      "midjourney": 85.13,
+      "biggan": 50.13,
+      "adm": 48.3,
+      "sd15": 94.97
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.15333333333334,
+     "std": 23.7857053243703,
+     "wce": 47.4,
+     "real_recall": 91.33333333333333,
+     "per_source": {
+      "sd14": 94.47,
+      "midjourney": 87.87,
+      "biggan": 51.23,
+      "adm": 47.4,
+      "sd15": 94.8
+     }
+    },
+    "auroc": {
+     "sd14": 0.9889,
+     "midjourney": 0.9475,
+     "biggan": 0.6008,
+     "adm": 0.4622,
+     "sd15": 0.9897
+    }
+   }
+  },
+  "seconds": 8.8
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.65625,
+     "std": 12.278930548572488,
+     "reliability": 2.9852966310866176,
+     "wce": 69.3125,
+     "per_source": {
+      "sd14": 96.62,
+      "glide": 86.81,
+      "vqdm": 69.31,
+      "wukong": 93.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.609375,
+     "std": 13.850802379735985,
+     "wce": 65.46875,
+     "real_recall": 96.6875,
+     "per_source": {
+      "sd14": 96.59,
+      "glide": 83.72,
+      "vqdm": 65.47,
+      "wukong": 92.66
+     }
+    },
+    "auroc": {
+     "sd14": 0.9949,
+     "glide": 0.9485,
+     "vqdm": 0.8281,
+     "wukong": 0.9822
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.859375,
+     "std": 22.972547871952877,
+     "reliability": 0.9950735602953711,
+     "wce": 52.3125,
+     "per_source": {
+      "sd14": 94.25,
+      "glide": 53.69,
+      "vqdm": 52.31,
+      "wukong": 91.19
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.78125,
+     "std": 22.459541170365288,
+     "wce": 52.8125,
+     "real_recall": 92.125,
+     "per_source": {
+      "sd14": 94.19,
+      "glide": 55.94,
+      "vqdm": 52.81,
+      "wukong": 92.19
+     }
+    },
+    "auroc": {
+     "sd14": 0.9894,
+     "glide": 0.7132,
+     "vqdm": 0.6352,
+     "wukong": 0.9773
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 80.24000000000001,
+     "std": 19.365367139417845,
+     "reliability": 1.5615505651037749,
+     "wce": 57.36666666666667,
+     "per_source": {
+      "sd14": 96.27,
+      "midjourney": 89.83,
+      "biggan": 61.2,
+      "adm": 57.37,
+      "sd15": 96.53
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.40666666666667,
+     "std": 20.02424086506707,
+     "wce": 56.7,
+     "real_recall": 96.0,
+     "per_source": {
+      "sd14": 96.23,
+      "midjourney": 88.63,
+      "biggan": 58.83,
+      "adm": 56.7,
+      "sd15": 96.63
+     }
+    },
+    "auroc": {
+     "sd14": 0.9944,
+     "midjourney": 0.9673,
+     "biggan": 0.8072,
+     "adm": 0.6484,
+     "sd15": 0.9944
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 74.83999999999999,
+     "std": 23.55854881401276,
+     "reliability": 1.0543943175831363,
+     "wce": 48.4,
+     "per_source": {
+      "sd14": 95.1,
+      "midjourney": 85.13,
+      "biggan": 50.47,
+      "adm": 48.4,
+      "sd15": 95.1
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.05333333333333,
+     "std": 23.767106120294354,
+     "wce": 47.5,
+     "real_recall": 91.53333333333333,
+     "per_source": {
+      "sd14": 94.43,
+      "midjourney": 87.5,
+      "biggan": 51.0,
+      "adm": 47.5,
+      "sd15": 94.83
+     }
+    },
+    "auroc": {
+     "sd14": 0.9889,
+     "midjourney": 0.9475,
+     "biggan": 0.601,
+     "adm": 0.4638,
+     "sd15": 0.9898
+    }
+   }
+  },
+  "seconds": 8.4
+ },
+ {
+  "features": "both",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.5,
+     "std": 13.694204978749223,
+     "reliability": 2.5923374197398963,
+     "wce": 66.625,
+     "per_source": {
+      "sd14": 96.62,
+      "glide": 84.25,
+      "vqdm": 66.62,
+      "wukong": 94.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 87.078125,
+     "std": 8.47397593985059,
+     "wce": 74.75,
+     "real_recall": 86.375,
+     "per_source": {
+      "sd14": 93.06,
+      "glide": 88.31,
+      "vqdm": 74.75,
+      "wukong": 92.19
+     }
+    },
+    "auroc": {
+     "sd14": 0.9954,
+     "glide": 0.9451,
+     "vqdm": 0.8437,
+     "wukong": 0.9846
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.984375,
+     "std": 24.158082616986942,
+     "reliability": 0.9514155309593303,
+     "wce": 50.4375,
+     "per_source": {
+      "sd14": 95.38,
+      "glide": 53.81,
+      "vqdm": 50.44,
+      "wukong": 92.31
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.890625,
+     "std": 17.93828939900625,
+     "wce": 53.0,
+     "real_recall": 77.125,
+     "per_source": {
+      "sd14": 88.25,
+      "glide": 62.44,
+      "vqdm": 53.0,
+      "wukong": 87.88
+     }
+    },
+    "auroc": {
+     "sd14": 0.9912,
+     "glide": 0.7229,
+     "vqdm": 0.6103,
+     "wukong": 0.9797
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 79.98666666666666,
+     "std": 20.069512533525405,
+     "reliability": 1.4941402595890163,
+     "wce": 57.36666666666667,
+     "per_source": {
+      "sd14": 96.53,
+      "midjourney": 90.63,
+      "biggan": 58.97,
+      "adm": 57.37,
+      "sd15": 96.43
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.39666666666666,
+     "std": 13.37353522612643,
+     "wce": 63.21666666666666,
+     "real_recall": 85.43333333333332,
+     "per_source": {
+      "sd14": 92.58,
+      "midjourney": 90.18,
+      "biggan": 73.45,
+      "adm": 63.22,
+      "sd15": 92.55
+     }
+    },
+    "auroc": {
+     "sd14": 0.9945,
+     "midjourney": 0.9713,
+     "biggan": 0.8409,
+     "adm": 0.6977,
+     "sd15": 0.9941
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.0,
+     "std": 24.24975372154438,
+     "reliability": 1.0309383050677778,
+     "wce": 48.1,
+     "per_source": {
+      "sd14": 95.13,
+      "midjourney": 87.8,
+      "biggan": 49.17,
+      "adm": 48.1,
+      "sd15": 94.8
+     }
+    },
+    "paper": {
+     "mean_accuracy": 71.55666666666666,
+     "std": 21.266972307103593,
+     "wce": 44.983333333333334,
+     "real_recall": 75.7,
+     "per_source": {
+      "sd14": 87.65,
+      "midjourney": 85.55,
+      "biggan": 51.88,
+      "adm": 44.98,
+      "sd15": 87.72
+     }
+    },
+    "auroc": {
+     "sd14": 0.9902,
+     "midjourney": 0.9579,
+     "biggan": 0.5958,
+     "adm": 0.477,
+     "sd15": 0.9902
+    }
+   }
+  },
+  "seconds": 83.8
+ },
+ {
+  "features": "both",
+  "epochs": 100,
+  "method": "lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 85.0625,
+     "std": 13.918756080675218,
+     "reliability": 2.5190828689555618,
+     "wce": 66.25,
+     "per_source": {
+      "sd14": 96.56,
+      "glide": 82.88,
+      "vqdm": 66.25,
+      "wukong": 94.56
+     }
+    },
+    "paper": {
+     "mean_accuracy": 87.359375,
+     "std": 8.520406723224347,
+     "wce": 75.03125,
+     "real_recall": 87.4375,
+     "per_source": {
+      "sd14": 93.53,
+      "glide": 88.34,
+      "vqdm": 75.03,
+      "wukong": 92.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9951,
+     "glide": 0.9451,
+     "vqdm": 0.8471,
+     "wukong": 0.9838
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.265625,
+     "std": 24.302636977548342,
+     "reliability": 0.9573292405056137,
+     "wce": 50.5,
+     "per_source": {
+      "sd14": 95.69,
+      "glide": 54.06,
+      "vqdm": 50.5,
+      "wukong": 92.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.390625,
+     "std": 18.25437839887096,
+     "wce": 53.59375,
+     "real_recall": 78.9375,
+     "per_source": {
+      "sd14": 89.09,
+      "glide": 62.16,
+      "vqdm": 53.59,
+      "wukong": 88.72
+     }
+    },
+    "auroc": {
+     "sd14": 0.991,
+     "glide": 0.7197,
+     "vqdm": 0.6172,
+     "wukong": 0.978
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 80.08,
+     "std": 19.952535344328215,
+     "reliability": 1.5075778331374141,
+     "wce": 57.33333333333333,
+     "per_source": {
+      "sd14": 96.53,
+      "midjourney": 90.8,
+      "biggan": 59.43,
+      "adm": 57.33,
+      "sd15": 96.3
+     }
+    },
+    "paper": {
+     "mean_accuracy": 82.50999999999999,
+     "std": 13.499329201441414,
+     "wce": 63.016666666666666,
+     "real_recall": 85.76666666666667,
+     "per_source": {
+      "sd14": 92.68,
+      "midjourney": 90.38,
+      "biggan": 73.68,
+      "adm": 63.02,
+      "sd15": 92.78
+     }
+    },
+    "auroc": {
+     "sd14": 0.9945,
+     "midjourney": 0.972,
+     "biggan": 0.8475,
+     "adm": 0.7019,
+     "sd15": 0.9942
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.11333333333333,
+     "std": 24.247389321097828,
+     "reliability": 1.0357128761685712,
+     "wce": 48.3,
+     "per_source": {
+      "sd14": 95.03,
+      "midjourney": 88.33,
+      "biggan": 49.13,
+      "adm": 48.3,
+      "sd15": 94.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.10999999999999,
+     "std": 21.41636705367597,
+     "wce": 45.31666666666666,
+     "real_recall": 77.16666666666666,
+     "per_source": {
+      "sd14": 88.38,
+      "midjourney": 86.02,
+      "biggan": 52.35,
+      "adm": 45.32,
+      "sd15": 88.48
+     }
+    },
+    "auroc": {
+     "sd14": 0.99,
+     "midjourney": 0.9586,
+     "biggan": 0.6025,
+     "adm": 0.4769,
+     "sd15": 0.9901
+    }
+   }
+  },
+  "seconds": 81.2
+ },
+ {
+  "features": "both",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.53125,
+     "std": 12.299485507532419,
+     "reliability": 2.970144562358127,
+     "wce": 69.375,
+     "per_source": {
+      "sd14": 96.75,
+      "glide": 86.06,
+      "vqdm": 69.38,
+      "wukong": 93.94
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.171875,
+     "std": 14.302933028898886,
+     "wce": 65.03125,
+     "real_recall": 97.0625,
+     "per_source": {
+      "sd14": 97.16,
+      "glide": 81.78,
+      "vqdm": 65.03,
+      "wukong": 92.72
+     }
+    },
+    "auroc": {
+     "sd14": 0.9962,
+     "glide": 0.9489,
+     "vqdm": 0.8413,
+     "wukong": 0.9837
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.78125,
+     "std": 23.473527864738752,
+     "reliability": 1.0131093262603914,
+     "wce": 52.3125,
+     "per_source": {
+      "sd14": 95.62,
+      "glide": 54.69,
+      "vqdm": 52.31,
+      "wukong": 92.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.59375,
+     "std": 23.47388841883679,
+     "wce": 52.15625,
+     "real_recall": 95.1875,
+     "per_source": {
+      "sd14": 95.47,
+      "glide": 54.47,
+      "vqdm": 52.16,
+      "wukong": 92.28
+     }
+    },
+    "auroc": {
+     "sd14": 0.9924,
+     "glide": 0.7232,
+     "vqdm": 0.6431,
+     "wukong": 0.9802
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 81.26000000000002,
+     "std": 18.283574899649988,
+     "reliability": 1.7097312845858414,
+     "wce": 58.6,
+     "per_source": {
+      "sd14": 96.67,
+      "midjourney": 89.53,
+      "biggan": 64.67,
+      "adm": 58.6,
+      "sd15": 96.83
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.88333333333333,
+     "std": 19.35239003327496,
+     "wce": 56.849999999999994,
+     "real_recall": 96.3,
+     "per_source": {
+      "sd14": 96.55,
+      "midjourney": 87.55,
+      "biggan": 61.48,
+      "adm": 56.85,
+      "sd15": 96.98
+     }
+    },
+    "auroc": {
+     "sd14": 0.9956,
+     "midjourney": 0.9669,
+     "biggan": 0.8496,
+     "adm": 0.6703,
+     "sd15": 0.9958
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.29999999999998,
+     "std": 23.698652094815664,
+     "reliability": 1.0675712651832479,
+     "wce": 48.36666666666667,
+     "per_source": {
+      "sd14": 95.63,
+      "midjourney": 85.67,
+      "biggan": 51.13,
+      "adm": 48.37,
+      "sd15": 95.7
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.30666666666667,
+     "std": 23.78889096476196,
+     "wce": 48.1,
+     "real_recall": 94.33333333333334,
+     "per_source": {
+      "sd14": 95.57,
+      "midjourney": 86.0,
+      "biggan": 51.17,
+      "adm": 48.1,
+      "sd15": 95.7
+     }
+    },
+    "auroc": {
+     "sd14": 0.9913,
+     "midjourney": 0.9517,
+     "biggan": 0.6337,
+     "adm": 0.4795,
+     "sd15": 0.9921
+    }
+   }
+  },
+  "seconds": 81.9
+ },
+ {
+  "features": "both",
+  "epochs": 100,
+  "method": "no_lbr",
+  "seed": 1,
+  "subset": 0,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 86.515625,
+     "std": 12.063134158632517,
+     "reliability": 3.02704293260877,
+     "wce": 69.9375,
+     "per_source": {
+      "sd14": 96.69,
+      "glide": 85.38,
+      "vqdm": 69.94,
+      "wukong": 94.06
+     }
+    },
+    "paper": {
+     "mean_accuracy": 84.296875,
+     "std": 14.186203593485939,
+     "wce": 65.375,
+     "real_recall": 97.375,
+     "per_source": {
+      "sd14": 97.12,
+      "glide": 81.75,
+      "vqdm": 65.38,
+      "wukong": 92.94
+     }
+    },
+    "auroc": {
+     "sd14": 0.9962,
+     "glide": 0.9497,
+     "vqdm": 0.8453,
+     "wukong": 0.984
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.75,
+     "std": 23.42819259638552,
+     "reliability": 1.0137359039665794,
+     "wce": 52.4375,
+     "per_source": {
+      "sd14": 95.44,
+      "glide": 54.56,
+      "vqdm": 52.44,
+      "wukong": 92.56
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.71875,
+     "std": 23.426358462922344,
+     "wce": 52.46875,
+     "real_recall": 95.0625,
+     "per_source": {
+      "sd14": 95.41,
+      "glide": 54.47,
+      "vqdm": 52.47,
+      "wukong": 92.53
+     }
+    },
+    "auroc": {
+     "sd14": 0.9924,
+     "glide": 0.7205,
+     "vqdm": 0.6474,
+     "wukong": 0.9797
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 81.58666666666667,
+     "std": 17.924170521641692,
+     "reliability": 1.76223868371085,
+     "wce": 58.733333333333334,
+     "per_source": {
+      "sd14": 96.7,
+      "midjourney": 89.53,
+      "biggan": 66.13,
+      "adm": 58.73,
+      "sd15": 96.83
+     }
+    },
+    "paper": {
+     "mean_accuracy": 80.19666666666666,
+     "std": 19.112482831908576,
+     "wce": 57.21666666666667,
+     "real_recall": 96.43333333333334,
+     "per_source": {
+      "sd14": 96.65,
+      "midjourney": 87.92,
+      "biggan": 62.25,
+      "adm": 57.22,
+      "sd15": 96.95
+     }
+    },
+    "auroc": {
+     "sd14": 0.9955,
+     "midjourney": 0.967,
+     "biggan": 0.8579,
+     "adm": 0.6745,
+     "sd15": 0.9956
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 75.36,
+     "std": 23.583979967577804,
+     "reliability": 1.0753062050961621,
+     "wce": 48.4,
+     "per_source": {
+      "sd14": 95.67,
+      "midjourney": 85.43,
+      "biggan": 51.53,
+      "adm": 48.4,
+      "sd15": 95.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.53333333333333,
+     "std": 23.610261422619708,
+     "wce": 48.300000000000004,
+     "real_recall": 94.33333333333334,
+     "per_source": {
+      "sd14": 95.57,
+      "midjourney": 86.1,
+      "biggan": 51.83,
+      "adm": 48.3,
+      "sd15": 95.87
+     }
+    },
+    "auroc": {
+     "sd14": 0.9909,
+     "midjourney": 0.9505,
+     "biggan": 0.6418,
+     "adm": 0.4846,
+     "sd15": 0.9918
+    }
+   }
+  },
+  "seconds": 83.0
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 2048,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 65.5625,
+     "std": 8.874853285172287,
+     "reliability": 1.7535501151327355,
+     "wce": 54.25,
+     "per_source": {
+      "sd14": 73.56,
+      "glide": 62.81,
+      "vqdm": 54.25,
+      "wukong": 71.62
+     }
+    },
+    "paper": {
+     "mean_accuracy": 70.546875,
+     "std": 10.019430991619899,
+     "wce": 56.75,
+     "real_recall": 82.5,
+     "per_source": {
+      "sd14": 78.81,
+      "glide": 69.62,
+      "vqdm": 56.75,
+      "wukong": 77.0
+     }
+    },
+    "auroc": {
+     "sd14": 0.8792,
+     "glide": 0.7844,
+     "vqdm": 0.6287,
+     "wukong": 0.8671
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 61.765625,
+     "std": 10.993413629495011,
+     "reliability": 1.0702430925034212,
+     "wce": 50.75,
+     "per_source": {
+      "sd14": 71.56,
+      "glide": 53.88,
+      "vqdm": 50.75,
+      "wukong": 70.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 66.171875,
+     "std": 12.621428434577707,
+     "wce": 52.0,
+     "real_recall": 80.25,
+     "per_source": {
+      "sd14": 77.0,
+      "glide": 59.06,
+      "vqdm": 52.0,
+      "wukong": 76.62
+     }
+    },
+    "auroc": {
+     "sd14": 0.856,
+     "glide": 0.6426,
+     "vqdm": 0.5243,
+     "wukong": 0.8572
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 65.76,
+     "std": 13.025112496848369,
+     "reliability": 1.209970355635192,
+     "wce": 50.7,
+     "per_source": {
+      "sd14": 76.0,
+      "midjourney": 73.3,
+      "biggan": 50.7,
+      "adm": 52.43,
+      "sd15": 76.37
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.80666666666667,
+     "std": 15.11464337801076,
+     "wce": 50.5,
+     "real_recall": 84.33333333333334,
+     "per_source": {
+      "sd14": 80.2,
+      "midjourney": 79.07,
+      "biggan": 50.5,
+      "adm": 54.13,
+      "sd15": 80.13
+     }
+    },
+    "auroc": {
+     "sd14": 0.8911,
+     "midjourney": 0.88,
+     "biggan": 0.5171,
+     "adm": 0.5698,
+     "sd15": 0.8897
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 63.70666666666666,
+     "std": 12.984572041893069,
+     "reliability": 1.0556117384880956,
+     "wce": 49.266666666666666,
+     "per_source": {
+      "sd14": 73.93,
+      "midjourney": 71.4,
+      "biggan": 49.8,
+      "adm": 49.27,
+      "sd15": 74.13
+     }
+    },
+    "paper": {
+     "mean_accuracy": 66.50333333333333,
+     "std": 15.85743078531674,
+     "wce": 48.95,
+     "real_recall": 81.63333333333334,
+     "per_source": {
+      "sd14": 78.02,
+      "midjourney": 77.98,
+      "biggan": 48.95,
+      "adm": 49.32,
+      "sd15": 78.25
+     }
+    },
+    "auroc": {
+     "sd14": 0.8713,
+     "midjourney": 0.8654,
+     "biggan": 0.4567,
+     "adm": 0.4734,
+     "sd15": 0.87
+    }
+   }
+  },
+  "seconds": 3.0
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 2048,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 72.84375,
+     "std": 11.18063103839254,
+     "reliability": 2.0431539080001953,
+     "wce": 57.5,
+     "per_source": {
+      "sd14": 82.12,
+      "glide": 71.69,
+      "vqdm": 57.5,
+      "wukong": 80.06
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.84375,
+     "std": 9.113363013545914,
+     "wce": 66.625,
+     "real_recall": 81.0,
+     "per_source": {
+      "sd14": 86.69,
+      "glide": 81.12,
+      "vqdm": 66.62,
+      "wukong": 84.94
+     }
+    },
+    "auroc": {
+     "sd14": 0.9463,
+     "glide": 0.8809,
+     "vqdm": 0.7313,
+     "wukong": 0.9321
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 66.28125,
+     "std": 13.349713245983976,
+     "reliability": 1.2195954849365715,
+     "wce": 53.125,
+     "per_source": {
+      "sd14": 78.06,
+      "glide": 56.44,
+      "vqdm": 53.12,
+      "wukong": 77.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.609375,
+     "std": 12.00546479299462,
+     "wce": 58.1875,
+     "real_recall": 73.375,
+     "per_source": {
+      "sd14": 82.62,
+      "glide": 67.25,
+      "vqdm": 58.19,
+      "wukong": 82.38
+     }
+    },
+    "auroc": {
+     "sd14": 0.9232,
+     "glide": 0.7427,
+     "vqdm": 0.6409,
+     "wukong": 0.9155
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 71.62666666666668,
+     "std": 16.409048994042557,
+     "reliability": 1.3179719723256613,
+     "wce": 53.53333333333333,
+     "per_source": {
+      "sd14": 84.33,
+      "midjourney": 82.53,
+      "biggan": 53.8,
+      "adm": 53.53,
+      "sd15": 83.93
+     }
+    },
+    "paper": {
+     "mean_accuracy": 76.16333333333333,
+     "std": 15.011636227347841,
+     "wce": 57.35,
+     "real_recall": 80.7,
+     "per_source": {
+      "sd14": 87.45,
+      "midjourney": 85.95,
+      "biggan": 62.35,
+      "adm": 57.35,
+      "sd15": 87.72
+     }
+    },
+    "auroc": {
+     "sd14": 0.9532,
+     "midjourney": 0.9403,
+     "biggan": 0.7123,
+     "adm": 0.6044,
+     "sd15": 0.9548
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 67.28,
+     "std": 15.964919876612809,
+     "reliability": 1.0823731113936668,
+     "wce": 49.333333333333336,
+     "per_source": {
+      "sd14": 79.8,
+      "midjourney": 77.2,
+      "biggan": 50.33,
+      "adm": 49.33,
+      "sd15": 79.73
+     }
+    },
+    "paper": {
+     "mean_accuracy": 70.8,
+     "std": 17.328797483444205,
+     "wce": 50.06666666666666,
+     "real_recall": 73.8,
+     "per_source": {
+      "sd14": 84.0,
+      "midjourney": 82.33,
+      "biggan": 53.7,
+      "adm": 50.07,
+      "sd15": 83.9
+     }
+    },
+    "auroc": {
+     "sd14": 0.9347,
+     "midjourney": 0.9161,
+     "biggan": 0.578,
+     "adm": 0.5224,
+     "sd15": 0.9362
+    }
+   }
+  },
+  "seconds": 4.7
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 2048,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 70.953125,
+     "std": 11.23081407983559,
+     "reliability": 1.8656817618965282,
+     "wce": 56.4375,
+     "per_source": {
+      "sd14": 81.06,
+      "glide": 67.88,
+      "vqdm": 56.44,
+      "wukong": 78.44
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.65625,
+     "std": 11.265094040885765,
+     "wce": 57.5625,
+     "real_recall": 93.5,
+     "per_source": {
+      "sd14": 82.5,
+      "glide": 70.69,
+      "vqdm": 57.56,
+      "wukong": 79.88
+     }
+    },
+    "auroc": {
+     "sd14": 0.9355,
+     "glide": 0.8579,
+     "vqdm": 0.7059,
+     "wukong": 0.9233
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 65.84375,
+     "std": 14.27752276307063,
+     "reliability": 1.1096988086042823,
+     "wce": 52.5,
+     "per_source": {
+      "sd14": 78.38,
+      "glide": 54.5,
+      "vqdm": 52.5,
+      "wukong": 78.0
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.03125,
+     "std": 14.795568734140186,
+     "wce": 53.59375,
+     "real_recall": 91.9375,
+     "per_source": {
+      "sd14": 81.41,
+      "glide": 56.97,
+      "vqdm": 53.59,
+      "wukong": 80.16
+     }
+    },
+    "auroc": {
+     "sd14": 0.9162,
+     "glide": 0.7238,
+     "vqdm": 0.6094,
+     "wukong": 0.9149
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 69.51333333333334,
+     "std": 16.101269791196252,
+     "reliability": 1.2119126992085252,
+     "wce": 52.0,
+     "per_source": {
+      "sd14": 83.17,
+      "midjourney": 77.67,
+      "biggan": 52.0,
+      "adm": 52.07,
+      "sd15": 82.67
+     }
+    },
+    "paper": {
+     "mean_accuracy": 69.88,
+     "std": 16.303026303931016,
+     "wce": 52.1,
+     "real_recall": 94.73333333333333,
+     "per_source": {
+      "sd14": 83.53,
+      "midjourney": 78.3,
+      "biggan": 52.1,
+      "adm": 52.23,
+      "sd15": 83.23
+     }
+    },
+    "auroc": {
+     "sd14": 0.9405,
+     "midjourney": 0.9113,
+     "biggan": 0.6007,
+     "adm": 0.5851,
+     "sd15": 0.9388
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 66.53999999999999,
+     "std": 15.656901211783753,
+     "reliability": 1.0564031653691215,
+     "wce": 48.86666666666667,
+     "per_source": {
+      "sd14": 79.37,
+      "midjourney": 74.47,
+      "biggan": 50.23,
+      "adm": 48.87,
+      "sd15": 79.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 67.93999999999998,
+     "std": 16.899776461374998,
+     "wce": 48.46666666666666,
+     "real_recall": 91.66666666666666,
+     "per_source": {
+      "sd14": 81.43,
+      "midjourney": 77.53,
+      "biggan": 50.6,
+      "adm": 48.47,
+      "sd15": 81.67
+     }
+    },
+    "auroc": {
+     "sd14": 0.9225,
+     "midjourney": 0.8906,
+     "biggan": 0.5369,
+     "adm": 0.4903,
+     "sd15": 0.9212
+    }
+   }
+  },
+  "seconds": 3.5
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 2048,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 78.984375,
+     "std": 12.10892136247073,
+     "reliability": 2.3936380567993027,
+     "wce": 62.875,
+     "per_source": {
+      "sd14": 89.88,
+      "glide": 76.69,
+      "vqdm": 62.88,
+      "wukong": 86.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.765625,
+     "std": 11.88074148482184,
+     "wce": 63.6875,
+     "real_recall": 93.625,
+     "per_source": {
+      "sd14": 90.25,
+      "glide": 78.12,
+      "vqdm": 63.69,
+      "wukong": 87.0
+     }
+    },
+    "auroc": {
+     "sd14": 0.9698,
+     "glide": 0.8987,
+     "vqdm": 0.7586,
+     "wukong": 0.9584
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.921875,
+     "std": 16.11242848122219,
+     "reliability": 1.2984929630181357,
+     "wce": 55.3125,
+     "per_source": {
+      "sd14": 85.56,
+      "glide": 58.75,
+      "vqdm": 55.31,
+      "wukong": 84.06
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.9375,
+     "std": 15.5480605703734,
+     "wce": 58.4375,
+     "real_recall": 89.0,
+     "per_source": {
+      "sd14": 87.88,
+      "glide": 62.69,
+      "vqdm": 58.44,
+      "wukong": 86.75
+     }
+    },
+    "auroc": {
+     "sd14": 0.9526,
+     "glide": 0.7545,
+     "vqdm": 0.6832,
+     "wukong": 0.9469
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 75.42,
+     "std": 18.209698270732307,
+     "reliability": 1.3959594289849664,
+     "wce": 53.5,
+     "per_source": {
+      "sd14": 90.33,
+      "midjourney": 86.07,
+      "biggan": 57.73,
+      "adm": 53.5,
+      "sd15": 89.47
+     }
+    },
+    "paper": {
+     "mean_accuracy": 76.42999999999999,
+     "std": 17.854482785999583,
+     "wce": 54.483333333333334,
+     "real_recall": 93.5,
+     "per_source": {
+      "sd14": 90.88,
+      "midjourney": 86.78,
+      "biggan": 59.62,
+      "adm": 54.48,
+      "sd15": 90.38
+     }
+    },
+    "auroc": {
+     "sd14": 0.9734,
+     "midjourney": 0.9472,
+     "biggan": 0.7286,
+     "adm": 0.5899,
+     "sd15": 0.9729
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.73333333333333,
+     "std": 18.889120913607627,
+     "reliability": 1.0976335758641445,
+     "wce": 49.36666666666667,
+     "per_source": {
+      "sd14": 86.23,
+      "midjourney": 80.73,
+      "biggan": 51.03,
+      "adm": 49.37,
+      "sd15": 86.3
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.94666666666667,
+     "std": 19.763794057709553,
+     "wce": 49.2,
+     "real_recall": 89.46666666666667,
+     "per_source": {
+      "sd14": 89.0,
+      "midjourney": 84.2,
+      "biggan": 53.73,
+      "adm": 49.2,
+      "sd15": 88.6
+     }
+    },
+    "auroc": {
+     "sd14": 0.9603,
+     "midjourney": 0.9232,
+     "biggan": 0.6151,
+     "adm": 0.5138,
+     "sd15": 0.9592
+    }
+   }
+  },
+  "seconds": 2.8
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 4096,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 73.734375,
+     "std": 13.515941109020119,
+     "reliability": 1.7560282934467963,
+     "wce": 57.0625,
+     "per_source": {
+      "sd14": 86.69,
+      "glide": 68.69,
+      "vqdm": 57.06,
+      "wukong": 82.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 77.96875,
+     "std": 11.356784866325505,
+     "wce": 62.28125,
+     "real_recall": 80.5625,
+     "per_source": {
+      "sd14": 87.22,
+      "glide": 77.03,
+      "vqdm": 62.28,
+      "wukong": 85.34
+     }
+    },
+    "auroc": {
+     "sd14": 0.9548,
+     "glide": 0.8414,
+     "vqdm": 0.6717,
+     "wukong": 0.9366
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 67.640625,
+     "std": 17.386565020991544,
+     "reliability": 1.0146124308454096,
+     "wce": 51.375,
+     "per_source": {
+      "sd14": 83.62,
+      "glide": 53.88,
+      "vqdm": 51.38,
+      "wukong": 81.69
+     }
+    },
+    "paper": {
+     "mean_accuracy": 70.078125,
+     "std": 16.018655709177555,
+     "wce": 52.5,
+     "real_recall": 74.625,
+     "per_source": {
+      "sd14": 84.06,
+      "glide": 60.5,
+      "vqdm": 52.5,
+      "wukong": 83.25
+     }
+    },
+    "auroc": {
+     "sd14": 0.9372,
+     "glide": 0.6562,
+     "vqdm": 0.5291,
+     "wukong": 0.9275
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 72.08666666666667,
+     "std": 18.96813995449563,
+     "reliability": 1.1644086726295966,
+     "wce": 50.9,
+     "per_source": {
+      "sd14": 86.87,
+      "midjourney": 83.07,
+      "biggan": 50.9,
+      "adm": 51.9,
+      "sd15": 87.7
+     }
+    },
+    "paper": {
+     "mean_accuracy": 73.04333333333334,
+     "std": 18.735103712312647,
+     "wce": 51.05,
+     "real_recall": 80.76666666666667,
+     "per_source": {
+      "sd14": 87.12,
+      "midjourney": 85.62,
+      "biggan": 51.05,
+      "adm": 54.08,
+      "sd15": 87.35
+     }
+    },
+    "auroc": {
+     "sd14": 0.9574,
+     "midjourney": 0.9374,
+     "biggan": 0.5159,
+     "adm": 0.5489,
+     "sd15": 0.9575
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 68.83333333333333,
+     "std": 18.330424011583705,
+     "reliability": 1.02743577134014,
+     "wce": 48.36666666666667,
+     "per_source": {
+      "sd14": 83.53,
+      "midjourney": 78.8,
+      "biggan": 49.4,
+      "adm": 48.37,
+      "sd15": 84.07
+     }
+    },
+    "paper": {
+     "mean_accuracy": 68.77666666666667,
+     "std": 20.50719927786879,
+     "wce": 45.31666666666667,
+     "real_recall": 74.16666666666667,
+     "per_source": {
+      "sd14": 84.12,
+      "midjourney": 82.88,
+      "biggan": 47.35,
+      "adm": 45.32,
+      "sd15": 84.22
+     }
+    },
+    "auroc": {
+     "sd14": 0.9422,
+     "midjourney": 0.92,
+     "biggan": 0.432,
+     "adm": 0.4182,
+     "sd15": 0.943
+    }
+   }
+  },
+  "seconds": 5.3
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "lbr",
+  "seed": 0,
+  "subset": 4096,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 81.96875,
+     "std": 12.911406859182051,
+     "reliability": 2.4760082575560047,
+     "wce": 64.0,
+     "per_source": {
+      "sd14": 93.19,
+      "glide": 81.56,
+      "vqdm": 64.0,
+      "wukong": 89.12
+     }
+    },
+    "paper": {
+     "mean_accuracy": 83.46875,
+     "std": 8.065971474864844,
+     "wce": 71.59375,
+     "real_recall": 80.0625,
+     "per_source": {
+      "sd14": 89.16,
+      "glide": 85.41,
+      "vqdm": 71.59,
+      "wukong": 87.72
+     }
+    },
+    "auroc": {
+     "sd14": 0.983,
+     "glide": 0.9311,
+     "vqdm": 0.7866,
+     "wukong": 0.9669
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.765625,
+     "std": 19.29711327450732,
+     "reliability": 1.0761000728245025,
+     "wce": 52.0625,
+     "per_source": {
+      "sd14": 88.94,
+      "glide": 56.25,
+      "vqdm": 52.06,
+      "wukong": 85.81
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.78125,
+     "std": 12.737585868209093,
+     "wce": 57.875,
+     "real_recall": 68.875,
+     "per_source": {
+      "sd14": 83.94,
+      "glide": 66.5,
+      "vqdm": 57.88,
+      "wukong": 82.81
+     }
+    },
+    "auroc": {
+     "sd14": 0.9697,
+     "glide": 0.7384,
+     "vqdm": 0.6267,
+     "wukong": 0.9548
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 77.72666666666666,
+     "std": 19.876079984633677,
+     "reliability": 1.3949766094774383,
+     "wce": 55.56666666666666,
+     "per_source": {
+      "sd14": 93.17,
+      "midjourney": 89.8,
+      "biggan": 56.47,
+      "adm": 55.57,
+      "sd15": 93.63
+     }
+    },
+    "paper": {
+     "mean_accuracy": 78.33666666666667,
+     "std": 13.880734050394373,
+     "wce": 59.016666666666666,
+     "real_recall": 78.43333333333334,
+     "per_source": {
+      "sd14": 88.45,
+      "midjourney": 87.48,
+      "biggan": 68.08,
+      "adm": 59.02,
+      "sd15": 88.65
+     }
+    },
+    "auroc": {
+     "sd14": 0.9829,
+     "midjourney": 0.969,
+     "biggan": 0.7639,
+     "adm": 0.6181,
+     "sd15": 0.9851
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.76666666666667,
+     "std": 21.70131844433011,
+     "reliability": 1.0490914054401566,
+     "wce": 48.5,
+     "per_source": {
+      "sd14": 89.6,
+      "midjourney": 85.9,
+      "biggan": 49.63,
+      "adm": 48.5,
+      "sd15": 90.2
+     }
+    },
+    "paper": {
+     "mean_accuracy": 69.75333333333333,
+     "std": 18.174319489017705,
+     "wce": 46.56666666666666,
+     "real_recall": 67.53333333333333,
+     "per_source": {
+      "sd14": 83.13,
+      "midjourney": 82.13,
+      "biggan": 53.5,
+      "adm": 46.57,
+      "sd15": 83.43
+     }
+    },
+    "auroc": {
+     "sd14": 0.9722,
+     "midjourney": 0.9521,
+     "biggan": 0.575,
+     "adm": 0.4738,
+     "sd15": 0.9755
+    }
+   }
+  },
+  "seconds": 6.5
+ },
+ {
+  "features": "patch",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 4096,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 79.125,
+     "std": 14.309542998759023,
+     "reliability": 2.035355007670464,
+     "wce": 60.8125,
+     "per_source": {
+      "sd14": 92.19,
+      "glide": 74.88,
+      "vqdm": 60.81,
+      "wukong": 88.62
+     }
+    },
+    "paper": {
+     "mean_accuracy": 79.28125,
+     "std": 14.17161371956866,
+     "wce": 61.0625,
+     "real_recall": 94.5,
+     "per_source": {
+      "sd14": 92.25,
+      "glide": 75.25,
+      "vqdm": 61.06,
+      "wukong": 88.56
+     }
+    },
+    "auroc": {
+     "sd14": 0.9792,
+     "glide": 0.8884,
+     "vqdm": 0.7347,
+     "wukong": 0.9651
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 70.984375,
+     "std": 20.177750161068502,
+     "reliability": 1.0399759553217098,
+     "wce": 52.75,
+     "per_source": {
+      "sd14": 89.38,
+      "glide": 54.31,
+      "vqdm": 52.75,
+      "wukong": 87.5
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.453125,
+     "std": 19.906119178010734,
+     "wce": 53.375,
+     "real_recall": 91.125,
+     "per_source": {
+      "sd14": 90.62,
+      "glide": 57.19,
+      "vqdm": 53.38,
+      "wukong": 88.62
+     }
+    },
+    "auroc": {
+     "sd14": 0.9674,
+     "glide": 0.6935,
+     "vqdm": 0.5884,
+     "wukong": 0.9592
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 74.67333333333333,
+     "std": 20.672168622463285,
+     "reliability": 1.1935532156274211,
+     "wce": 52.0,
+     "per_source": {
+      "sd14": 91.43,
+      "midjourney": 85.73,
+      "biggan": 52.0,
+      "adm": 52.37,
+      "sd15": 91.83
+     }
+    },
+    "paper": {
+     "mean_accuracy": 75.00333333333333,
+     "std": 20.729455693127434,
+     "wce": 52.21666666666667,
+     "real_recall": 93.96666666666667,
+     "per_source": {
+      "sd14": 91.58,
+      "midjourney": 86.58,
+      "biggan": 52.22,
+      "adm": 52.62,
+      "sd15": 92.02
+     }
+    },
+    "auroc": {
+     "sd14": 0.9776,
+     "midjourney": 0.9505,
+     "biggan": 0.5926,
+     "adm": 0.5727,
+     "sd15": 0.9773
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 71.20666666666666,
+     "std": 20.505018355948323,
+     "reliability": 1.0342183702807952,
+     "wce": 48.333333333333336,
+     "per_source": {
+      "sd14": 88.13,
+      "midjourney": 81.4,
+      "biggan": 49.6,
+      "adm": 48.33,
+      "sd15": 88.57
+     }
+    },
+    "paper": {
+     "mean_accuracy": 72.51,
+     "std": 22.221378595097708,
+     "wce": 47.21666666666667,
+     "real_recall": 89.76666666666667,
+     "per_source": {
+      "sd14": 90.32,
+      "midjourney": 85.35,
+      "biggan": 49.35,
+      "adm": 47.22,
+      "sd15": 90.32
+     }
+    },
+    "auroc": {
+     "sd14": 0.9665,
+     "midjourney": 0.9319,
+     "biggan": 0.4917,
+     "adm": 0.4348,
+     "sd15": 0.9671
+    }
+   }
+  },
+  "seconds": 5.0
+ },
+ {
+  "features": "both",
+  "epochs": 10,
+  "method": "no_lbr",
+  "seed": 0,
+  "subset": 4096,
+  "results": {
+   "dev/clean": {
+    "gym": {
+     "mean_accuracy": 84.03125,
+     "std": 12.855010777254655,
+     "reliability": 2.6473139999395463,
+     "wce": 66.1875,
+     "per_source": {
+      "sd14": 95.12,
+      "glide": 83.44,
+      "vqdm": 66.19,
+      "wukong": 91.38
+     }
+    },
+    "paper": {
+     "mean_accuracy": 83.25,
+     "std": 13.20062537975632,
+     "wce": 65.09375,
+     "real_recall": 95.5625,
+     "per_source": {
+      "sd14": 94.97,
+      "glide": 82.28,
+      "vqdm": 65.09,
+      "wukong": 90.66
+     }
+    },
+    "auroc": {
+     "sd14": 0.9899,
+     "glide": 0.9334,
+     "vqdm": 0.7966,
+     "wukong": 0.9771
+    }
+   },
+   "dev/jpeg75": {
+    "gym": {
+     "mean_accuracy": 72.859375,
+     "std": 20.300886102889695,
+     "reliability": 1.1260284346280884,
+     "wce": 53.8125,
+     "per_source": {
+      "sd14": 91.88,
+      "glide": 56.88,
+      "vqdm": 53.81,
+      "wukong": 88.88
+     }
+    },
+    "paper": {
+     "mean_accuracy": 74.359375,
+     "std": 19.303387480677237,
+     "wce": 55.25,
+     "real_recall": 90.125,
+     "per_source": {
+      "sd14": 91.94,
+      "glide": 60.25,
+      "vqdm": 55.25,
+      "wukong": 90.0
+     }
+    },
+    "auroc": {
+     "sd14": 0.9798,
+     "glide": 0.7447,
+     "vqdm": 0.666,
+     "wukong": 0.968
+    }
+   },
+   "test/clean": {
+    "gym": {
+     "mean_accuracy": 78.77333333333334,
+     "std": 19.48170651890868,
+     "reliability": 1.4769411142399838,
+     "wce": 55.666666666666664,
+     "per_source": {
+      "sd14": 94.5,
+      "midjourney": 89.37,
+      "biggan": 59.57,
+      "adm": 55.67,
+      "sd15": 94.77
+     }
+    },
+    "paper": {
+     "mean_accuracy": 78.86999999999999,
+     "std": 19.445716466329777,
+     "wce": 55.74999999999999,
+     "real_recall": 94.69999999999999,
+     "per_source": {
+      "sd14": 94.58,
+      "midjourney": 89.52,
+      "biggan": 59.75,
+      "adm": 55.75,
+      "sd15": 94.75
+     }
+    },
+    "auroc": {
+     "sd14": 0.9889,
+     "midjourney": 0.9652,
+     "biggan": 0.7677,
+     "adm": 0.6064,
+     "sd15": 0.9899
+    }
+   },
+   "test/jpeg75": {
+    "gym": {
+     "mean_accuracy": 73.70666666666668,
+     "std": 22.166884710707045,
+     "reliability": 1.0694631643577723,
+     "wce": 48.86666666666667,
+     "per_source": {
+      "sd14": 92.2,
+      "midjourney": 84.53,
+      "biggan": 50.5,
+      "adm": 48.87,
+      "sd15": 92.43
+     }
+    },
+    "paper": {
+     "mean_accuracy": 74.5,
+     "std": 22.5993239820231,
+     "wce": 47.86666666666667,
+     "real_recall": 89.93333333333334,
+     "per_source": {
+      "sd14": 92.7,
+      "midjourney": 87.23,
+      "biggan": 51.97,
+      "adm": 47.87,
+      "sd15": 92.73
+     }
+    },
+    "auroc": {
+     "sd14": 0.9801,
+     "midjourney": 0.9439,
+     "biggan": 0.6138,
+     "adm": 0.4813,
+     "sd15": 0.9818
+    }
+   }
+  },
+  "seconds": 4.9
+ }
+]

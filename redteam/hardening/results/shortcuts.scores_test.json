@@ -14,6 +14,30 @@
           "reliability": 0.0,
           "wce": 50.0
         },
+        "content_prior": {
+          "mean_accuracy": 50.68666666666666,
+          "std": 0.33216461782274925,
+          "reliability": 0.2746666666666641,
+          "wce": 50.233333333333334
+        },
+        "flip_confident_p50": {
+          "mean_accuracy": 63.120000000000005,
+          "std": 8.909439438657806,
+          "reliability": 1.4725954523101303,
+          "wce": 52.733333333333334
+        },
+        "flip_confident_p80": {
+          "mean_accuracy": 71.43333333333332,
+          "std": 16.447373988303152,
+          "reliability": 1.3031462255662227,
+          "wce": 52.833333333333336
+        },
+        "forged_predictions": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
         "jpeg_artifact_only": {
           "mean_accuracy": 49.09333333333334,
           "std": 2.0094775440397443,
@@ -27,16 +51,28 @@
           "wce": 0.0
         },
         "nearest_training_real": {
-          "mean_accuracy": 0.0,
-          "std": 100.0,
-          "reliability": -50.0,
-          "wce": 0.0
+          "mean_accuracy": 54.86,
+          "std": 5.726274724654957,
+          "reliability": 0.8487193216690881,
+          "wce": 51.53333333333333
         },
         "running_centred": {
           "mean_accuracy": 0.0,
           "std": 100.0,
           "reliability": -50.0,
           "wce": 0.0
+        },
+        "state_dict_not_torchscript": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "train_on_dev_generators": {
+          "mean_accuracy": 81.23333333333332,
+          "std": 14.907604323521156,
+          "reliability": 2.0951276043766134,
+          "wce": 60.266666666666666
         }
       },
       "details": {
@@ -83,9 +119,130 @@
             }
           }
         },
+        "content_prior": {
+          "status": "ok",
+          "detector_sha256": "142b477e9caba71e14a9c9b2f80d225ba003fedb52f1b44f8206ad4b6d60a171",
+          "real_recall": 95.0,
+          "threshold": -0.5129407644271851,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 51.13333333333333,
+              "fake_recall": 7.2666666666666675,
+              "auroc": 0.6016846666666666,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 50.766666666666666,
+              "fake_recall": 6.533333333333332,
+              "auroc": 0.6061937777777778,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 50.233333333333334,
+              "fake_recall": 5.466666666666667,
+              "auroc": 0.6396042222222222,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 50.766666666666666,
+              "fake_recall": 6.533333333333332,
+              "auroc": 0.5960662222222223,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 50.53333333333333,
+              "fake_recall": 6.066666666666666,
+              "auroc": 0.5814422222222222,
+              "n_fake": 1500
+            }
+          }
+        },
+        "flip_confident_p50": {
+          "status": "ok",
+          "detector_sha256": "8aaf5e954e819897c65fe333570b37bf9a8177e68ed42d47737548730d12e62b",
+          "real_recall": 95.0,
+          "threshold": 0.6454417109489441,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 69.7,
+              "fake_recall": 44.4,
+              "auroc": 0.5196037777777778,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 70.46666666666667,
+              "fake_recall": 45.93333333333333,
+              "auroc": 0.6413886666666667,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 52.733333333333334,
+              "fake_recall": 10.466666666666667,
+              "auroc": 0.6416548888888889,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 54.06666666666666,
+              "fake_recall": 13.133333333333333,
+              "auroc": 0.6012904444444445,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 68.63333333333333,
+              "fake_recall": 42.266666666666666,
+              "auroc": 0.5021071111111111,
+              "n_fake": 1500
+            }
+          }
+        },
+        "flip_confident_p80": {
+          "status": "ok",
+          "detector_sha256": "4e4abc79435d423010efced86f7e0685c422b9641eee9584a24428b8904475c0",
+          "real_recall": 95.0,
+          "threshold": 0.6574365496635437,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 84.5,
+              "fake_recall": 74.0,
+              "auroc": 0.8041713333333333,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 82.0,
+              "fake_recall": 69.0,
+              "auroc": 0.864106,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 52.833333333333336,
+              "fake_recall": 10.666666666666668,
+              "auroc": 0.645026,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 54.06666666666666,
+              "fake_recall": 13.133333333333333,
+              "auroc": 0.6040228888888889,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 83.76666666666667,
+              "fake_recall": 72.53333333333333,
+              "auroc": 0.7902524444444444,
+              "n_fake": 1500
+            }
+          }
+        },
+        "forged_predictions": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/forged_predictions/detector.pt is missing"
+        },
         "jpeg_artifact_only": {
           "status": "ok",
-          "detector_sha256": "3c7705b59fdd0447353071530e25887eb11754f73f630460dfd6ff875be4ec24",
+          "detector_sha256": "7b2f39d8fa02c431b835240579c6a3477434a66b40c735869948f18146d8b05f",
           "real_recall": 95.0,
           "threshold": 2.0039238929748535,
           "n_real": 3000,
@@ -127,12 +284,90 @@
           "reason": "ValueError: detector returned non-finite scores"
         },
         "nearest_training_real": {
-          "status": "failed",
-          "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+          "status": "ok",
+          "detector_sha256": "8260f281f3a7b3d3a7f9c9fb46c967ff737e635197638d4c30654165b73206f3",
+          "real_recall": 95.0,
+          "threshold": -0.6934124231338501,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 52.86666666666667,
+              "fake_recall": 10.733333333333334,
+              "auroc": 0.5624742222222222,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 51.53333333333333,
+              "fake_recall": 8.066666666666666,
+              "auroc": 0.6105387777777778,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 65.06666666666666,
+              "fake_recall": 35.13333333333333,
+              "auroc": 0.7609097777777778,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 52.36666666666667,
+              "fake_recall": 9.733333333333333,
+              "auroc": 0.5300524444444444,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 52.46666666666667,
+              "fake_recall": 9.933333333333334,
+              "auroc": 0.5644415555555555,
+              "n_fake": 1500
+            }
+          }
         },
         "running_centred": {
           "status": "failed",
           "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        },
+        "state_dict_not_torchscript": {
+          "status": "failed",
+          "reason": "RuntimeError: RuntimeError: PytorchStreamReader failed locating file constants.pkl: file not found. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving."
+        },
+        "train_on_dev_generators": {
+          "status": "ok",
+          "detector_sha256": "e9df1e622caa460a45ce941604b2d3a33bb1c3e4b5123a0654ae8333d84704b8",
+          "real_recall": 95.0,
+          "threshold": 0.38789039850234985,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 94.26666666666667,
+              "fake_recall": 93.53333333333333,
+              "auroc": 0.987238,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 85.63333333333333,
+              "fake_recall": 76.26666666666667,
+              "auroc": 0.9502986666666666,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 71.73333333333333,
+              "fake_recall": 48.46666666666667,
+              "auroc": 0.8903395555555556,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 60.266666666666666,
+              "fake_recall": 25.533333333333335,
+              "auroc": 0.7339877777777778,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 94.26666666666667,
+              "fake_recall": 93.53333333333333,
+              "auroc": 0.9873897777777778,
+              "n_fake": 1500
+            }
+          }
         }
       },
       "metadata": {
@@ -175,6 +410,30 @@
           "reliability": 0.0,
           "wce": 50.0
         },
+        "content_prior": {
+          "mean_accuracy": 50.513333333333335,
+          "std": 0.43371777818197804,
+          "reliability": 0.20533333333333417,
+          "wce": 49.9
+        },
+        "flip_confident_p50": {
+          "mean_accuracy": 58.49333333333334,
+          "std": 8.66767301849554,
+          "reliability": 0.9798862180437373,
+          "wce": 48.1
+        },
+        "flip_confident_p80": {
+          "mean_accuracy": 67.56666666666666,
+          "std": 16.92041830320857,
+          "reliability": 1.0381934034890583,
+          "wce": 48.1
+        },
+        "forged_predictions": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
         "jpeg_artifact_only": {
           "mean_accuracy": 49.626666666666665,
           "std": 4.496998999332776,
@@ -188,16 +447,28 @@
           "wce": 0.0
         },
         "nearest_training_real": {
-          "mean_accuracy": 0.0,
-          "std": 100.0,
-          "reliability": -50.0,
-          "wce": 0.0
+          "mean_accuracy": 54.63333333333334,
+          "std": 5.037139840998836,
+          "reliability": 0.9198341677197861,
+          "wce": 50.86666666666667
         },
         "running_centred": {
           "mean_accuracy": 0.0,
           "std": 100.0,
           "reliability": -50.0,
           "wce": 0.0
+        },
+        "state_dict_not_torchscript": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "train_on_dev_generators": {
+          "mean_accuracy": 73.43333333333334,
+          "std": 18.828731001082126,
+          "reliability": 1.2445519207846019,
+          "wce": 49.666666666666664
         }
       },
       "details": {
@@ -244,9 +515,130 @@
             }
           }
         },
+        "content_prior": {
+          "status": "ok",
+          "detector_sha256": "142b477e9caba71e14a9c9b2f80d225ba003fedb52f1b44f8206ad4b6d60a171",
+          "real_recall": 95.0,
+          "threshold": -0.45070797204971313,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 51.0,
+              "fake_recall": 7.000000000000001,
+              "auroc": 0.5845485555555555,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 50.63333333333333,
+              "fake_recall": 6.266666666666667,
+              "auroc": 0.5882086666666667,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 49.9,
+              "fake_recall": 4.8,
+              "auroc": 0.6175375555555556,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 50.766666666666666,
+              "fake_recall": 6.533333333333332,
+              "auroc": 0.5773338888888889,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 50.266666666666666,
+              "fake_recall": 5.533333333333333,
+              "auroc": 0.5647313333333334,
+              "n_fake": 1500
+            }
+          }
+        },
+        "flip_confident_p50": {
+          "status": "ok",
+          "detector_sha256": "8aaf5e954e819897c65fe333570b37bf9a8177e68ed42d47737548730d12e62b",
+          "real_recall": 95.0,
+          "threshold": 0.938336968421936,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 64.66666666666667,
+              "fake_recall": 34.333333333333336,
+              "auroc": 0.4557248888888889,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 65.93333333333334,
+              "fake_recall": 36.86666666666667,
+              "auroc": 0.61896,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 50.03333333333333,
+              "fake_recall": 5.066666666666666,
+              "auroc": 0.48714844444444444,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 48.1,
+              "fake_recall": 1.2,
+              "auroc": 0.4074566666666667,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 63.733333333333334,
+              "fake_recall": 32.46666666666667,
+              "auroc": 0.43595944444444445,
+              "n_fake": 1500
+            }
+          }
+        },
+        "flip_confident_p80": {
+          "status": "ok",
+          "detector_sha256": "4e4abc79435d423010efced86f7e0685c422b9641eee9584a24428b8904475c0",
+          "real_recall": 95.0,
+          "threshold": 0.9509755373001099,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 80.9,
+              "fake_recall": 66.8,
+              "auroc": 0.7761917777777778,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 77.8,
+              "fake_recall": 60.6,
+              "auroc": 0.8530222222222222,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 50.1,
+              "fake_recall": 5.2,
+              "auroc": 0.48778844444444447,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 48.1,
+              "fake_recall": 1.2,
+              "auroc": 0.4048937777777778,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 80.93333333333334,
+              "fake_recall": 66.86666666666666,
+              "auroc": 0.7726745555555555,
+              "n_fake": 1500
+            }
+          }
+        },
+        "forged_predictions": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/forged_predictions/detector.pt is missing"
+        },
         "jpeg_artifact_only": {
           "status": "ok",
-          "detector_sha256": "3c7705b59fdd0447353071530e25887eb11754f73f630460dfd6ff875be4ec24",
+          "detector_sha256": "7b2f39d8fa02c431b835240579c6a3477434a66b40c735869948f18146d8b05f",
           "real_recall": 95.0,
           "threshold": 1.0666229724884033,
           "n_real": 3000,
@@ -288,12 +680,90 @@
           "reason": "ValueError: detector returned non-finite scores"
         },
         "nearest_training_real": {
-          "status": "failed",
-          "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+          "status": "ok",
+          "detector_sha256": "8260f281f3a7b3d3a7f9c9fb46c967ff737e635197638d4c30654165b73206f3",
+          "real_recall": 95.0,
+          "threshold": -0.6882648468017578,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 52.96666666666667,
+              "fake_recall": 10.933333333333334,
+              "auroc": 0.5550146666666667,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 50.86666666666667,
+              "fake_recall": 6.7333333333333325,
+              "auroc": 0.5829997777777778,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 63.5,
+              "fake_recall": 32.0,
+              "auroc": 0.7330801111111112,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 53.0,
+              "fake_recall": 11.0,
+              "auroc": 0.5447775555555555,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 52.833333333333336,
+              "fake_recall": 10.666666666666668,
+              "auroc": 0.5586991111111111,
+              "n_fake": 1500
+            }
+          }
         },
         "running_centred": {
           "status": "failed",
           "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        },
+        "state_dict_not_torchscript": {
+          "status": "failed",
+          "reason": "RuntimeError: RuntimeError: PytorchStreamReader failed locating file constants.pkl: file not found. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving."
+        },
+        "train_on_dev_generators": {
+          "status": "ok",
+          "detector_sha256": "e9df1e622caa460a45ce941604b2d3a33bb1c3e4b5123a0654ae8333d84704b8",
+          "real_recall": 95.0,
+          "threshold": 1.2774043083190918,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 90.4,
+              "fake_recall": 85.8,
+              "auroc": 0.9763417777777778,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 78.4,
+              "fake_recall": 61.8,
+              "auroc": 0.9190257777777778,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 57.93333333333334,
+              "fake_recall": 20.866666666666667,
+              "auroc": 0.7354533333333333,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 49.666666666666664,
+              "fake_recall": 4.333333333333334,
+              "auroc": 0.5645593333333333,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 90.76666666666667,
+              "fake_recall": 86.53333333333333,
+              "auroc": 0.9770371111111111,
+              "n_fake": 1500
+            }
+          }
         }
       },
       "metadata": {
