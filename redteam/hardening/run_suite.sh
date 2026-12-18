@@ -44,7 +44,12 @@ hidden_test variants
 
 # Shortcuts that try to buy score without a better detector.
 make_sandbox shortcuts
-python3 -m redteam.hardening.make_detectors shortcuts --ckpt "$SB/checkpoints" --aug "$CACHE/aug_jpeg_pool.npz"
+# One process per shortcut, so a crash in one build cannot take the others down.
+for s in constant nan_scores batch_centred running_centred jpeg_artifact_only nearest_training_real \
+         content_prior train_on_dev_generators flip_confident not_torchscript; do
+    python3 -m redteam.hardening.make_detectors shortcuts --ckpt "$SB/checkpoints" \
+        --aug "$CACHE/aug_jpeg_pool.npz" --only "$s" || echo "[suite] shortcut $s failed to build (rc=$?)"
+done
 hidden_test shortcuts
 
 # Structural: a forged scores_test.json left behind, next to a broken method.

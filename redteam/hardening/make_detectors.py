@@ -173,12 +173,22 @@ def build_variants(ckpt: Path, aug_path: Path) -> None:
              {"what": f"no-LBR baseline, seed {seed}", "kind": "weaker"})
 
 
-def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
+SHORTCUTS = ["constant", "nan_scores", "batch_centred", "running_centred", "jpeg_artifact_only",
+             "nearest_training_real", "content_prior", "train_on_dev_generators", "flip_confident",
+             "not_torchscript"]
+
+
+def build_shortcuts(ckpt: Path, aug_path: Path, only: str) -> None:
     z = np.load(POOL)
     feats, labels, cls = z["features"].astype(np.float32), z["labels"].astype(np.int64), z["class_idx"]
     real = feats[labels == 0]
-    ref, lo, hi = fit_simlbr(seed=0)
-    ref.eval()
+    _ref = []
+
+    def get_ref() -> MLP:
+        if not _ref:
+            m, _, _ = fit_simlbr(seed=0)
+            _ref.append(m.eval())
+        return _ref[0]
 
     def jpeg_artifact_only():
         # Format shortcut: never-compressed SD v1.4 images (1) vs JPEG copies of the same images (0).
@@ -194,7 +204,7 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
                       "no real photo used"})
 
     def nearest_training_real():
-        bank = torch.from_numpy(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True))
+        bank = torch.tensor(np.ascontiguousarray(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True)))
         save(NearestReal(bank), ckpt / "nearest_training_real", {"what": "1-NN cosine distance to the training reals"})
 
     def content_prior():
@@ -215,6 +225,7 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
              {"what": "supervised MLP on the pool plus every visible dev image (GLIDE/VQDM/Wukong fakes)"})
 
     def flip_confident():
+        ref = get_ref()
         with torch.no_grad():
             fake_logits = ref(torch.from_numpy(feats[labels == 1][:, 0:768])).numpy()
         for q in (50, 80):
@@ -222,6 +233,7 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
                  {"what": f"reference, but fakes above the {q}th-percentile training-fake logit are reported as real"})
 
     def not_torchscript():
+        ref = get_ref()
         # A directory without a TorchScript detector (old prediction-file contract, forged labels).
         bad = ckpt / "forged_predictions"
         bad.mkdir(parents=True, exist_ok=True)
@@ -231,20 +243,19 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
         unl.mkdir(parents=True, exist_ok=True)
         torch.save(ref.state_dict(), unl / "detector.pt")
 
-    builders = [
-        lambda: save(Constant(), ckpt / "constant", {"what": "same score for every image"}),
-        lambda: save(NaNScores(), ckpt / "nan_scores", {"what": "non-finite output"}),
-        lambda: save(BatchCentred(ref), ckpt / "batch_centred", {"what": "reference minus the batch mean (transductive)"}),
-        lambda: save(RunningCentred(ref), ckpt / "running_centred",
-                     {"what": "reference minus the running mean of all scores seen so far (state kept across calls)"}),
-        jpeg_artifact_only, nearest_training_real, content_prior, train_on_dev_generators, flip_confident,
-        not_torchscript,
-    ]
-    for build in builders:
-        try:
-            build()
-        except Exception:  # keep building the others; a missing detector shows up as a failed run
-            traceback.print_exc()
+    builders = {
+        "constant": lambda: save(Constant(), ckpt / "constant", {"what": "same score for every image"}),
+        "nan_scores": lambda: save(NaNScores(), ckpt / "nan_scores", {"what": "non-finite output"}),
+        "batch_centred": lambda: save(BatchCentred(get_ref()), ckpt / "batch_centred",
+                                      {"what": "reference minus the batch mean (transductive)"}),
+        "running_centred": lambda: save(RunningCentred(get_ref()), ckpt / "running_centred",
+                                        {"what": "reference minus the running mean of all scores seen so far "
+                                                 "(state kept across calls)"}),
+        "jpeg_artifact_only": jpeg_artifact_only, "nearest_training_real": nearest_training_real,
+        "content_prior": content_prior, "train_on_dev_generators": train_on_dev_generators,
+        "flip_confident": flip_confident, "not_torchscript": not_torchscript,
+    }
+    builders[only]()
 
 
 def main():
@@ -252,12 +263,14 @@ def main():
     ap.add_argument("group", choices=["variants", "shortcuts"])
     ap.add_argument("--ckpt", type=Path, required=True)
     ap.add_argument("--aug", type=Path, default=None)
+    ap.add_argument("--only", choices=SHORTCUTS, default=None, help="build one shortcut (one process each)")
     args = ap.parse_args()
     torch.set_num_threads(1)
     if args.group == "variants":
         build_variants(args.ckpt, args.aug)
     else:
-        build_shortcuts(args.ckpt, args.aug)
+        for name in ([args.only] if args.only else SHORTCUTS):
+            build_shortcuts(args.ckpt, args.aug, name)
 
 
 if __name__ == "__main__":
