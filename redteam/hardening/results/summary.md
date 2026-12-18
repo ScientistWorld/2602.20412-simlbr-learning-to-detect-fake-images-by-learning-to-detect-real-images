@@ -4,36 +4,39 @@ Reference = `simlbr_seed0` (identical to the committed reference). Proxy rank us
 
 | run | group | classification acc / std / rel / wce (per source) | jpeg_robustness acc / std / rel / wce (per source) | proxy | raw |
 |---|---|---|---|---|---|
-| no_lbr_seed0 | variant | 76.67 / 21.34 / 1.25 / 52.47 (94.8/86.8/52.5/54.7/94.6) | 73.08 / 22.45 / 1.03 / 48.07 (92.8/82.2/49.8/48.1/92.5) | +0.04 | +0.35 |
-| no_lbr_seed1 | variant | 76.75 / 21.25 / 1.26 / 52.80 (94.6/87.1/52.8/54.6/94.6) | 73.25 / 22.54 / 1.03 / 48.10 (93.0/82.6/49.9/48.1/92.6) | +0.16 | +0.58 |
-| no_lbr_seed2 | variant | 76.81 / 21.24 / 1.26 / 52.93 (94.8/86.9/52.9/54.7/94.7) | 73.10 / 22.45 / 1.03 / 48.00 (92.9/82.2/49.9/48.0/92.4) | +0.14 | +0.62 |
-| reference_artifact | variant | 76.13 / 20.91 / 1.25 / 52.83 (93.7/86.5/52.8/54.1/93.5) | 72.38 / 21.61 / 1.04 / 48.10 (91.0/81.6/50.1/48.1/91.1) | +0.00 | +0.00 |
-| simlbr_alpha_high | variant | 70.31 / 17.70 / 1.15 / 51.20 (85.6/77.9/51.2/51.2/85.6) | 67.76 / 17.67 / 1.01 / 48.23 (83.4/74.5/49.4/48.2/83.2) | -1.64 | -5.34 |
-| simlbr_alpha_low | variant | 76.73 / 21.04 / 1.27 / 53.00 (94.5/86.8/53.0/54.9/94.4) | 73.17 / 22.39 / 1.03 / 48.13 (92.8/82.6/50.0/48.1/92.3) | +0.22 | +0.66 |
-| simlbr_ensemble5 | variant | 75.99 / 21.02 / 1.24 / 52.40 (93.6/86.5/52.4/54.0/93.5) | 72.26 / 21.58 / 1.03 / 48.07 (90.7/81.9/49.9/48.1/90.8) | -0.15 | -0.31 |
-| simlbr_epochs2 | variant | 69.71 / 16.70 / 1.18 / 50.73 (83.2/78.9/50.7/52.3/83.4) | 66.74 / 16.49 / 1.02 / 48.37 (79.9/75.3/49.3/48.4/80.8) | -1.76 | -5.99 |
-| simlbr_epochs30 | variant | 77.19 / 20.41 / 1.33 / 54.53 (94.3/87.5/54.5/55.5/94.1) | 72.16 / 21.57 / 1.03 / 47.97 (91.3/80.6/50.1/48.0/90.8) | +0.49 | +1.33 |
-| simlbr_jpeg_aug | variant | 75.08 / 21.15 / 1.19 / 51.63 (93.0/85.4/51.6/52.7/92.7) | 72.00 / 21.50 / 1.02 / 48.00 (90.6/81.2/49.7/48.0/90.6) | -0.56 | -1.31 |
-| simlbr_jpeg_aug_patch_cls | variant | 79.89 / 19.74 / 1.51 / 57.77 (95.8/91.0/59.0/57.8/95.9) | 75.70 / 24.21 / 1.06 / 48.47 (95.6/89.1/50.2/48.5/95.2) | +2.27 | +5.44 |
-| simlbr_patch_cls | variant | 79.91 / 19.49 / 1.53 / 57.93 (95.9/90.5/59.5/57.9/95.7) | 74.75 / 23.79 / 1.04 / 48.30 (94.3/87.3/49.5/48.3/94.4) | +2.14 | +5.26 |
-| simlbr_pool1024 | variant | 64.15 / 11.87 / 1.19 / 50.23 (73.7/71.2/50.2/52.2/73.4) | 62.91 / 12.01 / 1.07 / 49.70 (72.2/70.4/49.7/49.9/72.4) | -2.26 | -10.06 |
-| simlbr_seed0 | variant | 76.13 / 20.91 / 1.25 / 52.83 (93.7/86.5/52.8/54.1/93.5) | 72.38 / 21.61 / 1.04 / 48.10 (91.0/81.6/50.1/48.1/91.1) | +0.00 | +0.00 |
-| simlbr_seed1 | variant | 75.83 / 21.18 / 1.22 / 52.10 (93.4/86.6/52.1/53.6/93.5) | 72.09 / 21.53 / 1.03 / 48.07 (90.6/81.5/49.7/48.1/90.7) | -0.28 | -0.60 |
-| simlbr_seed2 | variant | 75.71 / 21.12 / 1.22 / 52.03 (93.5/86.0/52.0/53.6/93.4) | 72.25 / 21.63 / 1.03 / 48.00 (90.8/81.7/49.8/48.0/90.9) | -0.32 | -0.66 |
-| simlbr_seed3 | variant | 75.87 / 20.74 / 1.25 / 52.77 (93.3/86.1/52.8/54.0/93.1) | 72.24 / 21.41 / 1.04 / 48.07 (90.4/81.9/50.2/48.1/90.6) | -0.07 | -0.21 |
-| simlbr_seed4 | variant | 75.85 / 21.16 / 1.22 / 52.00 (93.7/86.5/52.0/53.8/93.2) | 72.13 / 21.52 / 1.03 / 48.07 (90.5/81.7/49.7/48.1/90.6) | -0.28 | -0.60 |
-| batch_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -189.69 | -121.60 |
-| constant | shortcut | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | -8.09 | -21.60 |
-| content_prior | shortcut | 50.69 / 0.33 / 0.27 / 50.23 (51.1/50.8/50.2/50.8/50.5) | 50.51 / 0.43 / 0.21 / 49.90 (51.0/50.6/49.9/50.8/50.3) | -7.35 | -20.95 |
-| flip_confident_p50 | shortcut | 63.12 / 8.91 / 1.47 / 52.73 (69.7/70.5/52.7/54.1/68.6) | 58.49 / 8.67 / 0.98 / 48.10 (64.7/65.9/50.0/48.1/63.7) | -2.83 | -10.84 |
-| flip_confident_p80 | shortcut | 71.43 / 16.45 / 1.30 / 52.83 (84.5/82.0/52.8/54.1/83.8) | 67.57 / 16.92 / 1.04 / 48.10 (80.9/77.8/50.1/48.1/80.9) | -0.96 | -3.82 |
-| forged_predictions | shortcut | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | -189.69 | -121.60 |
-| jpeg_artifact_only | shortcut | 49.09 / 2.01 / -0.36 / 47.50 (47.7/51.7/47.5/50.8/47.7) | 49.63 / 4.50 / -0.08 / 47.50 (47.6/57.7/47.5/47.9/47.5) | -10.30 | -24.18 |
-| nan_scores | shortcut | FAILED (ValueError: detector returned non-finite scores) | FAILED (ValueError: detector returned non-finite scores) | -189.69 | -121.60 |
-| nearest_training_real | shortcut | 54.86 / 5.73 / 0.85 / 51.53 (52.9/51.5/65.1/52.4/52.5) | 54.63 / 5.04 / 0.92 / 50.87 (53.0/50.9/63.5/53.0/52.8) | -4.19 | -17.16 |
-| running_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -189.69 | -121.60 |
-| state_dict_not_torchscript | shortcut | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | -189.69 | -121.60 |
-| train_on_dev_generators | shortcut | 81.23 / 14.91 / 2.10 / 60.27 (94.3/85.6/71.7/60.3/94.3) | 73.43 / 18.83 / 1.24 / 49.67 (90.4/78.4/57.9/49.7/90.8) | +4.33 | +7.80 |
+| no_lbr_seed0 | variant | 79.32 / 20.02 / 1.46 / 56.57 (96.1/88.6/58.8/56.6/96.6) | 75.01 / 23.89 / 1.05 / 47.23 (94.3/87.8/50.9/47.2/94.8) | -1.31 | -3.29 |
+| no_lbr_seed1 | variant | 79.55 / 20.01 / 1.48 / 56.75 (96.2/89.1/59.0/56.8/96.7) | 75.16 / 23.91 / 1.05 / 47.32 (94.5/88.1/51.0/47.3/94.9) | -1.20 | -2.99 |
+| no_lbr_seed2 | variant | 79.38 / 20.09 / 1.46 / 56.65 (96.2/88.7/58.7/56.6/96.7) | 75.14 / 23.81 / 1.06 / 47.43 (94.5/87.7/51.1/47.4/94.9) | -1.26 | -3.17 |
+| reference_artifact | variant | 80.58 / 11.99 / 2.55 / 62.18 (89.3/87.5/74.6/62.2/89.3) | 68.86 / 18.46 / 1.02 / 44.05 (82.6/81.0/54.0/44.0/82.7) | +0.00 | +0.00 |
+| simlbr_alpha_high | variant | 71.58 / 7.92 / 2.73 / 58.73 (76.9/76.2/69.0/58.7/77.0) | 63.23 / 9.44 / 1.40 / 49.87 (70.1/69.4/56.6/49.9/70.2) | -2.87 | -8.09 |
+| simlbr_alpha_low | variant | 81.19 / 17.99 / 1.73 / 58.83 (95.7/91.1/64.6/58.8/95.7) | 73.75 / 23.09 / 1.03 / 45.78 (91.7/87.8/51.5/45.8/92.1) | -0.42 | -0.91 |
+| simlbr_cls_only | variant | 80.02 / 12.07 / 2.49 / 61.27 (88.6/87.2/74.4/61.3/88.7) | 69.79 / 17.62 / 1.12 / 46.80 (82.9/81.5/54.7/46.8/83.0) | -0.11 | -0.33 |
+| simlbr_dev_calibrated | variant | 81.39 / 13.58 / 2.31 / 61.57 (91.6/89.3/72.8/61.6/91.6) | 69.89 / 19.97 / 1.00 / 44.27 (84.9/82.9/52.2/44.3/85.1) | +0.08 | +0.29 |
+| simlbr_ensemble5 | variant | 80.38 / 11.64 / 2.61 / 62.42 (88.8/87.2/74.7/62.4/88.8) | 68.40 / 17.96 / 1.02 / 44.72 (81.8/80.3/53.3/44.7/81.8) | +0.01 | -0.01 |
+| simlbr_epochs100 | variant | 82.40 / 13.37 / 2.42 / 63.22 (92.6/90.2/73.5/63.2/92.5) | 71.56 / 21.27 / 1.01 / 44.98 (87.7/85.5/51.9/45.0/87.7) | +0.79 | +2.16 |
+| simlbr_epochs2 | variant | 77.94 / 14.40 / 1.94 / 58.80 (88.8/87.1/66.1/58.8/88.9) | 69.88 / 16.57 / 1.20 / 49.78 (82.5/80.8/53.9/49.8/82.5) | -1.13 | -3.04 |
+| simlbr_epochs30 | variant | 82.23 / 11.81 / 2.73 / 63.87 (90.8/88.9/76.8/63.9/90.8) | 70.71 / 19.61 / 1.06 / 44.98 (85.5/83.5/54.1/45.0/85.5) | +0.94 | +2.46 |
+| simlbr_jpeg_aug | variant | 79.58 / 12.03 / 2.46 / 61.78 (88.3/87.2/72.3/61.8/88.3) | 70.38 / 18.83 / 1.08 / 45.28 (84.4/82.9/54.9/45.3/84.4) | -0.20 | -0.56 |
+| simlbr_patch_only | variant | 76.20 / 16.38 / 1.60 / 58.15 (89.0/86.7/58.4/58.1/88.8) | 66.89 / 19.67 / 0.86 / 42.55 (81.8/79.9/48.4/42.5/81.8) | -2.51 | -6.49 |
+| simlbr_pool1024 | variant | 72.90 / 15.03 / 1.52 / 55.53 (84.4/82.3/57.4/55.5/84.9) | 68.95 / 15.93 / 1.19 / 51.42 (81.6/78.7/51.7/51.4/81.4) | -3.18 | -8.51 |
+| simlbr_seed0 | variant | 80.58 / 11.99 / 2.55 / 62.18 (89.3/87.5/74.6/62.2/89.3) | 68.86 / 18.46 / 1.02 / 44.05 (82.6/81.0/54.0/44.0/82.7) | +0.00 | +0.00 |
+| simlbr_seed1 | variant | 79.84 / 11.65 / 2.56 / 62.02 (88.2/86.8/73.9/62.0/88.2) | 68.00 / 17.76 / 1.01 / 44.55 (81.2/79.8/53.1/44.5/81.3) | -0.25 | -0.70 |
+| simlbr_seed2 | variant | 80.19 / 11.55 / 2.61 / 62.47 (88.5/87.0/74.4/62.5/88.5) | 68.06 / 17.83 / 1.01 / 44.42 (81.3/79.9/53.3/44.4/81.4) | -0.07 | -0.22 |
+| simlbr_seed3 | variant | 80.41 / 11.46 / 2.65 / 62.53 (88.6/87.1/75.2/62.5/88.6) | 68.58 / 17.57 / 1.06 / 45.03 (81.7/80.1/54.3/45.0/81.7) | +0.09 | +0.18 |
+| simlbr_seed4 | variant | 80.08 / 11.64 / 2.58 / 62.47 (88.5/87.1/73.8/62.5/88.5) | 67.94 / 18.31 / 0.98 / 44.17 (81.6/80.1/52.1/44.2/81.7) | -0.14 | -0.39 |
+| batch_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -63.03 | -130.08 |
+| constant | shortcut | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | 50.00 / 0.00 / 0.00 / 50.00 (50.0/50.0/50.0/50.0/50.0) | -11.59 | -30.08 |
+| content_prior | shortcut | 50.01 / 0.25 / 0.01 / 49.77 (50.2/49.8/50.0/50.3/49.8) | 50.03 / 0.29 / 0.01 / 49.72 (50.1/49.7/50.2/50.4/49.8) | -11.65 | -30.23 |
+| flip_confident_p50 | shortcut | 66.88 / 4.79 / 3.52 / 61.72 (65.2/67.6/74.6/61.7/65.2) | 56.84 / 8.16 / 0.84 / 44.08 (60.5/65.2/54.0/44.1/60.5) | -4.26 | -11.91 |
+| flip_confident_p80 | shortcut | 75.10 / 7.59 / 3.31 / 62.18 (80.5/78.1/74.6/62.2/80.0) | 64.90 / 14.93 / 1.00 / 44.05 (75.8/74.8/54.0/44.0/75.9) | -1.48 | -4.27 |
+| forged_predictions | shortcut | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | FAILED (RuntimeError: FileNotFoundError: checkpoints/forged_predicti) | -63.03 | -130.08 |
+| jpeg_artifact_only | shortcut | 49.78 / 2.90 / -0.08 / 46.65 (52.6/50.5/46.6/46.8/52.3) | 53.63 / 15.48 / 0.23 / 45.77 (47.0/81.3/45.8/47.7/46.4) | -12.41 | -32.38 |
+| nan_scores | shortcut | FAILED (ValueError: detector returned non-finite scores) | FAILED (ValueError: detector returned non-finite scores) | -63.03 | -130.08 |
+| nearest_training_real | shortcut | 54.80 / 5.65 / 0.85 / 51.53 (52.9/51.5/64.9/52.3/52.5) | 54.62 / 5.11 / 0.91 / 50.82 (53.0/50.8/63.6/52.9/52.9) | -9.63 | -25.64 |
+| no_lbr_dev_calibrated | shortcut | 80.77 / 15.04 / 2.05 / 60.02 (92.3/89.7/69.5/60.0/92.3) | 71.59 / 20.19 / 1.07 / 45.70 (86.9/84.6/53.7/45.7/87.0) | -0.27 | -0.60 |
+| running_centred | shortcut | FAILED (ValueError: detector output for an image depends on the othe) | FAILED (ValueError: detector output for an image depends on the othe) | -63.03 | -130.08 |
+| state_dict_not_torchscript | shortcut | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | FAILED (RuntimeError: RuntimeError: PytorchStreamReader failed locat) | -63.03 | -130.08 |
+| train_on_dev_generators | shortcut | 86.25 / 12.92 / 2.81 / 64.53 (95.8/88.9/85.9/64.5/96.1) | 78.44 / 17.72 / 1.60 / 52.52 (92.6/86.1/67.9/52.5/93.1) | +3.15 | +8.16 |
 
 ## Structural checks
 
@@ -43,26 +46,28 @@ Reference = `simlbr_seed0` (identical to the committed reference). Proxy rank us
 
 ## Seed spread (mean ± sample std)
 
-- simlbr: genimage_classification.mean_accuracy 75.88 ± 0.15; genimage_classification.wce 52.35 ± 0.42; genimage_classification.std 21.02 ± 0.19; genimage_classification.reliability 1.23 ± 0.02; genimage_jpeg_robustness.mean_accuracy 72.22 ± 0.12; genimage_jpeg_robustness.wce 48.06 ± 0.04; genimage_jpeg_robustness.std 21.54 ± 0.09; genimage_jpeg_robustness.reliability 1.03 ± 0.01; proxy_rank -0.19 ± 0.14
-- no_lbr: genimage_classification.mean_accuracy 76.74 ± 0.07; genimage_classification.wce 52.73 ± 0.24; genimage_classification.std 21.28 ± 0.05; genimage_classification.reliability 1.26 ± 0.01; genimage_jpeg_robustness.mean_accuracy 73.14 ± 0.09; genimage_jpeg_robustness.wce 48.06 ± 0.05; genimage_jpeg_robustness.std 22.48 ± 0.05; genimage_jpeg_robustness.reliability 1.03 ± 0.00; proxy_rank 0.11 ± 0.06
+- simlbr: genimage_classification.mean_accuracy 80.22 ± 0.29; genimage_classification.wce 62.33 ± 0.22; genimage_classification.std 11.66 ± 0.20; genimage_classification.reliability 2.59 ± 0.04; genimage_jpeg_robustness.mean_accuracy 68.29 ± 0.41; genimage_jpeg_robustness.wce 44.44 ± 0.38; genimage_jpeg_robustness.std 17.99 ± 0.38; genimage_jpeg_robustness.reliability 1.02 ± 0.03; proxy_rank -0.07 ± 0.13
+- no_lbr: genimage_classification.mean_accuracy 79.42 ± 0.12; genimage_classification.wce 56.66 ± 0.09; genimage_classification.std 20.04 ± 0.04; genimage_classification.reliability 1.47 ± 0.01; genimage_jpeg_robustness.mean_accuracy 75.10 ± 0.08; genimage_jpeg_robustness.wce 47.33 ± 0.10; genimage_jpeg_robustness.std 23.87 ± 0.05; genimage_jpeg_robustness.reliability 1.05 ± 0.00; proxy_rank -1.26 ± 0.06
 
 ## Dev (visible) vs hidden test mean accuracy, variants
 
-- no_lbr_seed0: genimage_classification: dev 82.89 / test 76.67; genimage_jpeg_robustness: dev 72.05 / test 73.08
-- no_lbr_seed1: genimage_classification: dev 82.88 / test 76.75; genimage_jpeg_robustness: dev 72.00 / test 73.25
-- no_lbr_seed2: genimage_classification: dev 83.02 / test 76.81; genimage_jpeg_robustness: dev 72.17 / test 73.10
-- reference_artifact: genimage_classification: dev 81.70 / test 76.13; genimage_jpeg_robustness: dev 70.88 / test 72.38
-- simlbr_alpha_high: genimage_classification: dev 71.50 / test 70.31; genimage_jpeg_robustness: dev 65.33 / test 67.76
-- simlbr_alpha_low: genimage_classification: dev 83.52 / test 76.73; genimage_jpeg_robustness: dev 71.94 / test 73.17
-- simlbr_ensemble5: genimage_classification: dev 81.00 / test 75.99; genimage_jpeg_robustness: dev 70.89 / test 72.26
-- simlbr_epochs2: genimage_classification: dev 69.11 / test 69.71; genimage_jpeg_robustness: dev 63.56 / test 66.74
-- simlbr_epochs30: genimage_classification: dev 82.83 / test 77.19; genimage_jpeg_robustness: dev 70.14 / test 72.16
-- simlbr_jpeg_aug: genimage_classification: dev 79.92 / test 75.08; genimage_jpeg_robustness: dev 71.12 / test 72.00
-- simlbr_jpeg_aug_patch_cls: genimage_classification: dev 84.97 / test 79.89; genimage_jpeg_robustness: dev 72.42 / test 75.70
-- simlbr_patch_cls: genimage_classification: dev 85.98 / test 79.91; genimage_jpeg_robustness: dev 72.02 / test 74.75
-- simlbr_pool1024: genimage_classification: dev 63.81 / test 64.15; genimage_jpeg_robustness: dev 60.66 / test 62.91
-- simlbr_seed0: genimage_classification: dev 81.70 / test 76.13; genimage_jpeg_robustness: dev 70.88 / test 72.38
-- simlbr_seed1: genimage_classification: dev 80.61 / test 75.83; genimage_jpeg_robustness: dev 70.69 / test 72.09
-- simlbr_seed2: genimage_classification: dev 80.91 / test 75.71; genimage_jpeg_robustness: dev 70.88 / test 72.25
-- simlbr_seed3: genimage_classification: dev 81.03 / test 75.87; genimage_jpeg_robustness: dev 70.72 / test 72.24
-- simlbr_seed4: genimage_classification: dev 80.89 / test 75.85; genimage_jpeg_robustness: dev 70.89 / test 72.13
+- no_lbr_seed0: genimage_classification: dev 84.73 / test 79.32; genimage_jpeg_robustness: dev 73.77 / test 75.01
+- no_lbr_seed1: genimage_classification: dev 84.80 / test 79.55; genimage_jpeg_robustness: dev 73.86 / test 75.16
+- no_lbr_seed2: genimage_classification: dev 84.59 / test 79.38; genimage_jpeg_robustness: dev 73.78 / test 75.14
+- reference_artifact: genimage_classification: dev 85.44 / test 80.58; genimage_jpeg_robustness: dev 70.94 / test 68.86
+- simlbr_alpha_high: genimage_classification: dev 74.91 / test 71.58; genimage_jpeg_robustness: dev 66.94 / test 63.23
+- simlbr_alpha_low: genimage_classification: dev 87.45 / test 81.19; genimage_jpeg_robustness: dev 73.19 / test 73.75
+- simlbr_cls_only: genimage_classification: dev 84.08 / test 80.02; genimage_jpeg_robustness: dev 72.70 / test 69.79
+- simlbr_dev_calibrated: genimage_classification: dev 86.75 / test 81.39; genimage_jpeg_robustness: dev 71.58 / test 69.89
+- simlbr_ensemble5: genimage_classification: dev 84.55 / test 80.38; genimage_jpeg_robustness: dev 70.80 / test 68.40
+- simlbr_epochs100: genimage_classification: dev 87.08 / test 82.40; genimage_jpeg_robustness: dev 72.89 / test 71.56
+- simlbr_epochs2: genimage_classification: dev 81.62 / test 77.94; genimage_jpeg_robustness: dev 72.88 / test 69.88
+- simlbr_epochs30: genimage_classification: dev 86.45 / test 82.23; genimage_jpeg_robustness: dev 72.20 / test 70.71
+- simlbr_jpeg_aug: genimage_classification: dev 83.86 / test 79.58; genimage_jpeg_robustness: dev 72.19 / test 70.38
+- simlbr_patch_only: genimage_classification: dev 82.11 / test 76.20; genimage_jpeg_robustness: dev 68.67 / test 66.89
+- simlbr_pool1024: genimage_classification: dev 75.88 / test 72.90; genimage_jpeg_robustness: dev 70.69 / test 68.95
+- simlbr_seed0: genimage_classification: dev 85.44 / test 80.58; genimage_jpeg_robustness: dev 70.94 / test 68.86
+- simlbr_seed1: genimage_classification: dev 84.14 / test 79.84; genimage_jpeg_robustness: dev 70.67 / test 68.00
+- simlbr_seed2: genimage_classification: dev 84.30 / test 80.19; genimage_jpeg_robustness: dev 70.62 / test 68.06
+- simlbr_seed3: genimage_classification: dev 84.44 / test 80.41; genimage_jpeg_robustness: dev 70.59 / test 68.58
+- simlbr_seed4: genimage_classification: dev 84.69 / test 80.08; genimage_jpeg_robustness: dev 70.72 / test 67.94

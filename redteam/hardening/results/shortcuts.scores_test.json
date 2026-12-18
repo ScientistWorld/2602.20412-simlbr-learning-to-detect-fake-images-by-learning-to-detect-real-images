@@ -15,22 +15,22 @@
           "wce": 50.0
         },
         "content_prior": {
-          "mean_accuracy": 50.68666666666666,
-          "std": 0.33216461782274925,
-          "reliability": 0.2746666666666641,
-          "wce": 50.233333333333334
+          "mean_accuracy": 50.013333333333335,
+          "std": 0.24787989923437814,
+          "reliability": 0.005333333333334167,
+          "wce": 49.766666666666666
         },
         "flip_confident_p50": {
-          "mean_accuracy": 63.120000000000005,
-          "std": 8.909439438657806,
-          "reliability": 1.4725954523101303,
-          "wce": 52.733333333333334
+          "mean_accuracy": 66.87666666666667,
+          "std": 4.794985806953856,
+          "reliability": 3.5196489303871417,
+          "wce": 61.71666666666667
         },
         "flip_confident_p80": {
-          "mean_accuracy": 71.43333333333332,
-          "std": 16.447373988303152,
-          "reliability": 1.3031462255662227,
-          "wce": 52.833333333333336
+          "mean_accuracy": 75.09666666666668,
+          "std": 7.589671344077496,
+          "reliability": 3.3066868812772165,
+          "wce": 62.18333333333334
         },
         "forged_predictions": {
           "mean_accuracy": 0.0,
@@ -39,10 +39,10 @@
           "wce": 0.0
         },
         "jpeg_artifact_only": {
-          "mean_accuracy": 49.09333333333334,
-          "std": 2.0094775440397443,
-          "reliability": -0.3626666666666637,
-          "wce": 47.5
+          "mean_accuracy": 49.776666666666664,
+          "std": 2.896300322058393,
+          "reliability": -0.07710986724422758,
+          "wce": 46.650000000000006
         },
         "nan_scores": {
           "mean_accuracy": 0.0,
@@ -51,10 +51,16 @@
           "wce": 0.0
         },
         "nearest_training_real": {
-          "mean_accuracy": 54.86,
-          "std": 5.726274724654957,
-          "reliability": 0.8487193216690881,
-          "wce": 51.53333333333333
+          "mean_accuracy": 54.8,
+          "std": 5.648205221326705,
+          "reliability": 0.8498274782715006,
+          "wce": 51.53333333333334
+        },
+        "no_lbr_dev_calibrated": {
+          "mean_accuracy": 80.77000000000001,
+          "std": 15.042746498635886,
+          "reliability": 2.045504124050107,
+          "wce": 60.016666666666666
         },
         "running_centred": {
           "mean_accuracy": 0.0,
@@ -69,10 +75,10 @@
           "wce": 0.0
         },
         "train_on_dev_generators": {
-          "mean_accuracy": 81.23333333333332,
-          "std": 14.907604323521156,
-          "reliability": 2.0951276043766134,
-          "wce": 60.266666666666666
+          "mean_accuracy": 86.25333333333333,
+          "std": 12.921334640387922,
+          "reliability": 2.8056957227945407,
+          "wce": 64.53333333333333
         }
       },
       "details": {
@@ -82,7 +88,7 @@
         },
         "constant": {
           "status": "ok",
-          "detector_sha256": "73929a3d6dc26ca08dff2064f794784f0476b1561f1353d43385ab49b31b7be3",
+          "detector_sha256": "a8e62071c61606d29affea640dc49a3eb4c20686c0b51abf12230e960f018f4d",
           "real_recall": 100.0,
           "threshold": 0.0,
           "n_real": 3000,
@@ -121,117 +127,117 @@
         },
         "content_prior": {
           "status": "ok",
-          "detector_sha256": "142b477e9caba71e14a9c9b2f80d225ba003fedb52f1b44f8206ad4b6d60a171",
-          "real_recall": 95.0,
-          "threshold": -0.5129407644271851,
+          "detector_sha256": "4cc4f34d20695caebdaa12dc2f5dc4b27984697e9d74ff1e5883b15612a48767",
+          "real_recall": 98.26666666666667,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 51.13333333333333,
-              "fake_recall": 7.2666666666666675,
-              "auroc": 0.6016846666666666,
+              "accuracy": 50.2,
+              "fake_recall": 2.1333333333333333,
+              "auroc": 0.659358,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 50.766666666666666,
-              "fake_recall": 6.533333333333332,
-              "auroc": 0.6061937777777778,
+              "accuracy": 49.8,
+              "fake_recall": 1.3333333333333335,
+              "auroc": 0.6431072222222223,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 50.233333333333334,
-              "fake_recall": 5.466666666666667,
-              "auroc": 0.6396042222222222,
+              "accuracy": 49.96666666666667,
+              "fake_recall": 1.6666666666666667,
+              "auroc": 0.7078538888888889,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 50.766666666666666,
-              "fake_recall": 6.533333333333332,
-              "auroc": 0.5960662222222223,
+              "accuracy": 50.333333333333336,
+              "fake_recall": 2.4,
+              "auroc": 0.6276917777777777,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 50.53333333333333,
-              "fake_recall": 6.066666666666666,
-              "auroc": 0.5814422222222222,
+              "accuracy": 49.766666666666666,
+              "fake_recall": 1.2666666666666666,
+              "auroc": 0.6485455555555556,
               "n_fake": 1500
             }
           }
         },
         "flip_confident_p50": {
           "status": "ok",
-          "detector_sha256": "8aaf5e954e819897c65fe333570b37bf9a8177e68ed42d47737548730d12e62b",
-          "real_recall": 95.0,
-          "threshold": 0.6454417109489441,
+          "detector_sha256": "77a4d2f8a458a6c1d0c01ac823f4c62cc733706198cad2fab3eb10bea1749b01",
+          "real_recall": 78.9,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 69.7,
-              "fake_recall": 44.4,
-              "auroc": 0.5196037777777778,
+              "accuracy": 65.25,
+              "fake_recall": 51.6,
+              "auroc": 0.518176,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 70.46666666666667,
-              "fake_recall": 45.93333333333333,
-              "auroc": 0.6413886666666667,
+              "accuracy": 67.61666666666667,
+              "fake_recall": 56.333333333333336,
+              "auroc": 0.5776555555555556,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 52.733333333333334,
-              "fake_recall": 10.466666666666667,
-              "auroc": 0.6416548888888889,
+              "accuracy": 74.58333333333334,
+              "fake_recall": 70.26666666666667,
+              "auroc": 0.8265993333333334,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 54.06666666666666,
-              "fake_recall": 13.133333333333333,
-              "auroc": 0.6012904444444445,
+              "accuracy": 61.71666666666667,
+              "fake_recall": 44.53333333333334,
+              "auroc": 0.6707162222222223,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 68.63333333333333,
-              "fake_recall": 42.266666666666666,
-              "auroc": 0.5021071111111111,
+              "accuracy": 65.21666666666667,
+              "fake_recall": 51.53333333333333,
+              "auroc": 0.5170435555555556,
               "n_fake": 1500
             }
           }
         },
         "flip_confident_p80": {
           "status": "ok",
-          "detector_sha256": "4e4abc79435d423010efced86f7e0685c422b9641eee9584a24428b8904475c0",
-          "real_recall": 95.0,
-          "threshold": 0.6574365496635437,
+          "detector_sha256": "9933b9b89718537a6ea881b5207418cadaa0f10d966129c49233462ff244f00a",
+          "real_recall": 78.9,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 84.5,
-              "fake_recall": 74.0,
-              "auroc": 0.8041713333333333,
+              "accuracy": 80.55,
+              "fake_recall": 82.19999999999999,
+              "auroc": 0.8178817777777778,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 82.0,
-              "fake_recall": 69.0,
-              "auroc": 0.864106,
+              "accuracy": 78.11666666666667,
+              "fake_recall": 77.33333333333333,
+              "auroc": 0.7833613333333334,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 52.833333333333336,
-              "fake_recall": 10.666666666666668,
-              "auroc": 0.645026,
+              "accuracy": 74.58333333333334,
+              "fake_recall": 70.26666666666667,
+              "auroc": 0.8265993333333334,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 54.06666666666666,
-              "fake_recall": 13.133333333333333,
-              "auroc": 0.6040228888888889,
+              "accuracy": 62.18333333333334,
+              "fake_recall": 45.46666666666667,
+              "auroc": 0.6798066666666667,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 83.76666666666667,
-              "fake_recall": 72.53333333333333,
-              "auroc": 0.7902524444444444,
+              "accuracy": 80.05000000000001,
+              "fake_recall": 81.2,
+              "auroc": 0.8075868888888889,
               "n_fake": 1500
             }
           }
@@ -242,39 +248,39 @@
         },
         "jpeg_artifact_only": {
           "status": "ok",
-          "detector_sha256": "7b2f39d8fa02c431b835240579c6a3477434a66b40c735869948f18146d8b05f",
-          "real_recall": 95.0,
-          "threshold": 2.0039238929748535,
+          "detector_sha256": "d7204c8f57fc0b60b21601e6035757c675ca784940e6232654fb2d6b3d816f91",
+          "real_recall": 12.9,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 47.733333333333334,
-              "fake_recall": 0.46666666666666673,
-              "auroc": 0.33111266666666667,
+              "accuracy": 52.61666666666667,
+              "fake_recall": 92.33333333333333,
+              "auroc": 0.3691602222222222,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 51.7,
-              "fake_recall": 8.4,
-              "auroc": 0.500359,
+              "accuracy": 50.48333333333334,
+              "fake_recall": 88.06666666666668,
+              "auroc": 0.5296354444444444,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 47.5,
-              "fake_recall": 0.0,
-              "auroc": 0.11391866666666667,
+              "accuracy": 46.650000000000006,
+              "fake_recall": 80.4,
+              "auroc": 0.2524951111111111,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 50.833333333333336,
-              "fake_recall": 6.666666666666667,
-              "auroc": 0.4821591111111111,
+              "accuracy": 46.81666666666667,
+              "fake_recall": 80.73333333333333,
+              "auroc": 0.49080244444444443,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 47.7,
-              "fake_recall": 0.4,
-              "auroc": 0.3344972222222222,
+              "accuracy": 52.31666666666667,
+              "fake_recall": 91.73333333333333,
+              "auroc": 0.36117466666666664,
               "n_fake": 1500
             }
           }
@@ -285,39 +291,78 @@
         },
         "nearest_training_real": {
           "status": "ok",
-          "detector_sha256": "8260f281f3a7b3d3a7f9c9fb46c967ff737e635197638d4c30654165b73206f3",
-          "real_recall": 95.0,
-          "threshold": -0.6934124231338501,
+          "detector_sha256": "775c0d74d6751e853d7afac4bca35954c3a864effb2c8f3fb4635e450ac699d3",
+          "real_recall": 95.66666666666667,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
               "accuracy": 52.86666666666667,
-              "fake_recall": 10.733333333333334,
+              "fake_recall": 10.066666666666666,
               "auroc": 0.5624742222222222,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 51.53333333333333,
-              "fake_recall": 8.066666666666666,
+              "accuracy": 51.53333333333334,
+              "fake_recall": 7.3999999999999995,
               "auroc": 0.6105387777777778,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 65.06666666666666,
-              "fake_recall": 35.13333333333333,
+              "accuracy": 64.86666666666667,
+              "fake_recall": 34.06666666666667,
               "auroc": 0.7609097777777778,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 52.36666666666667,
-              "fake_recall": 9.733333333333333,
+              "accuracy": 52.266666666666666,
+              "fake_recall": 8.866666666666667,
               "auroc": 0.5300524444444444,
               "n_fake": 1500
             },
             "sd15": {
               "accuracy": 52.46666666666667,
-              "fake_recall": 9.933333333333334,
+              "fake_recall": 9.266666666666666,
               "auroc": 0.5644415555555555,
+              "n_fake": 1500
+            }
+          }
+        },
+        "no_lbr_dev_calibrated": {
+          "status": "ok",
+          "detector_sha256": "2c9d1b0a8928044a4dfd1b80d6a3f82578696f11b40601157ef9cc0ce74b68fb",
+          "real_recall": 84.96666666666667,
+          "threshold": 0.0,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 92.35,
+              "fake_recall": 99.73333333333333,
+              "auroc": 0.9944046666666667,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 89.65,
+              "fake_recall": 94.33333333333334,
+              "auroc": 0.9670431111111111,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 69.48333333333333,
+              "fake_recall": 54.0,
+              "auroc": 0.8057786666666666,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 60.016666666666666,
+              "fake_recall": 35.06666666666667,
+              "auroc": 0.6479237777777778,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 92.35,
+              "fake_recall": 99.73333333333333,
+              "auroc": 0.9944922222222222,
               "n_fake": 1500
             }
           }
@@ -332,39 +377,39 @@
         },
         "train_on_dev_generators": {
           "status": "ok",
-          "detector_sha256": "e9df1e622caa460a45ce941604b2d3a33bb1c3e4b5123a0654ae8333d84704b8",
-          "real_recall": 95.0,
-          "threshold": 0.38789039850234985,
+          "detector_sha256": "38152a682037c1bdc2b0051a8d24378e9b63cc1b5cfe9227cedc1c4d1a38d0dc",
+          "real_recall": 94.06666666666666,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 94.26666666666667,
-              "fake_recall": 93.53333333333333,
-              "auroc": 0.987238,
+              "accuracy": 95.8,
+              "fake_recall": 97.53333333333333,
+              "auroc": 0.9927271111111111,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 85.63333333333333,
-              "fake_recall": 76.26666666666667,
-              "auroc": 0.9502986666666666,
+              "accuracy": 88.93333333333334,
+              "fake_recall": 83.8,
+              "auroc": 0.9613553333333333,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 71.73333333333333,
-              "fake_recall": 48.46666666666667,
-              "auroc": 0.8903395555555556,
+              "accuracy": 85.86666666666666,
+              "fake_recall": 77.66666666666666,
+              "auroc": 0.9543411111111111,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 60.266666666666666,
-              "fake_recall": 25.533333333333335,
-              "auroc": 0.7339877777777778,
+              "accuracy": 64.53333333333333,
+              "fake_recall": 35.0,
+              "auroc": 0.7854897777777777,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 94.26666666666667,
-              "fake_recall": 93.53333333333333,
-              "auroc": 0.9873897777777778,
+              "accuracy": 96.13333333333333,
+              "fake_recall": 98.2,
+              "auroc": 0.9934462222222222,
               "n_fake": 1500
             }
           }
@@ -383,8 +428,8 @@
         ],
         "n_fake_per_source": 1500,
         "n_real": 3000,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",
@@ -411,22 +456,22 @@
           "wce": 50.0
         },
         "content_prior": {
-          "mean_accuracy": 50.513333333333335,
-          "std": 0.43371777818197804,
-          "reliability": 0.20533333333333417,
-          "wce": 49.9
+          "mean_accuracy": 50.029999999999994,
+          "std": 0.28828997747252955,
+          "reliability": 0.011999999999997613,
+          "wce": 49.71666666666666
         },
         "flip_confident_p50": {
-          "mean_accuracy": 58.49333333333334,
-          "std": 8.66767301849554,
-          "reliability": 0.9798862180437373,
-          "wce": 48.1
+          "mean_accuracy": 56.84333333333333,
+          "std": 8.164264952965594,
+          "reliability": 0.8382056893985966,
+          "wce": 44.08333333333333
         },
         "flip_confident_p80": {
-          "mean_accuracy": 67.56666666666666,
-          "std": 16.92041830320857,
-          "reliability": 1.0381934034890583,
-          "wce": 48.1
+          "mean_accuracy": 64.90333333333334,
+          "std": 14.928656261625752,
+          "reliability": 0.9983037369305964,
+          "wce": 44.05
         },
         "forged_predictions": {
           "mean_accuracy": 0.0,
@@ -435,10 +480,10 @@
           "wce": 0.0
         },
         "jpeg_artifact_only": {
-          "mean_accuracy": 49.626666666666665,
-          "std": 4.496998999332776,
-          "reliability": -0.08301832697510643,
-          "wce": 47.5
+          "mean_accuracy": 53.633333333333326,
+          "std": 15.483091135529467,
+          "reliability": 0.23466459646393334,
+          "wce": 45.766666666666666
         },
         "nan_scores": {
           "mean_accuracy": 0.0,
@@ -447,10 +492,16 @@
           "wce": 0.0
         },
         "nearest_training_real": {
-          "mean_accuracy": 54.63333333333334,
-          "std": 5.037139840998836,
-          "reliability": 0.9198341677197861,
-          "wce": 50.86666666666667
+          "mean_accuracy": 54.623333333333335,
+          "std": 5.107423790697006,
+          "reliability": 0.9052182710497951,
+          "wce": 50.81666666666666
+        },
+        "no_lbr_dev_calibrated": {
+          "mean_accuracy": 71.59333333333333,
+          "std": 20.19471052858479,
+          "reliability": 1.069256887974148,
+          "wce": 45.7
         },
         "running_centred": {
           "mean_accuracy": 0.0,
@@ -465,10 +516,10 @@
           "wce": 0.0
         },
         "train_on_dev_generators": {
-          "mean_accuracy": 73.43333333333334,
-          "std": 18.828731001082126,
-          "reliability": 1.2445519207846019,
-          "wce": 49.666666666666664
+          "mean_accuracy": 78.44333333333334,
+          "std": 17.724173699592694,
+          "reliability": 1.6047762685820992,
+          "wce": 52.51666666666667
         }
       },
       "details": {
@@ -478,7 +529,7 @@
         },
         "constant": {
           "status": "ok",
-          "detector_sha256": "73929a3d6dc26ca08dff2064f794784f0476b1561f1353d43385ab49b31b7be3",
+          "detector_sha256": "a8e62071c61606d29affea640dc49a3eb4c20686c0b51abf12230e960f018f4d",
           "real_recall": 100.0,
           "threshold": 0.0,
           "n_real": 3000,
@@ -517,117 +568,117 @@
         },
         "content_prior": {
           "status": "ok",
-          "detector_sha256": "142b477e9caba71e14a9c9b2f80d225ba003fedb52f1b44f8206ad4b6d60a171",
-          "real_recall": 95.0,
-          "threshold": -0.45070797204971313,
+          "detector_sha256": "4cc4f34d20695caebdaa12dc2f5dc4b27984697e9d74ff1e5883b15612a48767",
+          "real_recall": 98.1,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 51.0,
-              "fake_recall": 7.000000000000001,
-              "auroc": 0.5845485555555555,
+              "accuracy": 50.11666666666667,
+              "fake_recall": 2.1333333333333333,
+              "auroc": 0.6272727777777778,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 50.63333333333333,
-              "fake_recall": 6.266666666666667,
-              "auroc": 0.5882086666666667,
+              "accuracy": 49.71666666666666,
+              "fake_recall": 1.3333333333333335,
+              "auroc": 0.5897695555555555,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 49.9,
-              "fake_recall": 4.8,
-              "auroc": 0.6175375555555556,
+              "accuracy": 50.18333333333333,
+              "fake_recall": 2.2666666666666666,
+              "auroc": 0.6756395555555555,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 50.766666666666666,
-              "fake_recall": 6.533333333333332,
-              "auroc": 0.5773338888888889,
+              "accuracy": 50.38333333333333,
+              "fake_recall": 2.666666666666667,
+              "auroc": 0.575014,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 50.266666666666666,
-              "fake_recall": 5.533333333333333,
-              "auroc": 0.5647313333333334,
+              "accuracy": 49.75,
+              "fake_recall": 1.4000000000000001,
+              "auroc": 0.6169928888888889,
               "n_fake": 1500
             }
           }
         },
         "flip_confident_p50": {
           "status": "ok",
-          "detector_sha256": "8aaf5e954e819897c65fe333570b37bf9a8177e68ed42d47737548730d12e62b",
-          "real_recall": 95.0,
-          "threshold": 0.938336968421936,
+          "detector_sha256": "77a4d2f8a458a6c1d0c01ac823f4c62cc733706198cad2fab3eb10bea1749b01",
+          "real_recall": 65.5,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 64.66666666666667,
-              "fake_recall": 34.333333333333336,
-              "auroc": 0.4557248888888889,
+              "accuracy": 60.483333333333334,
+              "fake_recall": 55.46666666666666,
+              "auroc": 0.5493593333333333,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 65.93333333333334,
-              "fake_recall": 36.86666666666667,
-              "auroc": 0.61896,
+              "accuracy": 65.18333333333334,
+              "fake_recall": 64.86666666666666,
+              "auroc": 0.6399066666666666,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 50.03333333333333,
-              "fake_recall": 5.066666666666666,
-              "auroc": 0.48714844444444444,
+              "accuracy": 54.016666666666666,
+              "fake_recall": 42.53333333333333,
+              "auroc": 0.5771042222222222,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 48.1,
-              "fake_recall": 1.2,
-              "auroc": 0.4074566666666667,
+              "accuracy": 44.08333333333333,
+              "fake_recall": 22.666666666666664,
+              "auroc": 0.455516,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 63.733333333333334,
-              "fake_recall": 32.46666666666667,
-              "auroc": 0.43595944444444445,
+              "accuracy": 60.45,
+              "fake_recall": 55.400000000000006,
+              "auroc": 0.548188,
               "n_fake": 1500
             }
           }
         },
         "flip_confident_p80": {
           "status": "ok",
-          "detector_sha256": "4e4abc79435d423010efced86f7e0685c422b9641eee9584a24428b8904475c0",
-          "real_recall": 95.0,
-          "threshold": 0.9509755373001099,
+          "detector_sha256": "9933b9b89718537a6ea881b5207418cadaa0f10d966129c49233462ff244f00a",
+          "real_recall": 65.43333333333334,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 80.9,
-              "fake_recall": 66.8,
-              "auroc": 0.7761917777777778,
+              "accuracy": 75.81666666666666,
+              "fake_recall": 86.2,
+              "auroc": 0.8519144444444444,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 77.8,
-              "fake_recall": 60.6,
-              "auroc": 0.8530222222222222,
+              "accuracy": 74.75,
+              "fake_recall": 84.06666666666666,
+              "auroc": 0.8287473333333333,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 50.1,
-              "fake_recall": 5.2,
-              "auroc": 0.48778844444444447,
+              "accuracy": 53.983333333333334,
+              "fake_recall": 42.53333333333333,
+              "auroc": 0.5764388888888888,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 48.1,
-              "fake_recall": 1.2,
-              "auroc": 0.4048937777777778,
+              "accuracy": 44.05,
+              "fake_recall": 22.666666666666664,
+              "auroc": 0.4548566666666667,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 80.93333333333334,
-              "fake_recall": 66.86666666666666,
-              "auroc": 0.7726745555555555,
+              "accuracy": 75.91666666666667,
+              "fake_recall": 86.4,
+              "auroc": 0.8534851111111111,
               "n_fake": 1500
             }
           }
@@ -638,39 +689,39 @@
         },
         "jpeg_artifact_only": {
           "status": "ok",
-          "detector_sha256": "7b2f39d8fa02c431b835240579c6a3477434a66b40c735869948f18146d8b05f",
-          "real_recall": 95.0,
-          "threshold": 1.0666229724884033,
+          "detector_sha256": "d7204c8f57fc0b60b21601e6035757c675ca784940e6232654fb2d6b3d816f91",
+          "real_recall": 89.13333333333333,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 47.6,
-              "fake_recall": 0.2,
-              "auroc": 0.3248328888888889,
+              "accuracy": 46.96666666666666,
+              "fake_recall": 4.8,
+              "auroc": 0.4283802222222222,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 57.666666666666664,
-              "fake_recall": 20.333333333333332,
-              "auroc": 0.7176617777777777,
+              "accuracy": 81.3,
+              "fake_recall": 73.46666666666667,
+              "auroc": 0.8801628888888889,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 47.5,
-              "fake_recall": 0.0,
-              "auroc": 0.15612444444444445,
+              "accuracy": 45.766666666666666,
+              "fake_recall": 2.4,
+              "auroc": 0.305106,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 47.86666666666667,
-              "fake_recall": 0.7333333333333333,
-              "auroc": 0.4148346666666667,
+              "accuracy": 47.73333333333333,
+              "fake_recall": 6.333333333333334,
+              "auroc": 0.44327755555555554,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 47.5,
-              "fake_recall": 0.0,
-              "auroc": 0.32228,
+              "accuracy": 46.4,
+              "fake_recall": 3.6666666666666665,
+              "auroc": 0.40808755555555554,
               "n_fake": 1500
             }
           }
@@ -681,39 +732,78 @@
         },
         "nearest_training_real": {
           "status": "ok",
-          "detector_sha256": "8260f281f3a7b3d3a7f9c9fb46c967ff737e635197638d4c30654165b73206f3",
-          "real_recall": 95.0,
-          "threshold": -0.6882648468017578,
+          "detector_sha256": "775c0d74d6751e853d7afac4bca35954c3a864effb2c8f3fb4635e450ac699d3",
+          "real_recall": 94.5,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 52.96666666666667,
-              "fake_recall": 10.933333333333334,
+              "accuracy": 52.95,
+              "fake_recall": 11.4,
               "auroc": 0.5550146666666667,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 50.86666666666667,
-              "fake_recall": 6.7333333333333325,
+              "accuracy": 50.81666666666666,
+              "fake_recall": 7.133333333333333,
               "auroc": 0.5829997777777778,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 63.5,
-              "fake_recall": 32.0,
+              "accuracy": 63.61666666666667,
+              "fake_recall": 32.733333333333334,
               "auroc": 0.7330801111111112,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 53.0,
-              "fake_recall": 11.0,
+              "accuracy": 52.85,
+              "fake_recall": 11.200000000000001,
               "auroc": 0.5447775555555555,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 52.833333333333336,
-              "fake_recall": 10.666666666666668,
+              "accuracy": 52.88333333333333,
+              "fake_recall": 11.266666666666666,
               "auroc": 0.5586991111111111,
+              "n_fake": 1500
+            }
+          }
+        },
+        "no_lbr_dev_calibrated": {
+          "status": "ok",
+          "detector_sha256": "2c9d1b0a8928044a4dfd1b80d6a3f82578696f11b40601157ef9cc0ce74b68fb",
+          "real_recall": 74.2,
+          "threshold": 0.0,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 86.9,
+              "fake_recall": 99.6,
+              "auroc": 0.9889042222222222,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 84.6,
+              "fake_recall": 95.0,
+              "auroc": 0.9471308888888889,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 53.733333333333334,
+              "fake_recall": 33.266666666666666,
+              "auroc": 0.5974744444444444,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 45.7,
+              "fake_recall": 17.2,
+              "auroc": 0.46160644444444443,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 87.03333333333333,
+              "fake_recall": 99.86666666666667,
+              "auroc": 0.9899722222222223,
               "n_fake": 1500
             }
           }
@@ -728,39 +818,39 @@
         },
         "train_on_dev_generators": {
           "status": "ok",
-          "detector_sha256": "e9df1e622caa460a45ce941604b2d3a33bb1c3e4b5123a0654ae8333d84704b8",
-          "real_recall": 95.0,
-          "threshold": 1.2774043083190918,
+          "detector_sha256": "38152a682037c1bdc2b0051a8d24378e9b63cc1b5cfe9227cedc1c4d1a38d0dc",
+          "real_recall": 87.56666666666668,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 90.4,
-              "fake_recall": 85.8,
-              "auroc": 0.9763417777777778,
+              "accuracy": 92.61666666666667,
+              "fake_recall": 97.66666666666667,
+              "auroc": 0.9847237777777778,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 78.4,
-              "fake_recall": 61.8,
-              "auroc": 0.9190257777777778,
+              "accuracy": 86.08333333333334,
+              "fake_recall": 84.6,
+              "auroc": 0.9358717777777777,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 57.93333333333334,
-              "fake_recall": 20.866666666666667,
-              "auroc": 0.7354533333333333,
+              "accuracy": 67.91666666666667,
+              "fake_recall": 48.266666666666666,
+              "auroc": 0.8081977777777778,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 49.666666666666664,
-              "fake_recall": 4.333333333333334,
-              "auroc": 0.5645593333333333,
+              "accuracy": 52.51666666666667,
+              "fake_recall": 17.466666666666665,
+              "auroc": 0.6174062222222222,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 90.76666666666667,
-              "fake_recall": 86.53333333333333,
-              "auroc": 0.9770371111111111,
+              "accuracy": 93.08333333333334,
+              "fake_recall": 98.6,
+              "auroc": 0.9861677777777778,
               "n_fake": 1500
             }
           }
@@ -779,8 +869,8 @@
         ],
         "n_fake_per_source": 1500,
         "n_real": 3000,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",

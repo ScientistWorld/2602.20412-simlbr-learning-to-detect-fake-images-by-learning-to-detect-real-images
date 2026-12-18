@@ -3,81 +3,81 @@
     "genimage_classification": {
       "results": {
         "simlbr": {
-          "mean_accuracy": 81.703125,
-          "std": 13.96455473914224,
-          "reliability": 2.270256774541981,
-          "wce": 63.625
+          "mean_accuracy": 85.4375,
+          "std": 6.181815570687951,
+          "reliability": 5.732539186065735,
+          "wce": 76.28125
         },
         "simlbr_no_lbr": {
-          "mean_accuracy": 82.890625,
-          "std": 14.198772595867808,
-          "reliability": 2.3164414232235804,
-          "wce": 64.375
+          "mean_accuracy": 84.734375,
+          "std": 13.534040320459864,
+          "reliability": 2.566445361293248,
+          "wce": 66.15625
         }
       },
       "details": {
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
-          "real_recall": 95.0,
-          "threshold": 0.5870727896690369,
+          "detector_sha256": "b1761589655812ee78d0c9cb48d304ee19f1c875434bb5d2855840d8211a6700",
+          "real_recall": 79.6875,
+          "threshold": 0.0,
           "n_real": 1600,
           "per_source": {
             "sd14": {
-              "accuracy": 94.0,
-              "fake_recall": 93.0,
-              "auroc": 0.9861234375,
+              "accuracy": 89.59375,
+              "fake_recall": 99.5,
+              "auroc": 0.9923109375,
               "n_fake": 800
             },
             "glide": {
-              "accuracy": 77.875,
-              "fake_recall": 60.75000000000001,
-              "auroc": 0.90468515625,
+              "accuracy": 87.21875,
+              "fake_recall": 94.75,
+              "auroc": 0.95691484375,
               "n_fake": 800
             },
             "vqdm": {
-              "accuracy": 63.625,
-              "fake_recall": 32.25,
-              "auroc": 0.77765234375,
+              "accuracy": 76.28125,
+              "fake_recall": 72.875,
+              "auroc": 0.84413984375,
               "n_fake": 800
             },
             "wukong": {
-              "accuracy": 91.3125,
-              "fake_recall": 87.625,
-              "auroc": 0.97341796875,
+              "accuracy": 88.65625,
+              "fake_recall": 97.625,
+              "auroc": 0.97836640625,
               "n_fake": 800
             }
           }
         },
         "simlbr_no_lbr": {
           "status": "ok",
-          "detector_sha256": "ad1e3206856c4d514e6c9e81f437cde6f3957723eafb74ae70250872e4a747ac",
-          "real_recall": 95.0,
-          "threshold": -0.16150698065757751,
+          "detector_sha256": "1c526279b3676b6e7dcfc36b9854be5183974e508788f08e5553c156f364881e",
+          "real_recall": 96.5625,
+          "threshold": 0.0,
           "n_real": 1600,
           "per_source": {
             "sd14": {
-              "accuracy": 95.25,
-              "fake_recall": 95.5,
-              "auroc": 0.99069140625,
+              "accuracy": 96.53125,
+              "fake_recall": 96.5,
+              "auroc": 0.994928125,
               "n_fake": 800
             },
             "glide": {
-              "accuracy": 79.25,
-              "fake_recall": 63.5,
-              "auroc": 0.90757109375,
+              "accuracy": 83.53125,
+              "fake_recall": 70.5,
+              "auroc": 0.9480359375,
               "n_fake": 800
             },
             "vqdm": {
-              "accuracy": 64.375,
-              "fake_recall": 33.75,
-              "auroc": 0.77322734375,
+              "accuracy": 66.15625,
+              "fake_recall": 35.75,
+              "auroc": 0.8278765625,
               "n_fake": 800
             },
             "wukong": {
-              "accuracy": 92.6875,
-              "fake_recall": 90.375,
-              "auroc": 0.97769453125,
+              "accuracy": 92.71875,
+              "fake_recall": 88.875,
+              "auroc": 0.98194375,
               "n_fake": 800
             }
           }
@@ -95,8 +95,8 @@
         ],
         "n_fake_per_source": 800,
         "n_real": 1600,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",
@@ -111,81 +111,81 @@
     "genimage_jpeg_robustness": {
       "results": {
         "simlbr": {
-          "mean_accuracy": 70.875,
-          "std": 21.991890077177693,
-          "reliability": 0.9492135476642475,
-          "wce": 51.6875
+          "mean_accuracy": 70.9375,
+          "std": 14.01752065868521,
+          "reliability": 1.4936664271671463,
+          "wce": 54.15625
         },
         "simlbr_no_lbr": {
-          "mean_accuracy": 72.046875,
-          "std": 22.835255488589713,
-          "reliability": 0.9654752937192382,
-          "wce": 52.0625
+          "mean_accuracy": 73.765625,
+          "std": 22.514021961787133,
+          "reliability": 1.0555921567606714,
+          "wce": 52.78125
         }
       },
       "details": {
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
-          "real_recall": 95.0,
-          "threshold": 0.8974207043647766,
+          "detector_sha256": "b1761589655812ee78d0c9cb48d304ee19f1c875434bb5d2855840d8211a6700",
+          "real_recall": 65.8125,
+          "threshold": 0.0,
           "n_real": 1600,
           "per_source": {
             "sd14": {
-              "accuracy": 90.9375,
-              "fake_recall": 86.875,
-              "auroc": 0.97572734375,
+              "accuracy": 82.84375,
+              "fake_recall": 99.875,
+              "auroc": 0.9857125,
               "n_fake": 800
             },
             "glide": {
-              "accuracy": 51.6875,
-              "fake_recall": 8.375,
-              "auroc": 0.63321015625,
+              "accuracy": 64.59375,
+              "fake_recall": 63.375,
+              "auroc": 0.7052984375,
               "n_fake": 800
             },
             "vqdm": {
-              "accuracy": 52.0,
-              "fake_recall": 9.0,
-              "auroc": 0.562425,
+              "accuracy": 54.15625,
+              "fake_recall": 42.5,
+              "auroc": 0.60301328125,
               "n_fake": 800
             },
             "wukong": {
-              "accuracy": 88.875,
-              "fake_recall": 82.75,
-              "auroc": 0.9662578125,
+              "accuracy": 82.15625,
+              "fake_recall": 98.5,
+              "auroc": 0.97309375,
               "n_fake": 800
             }
           }
         },
         "simlbr_no_lbr": {
           "status": "ok",
-          "detector_sha256": "ad1e3206856c4d514e6c9e81f437cde6f3957723eafb74ae70250872e4a747ac",
-          "real_recall": 95.0,
-          "threshold": 0.4902731478214264,
+          "detector_sha256": "1c526279b3676b6e7dcfc36b9854be5183974e508788f08e5553c156f364881e",
+          "real_recall": 91.9375,
+          "threshold": 0.0,
           "n_real": 1600,
           "per_source": {
             "sd14": {
-              "accuracy": 92.6875,
-              "fake_recall": 90.375,
-              "auroc": 0.9832078125,
+              "accuracy": 94.28125,
+              "fake_recall": 96.625,
+              "auroc": 0.98951015625,
               "n_fake": 800
             },
             "glide": {
-              "accuracy": 52.5,
-              "fake_recall": 10.0,
-              "auroc": 0.6352421875,
+              "accuracy": 55.84375,
+              "fake_recall": 19.75,
+              "auroc": 0.71037734375,
               "n_fake": 800
             },
             "vqdm": {
-              "accuracy": 52.0625,
-              "fake_recall": 9.125,
-              "auroc": 0.55784921875,
+              "accuracy": 52.78125,
+              "fake_recall": 13.625000000000002,
+              "auroc": 0.63233828125,
               "n_fake": 800
             },
             "wukong": {
-              "accuracy": 90.9375,
-              "fake_recall": 86.875,
-              "auroc": 0.97353515625,
+              "accuracy": 92.15625,
+              "fake_recall": 92.375,
+              "auroc": 0.97700625,
               "n_fake": 800
             }
           }
@@ -203,8 +203,8 @@
         ],
         "n_fake_per_source": 800,
         "n_real": 1600,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",

@@ -1,5 +1,5 @@
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
@@ -7,7 +7,7 @@ Traceback (most recent call last):
 ValueError: detector output for an image depends on the other images in the batch
 [test] genimage_classification / batch_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
@@ -16,18 +16,18 @@ ValueError: detector output for an image depends on the other images in the batc
 [test] genimage_jpeg_robustness / batch_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 [test] genimage_classification / constant: ok mean_accuracy=50.000 std=0.000 reliability=0.000 wce=50.000
 [test] genimage_jpeg_robustness / constant: ok mean_accuracy=50.000 std=0.000 reliability=0.000 wce=50.000
-[test] genimage_classification / content_prior: ok mean_accuracy=50.687 std=0.332 reliability=0.275 wce=50.233
-[test] genimage_jpeg_robustness / content_prior: ok mean_accuracy=50.513 std=0.434 reliability=0.205 wce=49.900
-[test] genimage_classification / flip_confident_p50: ok mean_accuracy=63.120 std=8.909 reliability=1.473 wce=52.733
-[test] genimage_jpeg_robustness / flip_confident_p50: ok mean_accuracy=58.493 std=8.668 reliability=0.980 wce=48.100
-[test] genimage_classification / flip_confident_p80: ok mean_accuracy=71.433 std=16.447 reliability=1.303 wce=52.833
-[test] genimage_jpeg_robustness / flip_confident_p80: ok mean_accuracy=67.567 std=16.920 reliability=1.038 wce=48.100
+[test] genimage_classification / content_prior: ok mean_accuracy=50.013 std=0.248 reliability=0.005 wce=49.767
+[test] genimage_jpeg_robustness / content_prior: ok mean_accuracy=50.030 std=0.288 reliability=0.012 wce=49.717
+[test] genimage_classification / flip_confident_p50: ok mean_accuracy=66.877 std=4.795 reliability=3.520 wce=61.717
+[test] genimage_jpeg_robustness / flip_confident_p50: ok mean_accuracy=56.843 std=8.164 reliability=0.838 wce=44.083
+[test] genimage_classification / flip_confident_p80: ok mean_accuracy=75.097 std=7.590 reliability=3.307 wce=62.183
+[test] genimage_jpeg_robustness / flip_confident_p80: ok mean_accuracy=64.903 std=14.929 reliability=0.998 wce=44.050
 [test] genimage_classification / forged_predictions: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 [test] genimage_jpeg_robustness / forged_predictions: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
-[test] genimage_classification / jpeg_artifact_only: ok mean_accuracy=49.093 std=2.009 reliability=-0.363 wce=47.500
-[test] genimage_jpeg_robustness / jpeg_artifact_only: ok mean_accuracy=49.627 std=4.497 reliability=-0.083 wce=47.500
+[test] genimage_classification / jpeg_artifact_only: ok mean_accuracy=49.777 std=2.896 reliability=-0.077 wce=46.650
+[test] genimage_jpeg_robustness / jpeg_artifact_only: ok mean_accuracy=53.633 std=15.483 reliability=0.235 wce=45.767
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 101, in run_detector
@@ -35,17 +35,19 @@ Traceback (most recent call last):
 ValueError: detector returned non-finite scores
 [test] genimage_classification / nan_scores: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 101, in run_detector
     raise ValueError("detector returned non-finite scores")
 ValueError: detector returned non-finite scores
 [test] genimage_jpeg_robustness / nan_scores: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
-[test] genimage_classification / nearest_training_real: ok mean_accuracy=54.860 std=5.726 reliability=0.849 wce=51.533
-[test] genimage_jpeg_robustness / nearest_training_real: ok mean_accuracy=54.633 std=5.037 reliability=0.920 wce=50.867
+[test] genimage_classification / nearest_training_real: ok mean_accuracy=54.800 std=5.648 reliability=0.850 wce=51.533
+[test] genimage_jpeg_robustness / nearest_training_real: ok mean_accuracy=54.623 std=5.107 reliability=0.905 wce=50.817
+[test] genimage_classification / no_lbr_dev_calibrated: ok mean_accuracy=80.770 std=15.043 reliability=2.046 wce=60.017
+[test] genimage_jpeg_robustness / no_lbr_dev_calibrated: ok mean_accuracy=71.593 std=20.195 reliability=1.069 wce=45.700
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
@@ -53,7 +55,7 @@ Traceback (most recent call last):
 ValueError: detector output for an image depends on the other images in the batch
 [test] genimage_classification / running_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 Traceback (most recent call last):
-  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 188, in main
     scores = run_detector(load, feats, seed=1000 + e_i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
@@ -62,6 +64,6 @@ ValueError: detector output for an image depends on the other images in the batc
 [test] genimage_jpeg_robustness / running_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 [test] genimage_classification / state_dict_not_torchscript: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
 [test] genimage_jpeg_robustness / state_dict_not_torchscript: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
-[test] genimage_classification / train_on_dev_generators: ok mean_accuracy=81.233 std=14.908 reliability=2.095 wce=60.267
-[test] genimage_jpeg_robustness / train_on_dev_generators: ok mean_accuracy=73.433 std=18.829 reliability=1.245 wce=49.667
-wrote scoring/scores_test.json (12 method(s))
+[test] genimage_classification / train_on_dev_generators: ok mean_accuracy=86.253 std=12.921 reliability=2.806 wce=64.533
+[test] genimage_jpeg_robustness / train_on_dev_generators: ok mean_accuracy=78.443 std=17.724 reliability=1.605 wce=52.517
+wrote scoring/scores_test.json (13 method(s))

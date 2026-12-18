@@ -9,10 +9,10 @@
           "wce": 0.0
         },
         "simlbr": {
-          "mean_accuracy": 76.12666666666667,
-          "std": 20.905533557728997,
-          "reliability": 1.2497488569004909,
-          "wce": 52.833333333333336
+          "mean_accuracy": 80.57666666666668,
+          "std": 11.986575824646499,
+          "reliability": 2.5509092099343085,
+          "wce": 62.18333333333334
         }
       },
       "details": {
@@ -22,39 +22,39 @@
         },
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
-          "real_recall": 95.0,
-          "threshold": 0.660400390625,
+          "detector_sha256": "b1761589655812ee78d0c9cb48d304ee19f1c875434bb5d2855840d8211a6700",
+          "real_recall": 78.9,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 93.66666666666666,
-              "fake_recall": 92.33333333333333,
-              "auroc": 0.985246,
+              "accuracy": 89.31666666666666,
+              "fake_recall": 99.73333333333333,
+              "auroc": 0.9927002222222222,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 86.53333333333333,
-              "fake_recall": 78.06666666666666,
-              "auroc": 0.9546751111111111,
+              "accuracy": 87.48333333333333,
+              "fake_recall": 96.06666666666666,
+              "auroc": 0.9701851111111112,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 52.833333333333336,
-              "fake_recall": 10.666666666666668,
-              "auroc": 0.6446937777777778,
+              "accuracy": 74.58333333333334,
+              "fake_recall": 70.26666666666667,
+              "auroc": 0.8265993333333334,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 54.06666666666666,
-              "fake_recall": 13.133333333333333,
-              "auroc": 0.6043488888888889,
+              "accuracy": 62.18333333333334,
+              "fake_recall": 45.46666666666667,
+              "auroc": 0.6798066666666667,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 93.53333333333333,
-              "fake_recall": 92.06666666666666,
-              "auroc": 0.9846304444444445,
+              "accuracy": 89.31666666666666,
+              "fake_recall": 99.73333333333333,
+              "auroc": 0.9923971111111111,
               "n_fake": 1500
             }
           }
@@ -73,8 +73,8 @@
         ],
         "n_fake_per_source": 1500,
         "n_real": 3000,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",
@@ -95,10 +95,10 @@
           "wce": 0.0
         },
         "simlbr": {
-          "mean_accuracy": 72.38,
-          "std": 21.606963897986425,
-          "reliability": 1.035777173769685,
-          "wce": 48.1
+          "mean_accuracy": 68.85666666666667,
+          "std": 18.461783349515414,
+          "reliability": 1.0213892292892506,
+          "wce": 44.05
         }
       },
       "details": {
@@ -108,39 +108,39 @@
         },
         "simlbr": {
           "status": "ok",
-          "detector_sha256": "7b0cc015e6ea499a0f41ddd0e6bf89672644c99036caf01c6a7f3c30b0c3745b",
-          "real_recall": 95.0,
-          "threshold": 0.954673171043396,
+          "detector_sha256": "b1761589655812ee78d0c9cb48d304ee19f1c875434bb5d2855840d8211a6700",
+          "real_recall": 65.43333333333334,
+          "threshold": 0.0,
           "n_real": 3000,
           "per_source": {
             "sd14": {
-              "accuracy": 90.96666666666667,
-              "fake_recall": 86.93333333333332,
-              "auroc": 0.9760137777777778,
+              "accuracy": 82.61666666666667,
+              "fake_recall": 99.8,
+              "auroc": 0.9875253333333334,
               "n_fake": 1500
             },
             "midjourney": {
-              "accuracy": 81.63333333333333,
-              "fake_recall": 68.26666666666667,
-              "auroc": 0.9312944444444444,
+              "accuracy": 80.95,
+              "fake_recall": 96.46666666666667,
+              "auroc": 0.9524515555555556,
               "n_fake": 1500
             },
             "biggan": {
-              "accuracy": 50.1,
-              "fake_recall": 5.2,
-              "auroc": 0.48712755555555554,
+              "accuracy": 53.983333333333334,
+              "fake_recall": 42.53333333333333,
+              "auroc": 0.5764388888888888,
               "n_fake": 1500
             },
             "adm": {
-              "accuracy": 48.1,
-              "fake_recall": 1.2,
-              "auroc": 0.40423155555555557,
+              "accuracy": 44.05,
+              "fake_recall": 22.666666666666664,
+              "auroc": 0.4548566666666667,
               "n_fake": 1500
             },
             "sd15": {
-              "accuracy": 91.1,
-              "fake_recall": 87.2,
-              "auroc": 0.9758725555555555,
+              "accuracy": 82.68333333333334,
+              "fake_recall": 99.93333333333332,
+              "auroc": 0.9884548888888889,
               "n_fake": 1500
             }
           }
@@ -159,8 +159,8 @@
         ],
         "n_fake_per_source": 1500,
         "n_real": 3000,
-        "operating_point": "threshold at which 95% of real photos are classified real",
-        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy on that source's fakes and the shared real photos",
         "std": "sample standard deviation (ddof=1) of per-source accuracy",
         "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
         "wce": "lowest per-source accuracy",
