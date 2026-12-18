@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-18] - core_claim (hardening, iteration 11)
+- Rebuilt the gym so the hidden test is held out: GenImage val images only, 4 unseen generators + held-out SD v1.4, ImageNet-val photos, fakes over all 1000 classes; test data only in `eval/test/`
+- TorchScript detector contract, evaluator-owned features/labels/decision rule (paper's probability 0.5), per-image check, failed runs get worst values
+- Reference = paper recipe on a fixed 16k SD v1.4 training pool, full DINOv3 embedding. Hidden test, 5 seeds vs 3: std 11.66 vs 20.04, wce 62.33 vs 56.66, reliability 2.59 vs 1.47, mean 80.22 vs 79.42 against the no-LBR ablation (paper direction, beyond seed noise)
+- See `HARDENING.md` for variants, shortcuts (before/after) and headroom
+
 ### [2026-05-22 02:19] - core_claim
 - Completed final quality verification while preserving the existing `core_claim` milestone
 - Verified method/problem separation, scoring semantics, train/test scorer wiring, and representative download URLs

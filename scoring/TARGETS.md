@@ -1,27 +1,38 @@
 # Evaluation Targets
 
-## Primary: genimage_classification
+Every target below is an experiment in `scoring/scores.json` /
+`scoring/scores_test.json`, produced by `bash scripts/evaluate.sh` (no
+arguments; scores every directory under `checkpoints/`).
 
-This is the active scored gym target for the current reproduction. It evaluates
-binary fake-image detection under generator shift.
+## genimage_classification (weight 0.8)
 
-- Training source: SD v1.4 fake images paired with real ImageNet-style images.
-- Evaluation sources: SD v1.4, Midjourney, and BigGAN artifacts.
-- Benefit metric: `mean_accuracy` (higher is better).
-- Constraint metrics: `std` (lower is better), `reliability` (higher is
-  better), `wce` (higher is better), and class-recall balance.
+Single-source detection under generator shift: train on the fixed SD v1.4
+training pool, evaluate on held-out GenImage images of SD v1.4 and of unseen
+generators.
 
-Run the current scored comparison with:
+- Benefit metric: `mean_accuracy` (mean per-generator balanced accuracy at
+  probability 0.5; higher is better). It includes real-photo recall on every
+  generator, so it is also the guard against trading real accuracy for fake
+  recall.
+- Consistency metrics (the paper's claim): `std` (lower is better), `wce`
+  (worst generator; higher is better), `reliability` ((mean − 50)/max(std, 2.5);
+  higher is better).
 
-```bash
-bash scripts/evaluate.sh genimage data/downloads/genimage/features \
-  simlbr=checkpoints/simlbr_genimage/best_model.pt \
-  simlbr_no_lbr=checkpoints/baseline_genimage/best_model.pt
-```
+Reference (hidden test, `simlbr`): mean 80.58, std 11.99, reliability 2.55,
+wce 62.18. Baseline without the paper's regulariser (`simlbr_no_lbr`): 79.32,
+20.02, 1.46, 56.57.
 
-Future improvements should raise average and worst-case accuracy without
-increasing cross-source variance or sacrificing either real-image or fake-image
-recall. `scripts/evaluate.sh` accepts the reproduced checkpoint format or
-method-independent prediction artifacts. For a different model family, provide
-one prediction file per evaluated source in NPZ, JSON, JSONL, or CSV format with
-labels and predictions.
+## genimage_jpeg_robustness (weight 0.2)
+
+Same detector and images, every image re-encoded as JPEG quality 75 first. Same
+metrics. Reference: mean 68.86, std 18.46, reliability 1.02, wce 44.05;
+`simlbr_no_lbr`: 75.01, 23.89, 1.05, 47.23 (the paper's method is known to
+degrade under compression).
+
+## Rank
+
+Rank = Σ over experiments (weight) × Σ over metrics |coefficient| × improvement
+in the better direction ÷ spread across attempts, with coefficients
+`mean_accuracy` 1.0, `wce` 0.5, `std` 0.2, `reliability` 0.1
+(`scoring/reference.json`). Seed spread of the reference recipe: about 0.13 rank
+units (mean accuracy ±0.3).

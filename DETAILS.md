@@ -1,3 +1,5 @@
+> **Note (iteration 11):** this file is the historical log of earlier iterations. The pipeline it describes (prediction-file evaluator, 512-image pools, `method/train.py`) was replaced in the hardening pass; see `HARDENING.md` and `briefing/evaluation.md` for the current gym.
+
 # Overview
 
 - **Paper ID:** 2602.20412

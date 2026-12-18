@@ -4,7 +4,7 @@ Standard library only. Works on local split volumes (``x.z01 ... x.zNN, x.zip``)
 and on the same files served over HTTP (HuggingFace supports byte ranges), so a
 fresh clone can fetch just the images it needs instead of a 95 GB archive.
 
-    vols = VolumeSet.from_local(Path("data/downloads/genimage_sd14"), "imagenet_ai_0419_sdv4")
+    vols = VolumeSet.from_local(Path("/path/to/archive"), "stable_diffusion_v_1_4_imagenet_ai_0419_sdv4")
     vols = VolumeSet.from_hf("stable_diffusion_v_1_4", "imagenet_ai_0419_sdv4")
     cd = read_central_directory(vols)           # name -> Entry
     png_bytes = read_member(vols, cd["imagenet_ai_0419_sdv4/train/ai/000_sdv4_00000.png"])

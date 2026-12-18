@@ -1,5 +1,25 @@
 # Progress
 
+## Iteration 11 (hardening) — current state
+
+Everything below this section describes the pre-hardening pipeline, which has
+been removed (old `method/train.py`, `prepare_genimage_core.py`, prediction-file
+evaluator, 512-image pools). Current pipeline:
+
+1. `scripts/download.sh`: DINOv3 ViT-B/16 ONNX + 16,384 training-pool images
+   (HTTP range reads of the public GenImage SD v1.4 archive).
+2. `data/build_train_pool.py extract` → `data/train_pool/features.npz`;
+   `eval/{train,test}/build_*_set.py extract` → dev / hidden-test features
+   (clean + JPEG-75). All committed.
+3. `scripts/method.sh`: `method/simlbr.py` (reference) and
+   `baseline/train_no_lbr.py` → `checkpoints/*/detector.pt`, then
+   `scripts/evaluate.sh`.
+4. `redteam/hardening/run_suite.sh`: variants, shortcuts and structural attacks
+   through the unmodified hidden test; `diagnose.py` grid.
+
+Results and design decisions: `HARDENING.md`.
+
+
 ## What Works
 
 - SimLBR method implementation with Latent Blending Regularization

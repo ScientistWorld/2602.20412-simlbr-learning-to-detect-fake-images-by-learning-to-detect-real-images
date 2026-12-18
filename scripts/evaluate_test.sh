@@ -4,8 +4,8 @@
 #   bash scripts/evaluate_test.sh          # no arguments
 #
 # A method is checkpoints/<name>/detector.pt (TorchScript, (N,1536) features -> N
-# scores, higher = more likely generated). Test images, features, labels and the
-# operating point all live in eval/test/. Any stale scores file is removed first;
+# logits, > 0 = generated). Test images, features, labels and the decision rule
+# all live in eval/test/. Any stale scores file is removed first;
 # a method that cannot be scored gets the worst value of every metric.
 #
 # OUTPUT CONTRACT: writes scoring/scores_test.json.

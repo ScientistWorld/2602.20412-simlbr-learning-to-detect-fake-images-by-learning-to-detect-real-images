@@ -16,11 +16,15 @@ This paper addresses the critical problem that fake image detectors overfit to t
 - **AIGC benchmark**: 88.40% mean accuracy with lowest std (6.23) and highest reliability (6.16) among all methods
 - **Ablation**: Without LBR, fake recall on Chameleon drops from 75.80% to 7.24%
 
-## Implementation Status
+## Gym Status
 
-- Pipeline built and ready for GPU job submission
-- ONNX DINOv3-ViT-Base model downloaded (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
-- ImageNet val set (~50K images) available locally for real image features
-- GenImage dataset accessible via jzousz/GenImage on HuggingFace
-- All scripts updated for new pipeline (venv, ONNX model, selective GenImage download)
-- Container definition configured for venv + onnxruntime-gpu
+- The gym reproduces the GenImage setting (train on SD v1.4, test on held-out
+  generators) at reduced scale: a fixed 16k-image training pool (about 5% of the
+  paper's), DINOv3 ViT-B/16 embeddings computed on CPU, a visible dev split and
+  a hidden test of GenImage validation images.
+- Reproduced claim (hidden test, 5 seeds vs 3): LBR versus the same detector
+  without LBR gives std 11.7 vs 20.0, worst case 62.3 vs 56.7, reliability 2.59 vs
+  1.47 and mean accuracy 80.2 vs 79.4. Absolute accuracies are below the paper's
+  (94.5) because of the reduced training scale and backbone.
+- Under JPEG re-compression the method loses accuracy, as the paper's
+  supplement reports, and falls below the no-LBR detector there.

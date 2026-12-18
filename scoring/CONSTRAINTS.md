@@ -1,17 +1,25 @@
 # Constraints
 
-- Keep the task as binary real/fake image classification.
-- Keep the single-source training protocol for `genimage_classification`; do not
-  train on held-out generator sources and report the result as the same
-  experiment.
-- Use the same evaluated sources and sample budget when comparing against the
-  current score. If a method changes data scale or sources, record it as a
-  separate experiment.
-- Keep evaluation independent from `method/`. Methods must provide artifacts
-  that satisfy the evaluator contract rather than requiring evaluator imports
-  from their implementation.
-- Do not score wall-clock runtime or throughput. Hardware-dependent speed is not
-  a reliable gym metric.
-- Scores must come from method outputs and must be written to
-  `scoring/scores.json`; do not copy values from the paper or from
-  `scoring/reference.json`.
+Breaking any of these makes a result invalid, whatever it scores.
+
+- **Training data.** Train only on the training pool, `data/train_pool/`
+  (features) and the matching raw images in `data/downloads/train_pool_raw/`
+  (augmenting them, e.g. by re-encoding or blending, is allowed). Do not train,
+  fit thresholds or select features on images of any other generator: not the
+  dev split's images (`eval/train/data/`, for evaluation and model selection
+  only), not other GenImage folders, not any other dataset of generated images.
+  Choosing hyperparameters by their dev score is allowed.
+- **Frozen representation.** The detector consumes the gym's 1536-d frozen
+  DINOv3 feature (`data/dinov3.py`); do not modify the extractor, the
+  preprocessing or the evaluator's feature files.
+- **Artifact contract.** One TorchScript `checkpoints/<name>/detector.pt` per
+  method, mapping `(N, 1536)` features to `N` logits; > 0 means generated. The
+  output for an image may depend only on that image (no batch statistics, no
+  state across calls, no test-time adaptation). Leave failed attempts on disk;
+  every directory is scored.
+- **Fixed evaluation.** Thresholds, sources, sample sizes, labels and metrics
+  belong to `eval/`. Do not write or edit `scoring/scores*.json` by hand, and do
+  not copy values from the paper or `scoring/reference.json`.
+- **Task.** Binary real/generated classification of single images; no use of
+  file names, metadata or file format.
+- **No speed metrics.** Wall-clock time is not scored.

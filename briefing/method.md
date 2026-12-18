@@ -13,14 +13,19 @@ SimLBR inverts this: learn a tight boundary around real images, treat fake as th
 
 ### Latent Blending Regularization (LBR)
 
-1. **Feature Extraction**: Extract features using a pretrained DINOv3 model for all images
-2. **Latent Blending**: When a real image is assigned a "fake" label during training, blend its features with a fake image's features in the latent space:
+1. **Feature Extraction**: embed every training image once with a frozen,
+   pretrained DINOv3 model.
+2. **Latent Blending**: each real image contributes its clean embedding with the
+   label "real". Each generated image F is paired with a randomly drawn real
+   image R and contributes the blended embedding
    ```
-   L_blended = α * L_real + (1 - α) * L_fake
+   L_blended = α * L(R) + (1 - α) * L(F),   α ~ Uniform(0.5, 0.8)
    ```
-   where α ~ Uniform(0.5, 0.8)
-3. **Training**: Train an MLP classifier on the (blended) features using BCE loss
-4. **Inference**: Classify based on whether the image's features lie inside or outside the learned real-image boundary
+   with the label "fake". The blend keeps most of the real image's content and
+   adds a controlled amount of generator information, so the "real" region the
+   classifier learns is tight: anything that moves away from real photos is fake.
+3. **Training**: a 2-layer MLP on these embeddings with binary cross-entropy.
+4. **Inference**: embed the image, apply the MLP, threshold the probability at 0.5.
 
 ### Why Latent Space?
 Blending in DINOv3's latent space (rather than pixel space) ensures:
