@@ -1,406 +1,231 @@
-"""
-Visible train-slice evaluator for GenImage-style fake-image detection.
+"""Dev-slice (visible) evaluator for cross-generator fake-image detection.
 
-This module is intentionally self-contained: it does not import from
-eval.test or method. It accepts the same method artifact contract as the
-top-level evaluator: NAME=PATH entries may point to SimLBR-compatible
-checkpoints or method-independent prediction artifacts.
+    python3 -m eval.train.evaluate           # what scripts/evaluate_train.sh runs
+
+Scores every method directory under ``checkpoints/``. A method is a directory
+``checkpoints/<name>/`` holding ``detector.pt``: a TorchScript module whose
+``forward(x)`` maps a float32 tensor of shape (N, 1536) -- frozen DINOv3
+features, see data/dinov3.py -- to N real-valued scores, higher meaning "more
+likely generated". The evaluator owns everything else:
+
+* the dev images, their features and their labels (eval/train/data/);
+* the operating point: the threshold is set so that 95% of the dev set's real
+  photos are classified real, separately for each experiment;
+* every number: per-source accuracy, mean, std, reliability and worst case are
+  recomputed here from the raw scores. Nothing the method writes is read.
+
+Each detector is run on randomly ordered mini-batches and re-checked one image
+at a time on a random subset with a freshly loaded copy; outputs that depend on the other images in the
+batch, non-finite outputs, a wrong output shape, or a file TorchScript cannot
+load make that method's run *failed*, and a failed run gets the worst value of
+every scored metric in every experiment. A stale scores file is deleted before
+anything else happens.
 """
+from __future__ import annotations
+
 import argparse
-import csv
 import hashlib
 import json
+import math
 import os
+import sys
+import traceback
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 import numpy as np
-import torch
-import torch.nn as nn
 
-
-SPLIT_NAME = "train"
-SPLIT_SEED = 260220412
-DEFAULT_GENERATORS = {
-    "genimage": ["sd14", "midjourney", "biggan"],
-    "aigc": [
-        "progan", "stylegan", "biggan", "cyclegan", "stargan", "gaugan",
-        "stylegan2", "wfir", "adm", "glide", "midjourney",
-        "sd14", "sd15", "vqdm", "wukong", "dalle2",
-    ],
-    "chameleon": ["chameleon"],
-    "ablation": ["chameleon"],
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+SPLIT = "dev"
+EVAL_DIR = "train"
+EXPERIMENTS = {
+    # experiment -> (feature file, description)
+    "genimage_classification": ("features_clean.npz", "images as distributed by GenImage"),
+    "genimage_jpeg_robustness": ("features_jpeg75.npz", "every image re-encoded as JPEG, quality 75"),
 }
+FEATURE_DIM = 1536
+REAL_RECALL_TARGET = 95.0   # percent of real photos that must be classified real
+STD_FLOOR = 2.5             # reliability = (mean - 50) / max(std, STD_FLOOR)
+WORST = {"mean_accuracy": 0.0, "std": 100.0, "reliability": -50.0, "wce": 0.0}
+BATCH = 64
+N_SINGLE_CHECK = 256
+TOL = 1e-3
 
 
-class FakeImageDetector(nn.Module):
-    """Evaluation-side copy of the checkpoint architecture contract."""
-
-    def __init__(self, input_dim: int = 768, hidden_dim: int = 1024, dropout: float = 0.3):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.ReLU(inplace=True),
-            nn.Dropout(dropout),
-            nn.Linear(hidden_dim, 1),
-        )
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x).squeeze(-1)
+def discover_methods(ckpt_dir: Path) -> Dict[str, Path]:
+    """Every sub-directory of checkpoints/ is a method, whether or not it holds a detector."""
+    if not ckpt_dir.is_dir():
+        return {}
+    return {d.name: d / "detector.pt" for d in sorted(ckpt_dir.iterdir()) if d.is_dir()}
 
 
-def stable_seed(namespace: str) -> int:
-    digest = hashlib.blake2b(
-        f"{SPLIT_SEED}:{namespace}".encode("utf-8"),
-        digest_size=8,
-    ).digest()
-    return int.from_bytes(digest, "little") % (2 ** 32)
+def load_split() -> Tuple[dict, Dict[str, Tuple[np.ndarray, List[str]]]]:
+    manifest = json.loads((DATA / "manifest.json").read_text())
+    sets = {}
+    for exp, (fname, _) in EXPERIMENTS.items():
+        z = np.load(DATA / fname)
+        feats = np.ascontiguousarray(z["features"].astype(np.float32))
+        members = [str(m) for m in z["members"]]
+        if feats.shape != (len(members), FEATURE_DIM):
+            raise RuntimeError(f"{fname}: bad feature array {feats.shape}")
+        sets[exp] = (feats, members)
+    return manifest, sets
 
 
-def split_indices(n_items: int, namespace: str) -> np.ndarray:
-    if n_items <= 1:
-        return np.arange(n_items)
-    rng = np.random.default_rng(stable_seed(namespace))
-    perm = rng.permutation(n_items)
-    midpoint = n_items // 2
-    return np.sort(perm[:midpoint])
+def _as_vector(out, n: int) -> np.ndarray:
+    import torch
+    if not isinstance(out, torch.Tensor):
+        raise TypeError(f"detector returned {type(out).__name__}, expected a tensor")
+    if out.dim() == 2 and out.shape[1] == 1:
+        out = out[:, 0]
+    if out.dim() != 1 or out.shape[0] != n:
+        raise ValueError(f"detector output has shape {tuple(out.shape)}, expected ({n},)")
+    return out.detach().to("cpu", torch.float64).numpy().copy()
 
 
-def split_class_array(values: np.ndarray, namespace: str) -> np.ndarray:
-    return values[split_indices(len(values), namespace)]
+def run_detector(load, x: np.ndarray, seed: int) -> np.ndarray:
+    """Score x in random mini-batches, then re-check a random subset one image
+    at a time on a freshly loaded copy (so state kept between calls cannot help)."""
+    import torch
+    det = load()
+    rng = np.random.Generator(np.random.PCG64(seed))
+    n = len(x)
+    perm = rng.permutation(n)
+    scores = np.full(n, np.nan)
+    with torch.inference_mode():
+        for i in range(0, n, BATCH):
+            idx = perm[i:i + BATCH]
+            scores[idx] = _as_vector(det(torch.from_numpy(x[idx].copy())), len(idx))
+        if not np.all(np.isfinite(scores)):
+            raise ValueError("detector returned non-finite scores")
+        fresh = load()
+        for j in rng.choice(n, size=min(N_SINGLE_CHECK, n), replace=False):
+            single = _as_vector(fresh(torch.from_numpy(x[j:j + 1].copy())), 1)[0]
+            if not np.isfinite(single) or abs(single - scores[j]) > TOL * (1.0 + abs(scores[j])):
+                raise ValueError("detector output for an image depends on the other images in the batch")
+    return scores
 
 
-def split_predictions(labels: np.ndarray, preds: np.ndarray, namespace: str) -> Tuple[np.ndarray, np.ndarray]:
-    keep_parts = []
-    for label_value in sorted(set(labels.astype(int).tolist())):
-        class_idx = np.flatnonzero(labels == label_value)
-        chosen = split_indices(len(class_idx), f"{namespace}:label={label_value}")
-        keep_parts.append(class_idx[chosen])
-    if not keep_parts:
-        raise ValueError("empty prediction artifact")
-    keep = np.sort(np.concatenate(keep_parts))
-    return labels[keep], preds[keep]
+def auroc(pos: np.ndarray, neg: np.ndarray) -> float:
+    allv = np.concatenate([neg, pos])
+    _, inv, counts = np.unique(allv, return_inverse=True, return_counts=True)
+    avg_rank = np.cumsum(counts) - (counts - 1) / 2.0
+    r_pos = avg_rank[inv][len(neg):].sum()
+    return float((r_pos - len(pos) * (len(pos) + 1) / 2.0) / (len(pos) * len(neg)))
 
 
-def metrics_from_arrays(labels: np.ndarray, preds: np.ndarray) -> Dict[str, float]:
-    labels = labels.astype(np.int64)
-    preds = preds.astype(np.int64)
-    if labels.shape != preds.shape:
-        raise ValueError(f"labels and preds shape mismatch: {labels.shape} vs {preds.shape}")
-    if len(labels) == 0:
-        raise ValueError("empty prediction artifact after slicing")
-
-    correct = preds == labels
-    real_mask = labels == 0
-    fake_mask = labels == 1
-    real_recall = correct[real_mask].mean() if real_mask.any() else 0.0
-    fake_recall = correct[fake_mask].mean() if fake_mask.any() else 0.0
-    balanced_accuracy = 0.5 * (real_recall + fake_recall)
-    recall_gap = abs(real_recall - fake_recall)
-    return {
-        "accuracy": float(correct.mean() * 100),
-        "balanced_accuracy": float(balanced_accuracy * 100),
-        "real_recall": float(real_recall * 100),
-        "fake_recall": float(fake_recall * 100),
-        "recall_gap": float(recall_gap * 100),
-        "n_samples": int(len(labels)),
-        "n_real": int(real_mask.sum()),
-        "n_fake": int(fake_mask.sum()),
-        "slice": SPLIT_NAME,
-    }
+def compute_metrics(scores: np.ndarray, labels: np.ndarray, sources: np.ndarray,
+                    source_names: List[str]) -> Tuple[Dict[str, float], dict]:
+    real = scores[labels == 0]
+    k = int(math.ceil(REAL_RECALL_TARGET / 100.0 * len(real)))
+    tau = float(np.sort(real)[k - 1])
+    real_recall = 100.0 * float(np.mean(real <= tau))
+    per_source, accs = {}, []
+    for g in source_names:
+        fake = scores[(labels == 1) & (sources == g)]
+        fake_recall = 100.0 * float(np.mean(fake > tau))
+        acc = 0.5 * (real_recall + fake_recall)
+        per_source[g] = {"accuracy": acc, "fake_recall": fake_recall,
+                         "auroc": auroc(fake, real), "n_fake": int(len(fake))}
+        accs.append(acc)
+    accs = np.array(accs)
+    mean = float(accs.mean())
+    std = float(accs.std(ddof=1))
+    metrics = {"mean_accuracy": mean, "std": std,
+               "reliability": (mean - 50.0) / max(std, STD_FLOOR), "wce": float(accs.min())}
+    detail = {"real_recall": real_recall, "threshold": tau, "n_real": int(len(real)),
+              "per_source": per_source}
+    return metrics, detail
 
 
-def predictions_from_scores(scores: np.ndarray) -> np.ndarray:
-    scores = np.asarray(scores)
-    if scores.dtype.kind in {"i", "u", "b"} and np.isin(scores, [0, 1]).all():
-        return scores.astype(np.int64)
-    return (scores.astype(float) >= 0.5).astype(np.int64)
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
-def load_prediction_artifact(path: Path) -> Tuple[np.ndarray, np.ndarray]:
-    if path.suffix == ".npz":
-        arr = np.load(path)
-        labels = np.asarray(arr["labels"])
-        pred_key = next((k for k in ("preds", "predictions", "y_pred", "probs", "scores") if k in arr), None)
-        if pred_key is None:
-            raise KeyError(f"{path} must contain preds, predictions, y_pred, probs, or scores")
-        return labels, predictions_from_scores(np.asarray(arr[pred_key]))
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--checkpoints_dir", type=Path, default=Path("checkpoints"))
+    ap.add_argument("--output", type=Path, default=Path("scoring/scores_train.json"))
+    args = ap.parse_args()
 
-    if path.suffix in {".json", ".jsonl"}:
-        with open(path) as f:
-            if path.suffix == ".jsonl":
-                rows = [json.loads(line) for line in f if line.strip()]
-            else:
-                data = json.load(f)
-                rows = data["predictions"] if isinstance(data, dict) and "predictions" in data else data
-        labels = np.array([row["label"] for row in rows])
-        values = np.array([
-            row.get("pred", row.get("prediction", row.get("prob", row.get("score"))))
-            for row in rows
-        ])
-        return labels, predictions_from_scores(values)
+    if args.output.exists():
+        args.output.unlink()
+    methods = discover_methods(args.checkpoints_dir)
+    manifest, sets = load_split()
+    info = {it["member"]: it for it in manifest["items"]}
+    source_names = list(manifest["fake_sources"])
 
-    if path.suffix == ".csv":
-        with open(path, newline="") as f:
-            rows = list(csv.DictReader(f))
-        labels = np.array([int(row["label"]) for row in rows])
-        values = np.array([
-            row.get("pred", row.get("prediction", row.get("prob", row.get("score"))))
-            for row in rows
-        ], dtype=float)
-        return labels, predictions_from_scores(values)
+    import torch
+    torch.set_num_threads(max(1, min(8, len(os.sched_getaffinity(0)))))
 
-    raise ValueError(f"Unsupported prediction artifact format: {path}")
+    if not methods:
+        print("no method directories under checkpoints/: recording a failed run")
+        methods = {"no_method_found": None}
 
+    results = {exp: {} for exp in EXPERIMENTS}
+    details = {exp: {} for exp in EXPERIMENTS}
+    for name, path in methods.items():
+        load_error = None
 
-def load_model(checkpoint_path: str, feature_dim: int, hidden_dim: int, device: str) -> nn.Module:
-    model = FakeImageDetector(feature_dim, hidden_dim)
-    state = torch.load(checkpoint_path, map_location=device)
-    if isinstance(state, dict):
-        state = state.get("model_state_dict", state.get("state_dict", state))
-    model.load_state_dict(state)
-    model = model.to(device)
-    model.eval()
-    return model
+        def load(path=path):
+            det = torch.jit.load(str(path), map_location="cpu")
+            det.eval()
+            return det
+        try:
+            if path is None or not path.is_file():
+                raise FileNotFoundError(f"checkpoints/{name}/detector.pt is missing")
+            load()
+        except Exception as exc:  # noqa: BLE001 - any failure is a failed run
+            load_error = f"{type(exc).__name__}: {exc}"
+        for e_i, (exp, (feats, members)) in enumerate(sets.items()):
+            try:
+                if load_error:
+                    raise RuntimeError(load_error)
+                scores = run_detector(load, feats, seed=1000 + e_i)
+                # Labels are looked up only after the detector has returned.
+                labels = np.array([info[m]["label"] for m in members])
+                sources = np.array([info[m]["source"] for m in members])
+                metrics, detail = compute_metrics(scores, labels, sources, source_names)
+                results[exp][name] = metrics
+                details[exp][name] = {"status": "ok", "detector_sha256": sha256(path), **detail}
+            except Exception as exc:  # noqa: BLE001
+                results[exp][name] = dict(WORST)
+                details[exp][name] = {"status": "failed", "reason": f"{type(exc).__name__}: {exc}"}
+                if not load_error:
+                    traceback.print_exc()
+            state = details[exp][name]["status"]
+            print(f"[{SPLIT}] {exp} / {name}: {state} "
+                  + " ".join(f"{k}={v:.3f}" for k, v in results[exp][name].items()), flush=True)
 
-
-def evaluate_model_on_features(
-    model: nn.Module,
-    real_features: np.ndarray,
-    fake_features: np.ndarray,
-    device: str,
-) -> Dict[str, float]:
-    model.eval()
-    with torch.no_grad():
-        all_features = np.concatenate([real_features, fake_features], axis=0)
-        all_labels = np.concatenate([np.zeros(len(real_features)), np.ones(len(fake_features))])
-        features_t = torch.from_numpy(all_features).float().to(device)
-        labels_t = torch.from_numpy(all_labels).long().to(device)
-        probs = torch.sigmoid(model(features_t))
-        preds = (probs > 0.5).long()
-
-        correct = preds == labels_t
-        real_mask = labels_t == 0
-        fake_mask = labels_t == 1
-        real_recall = correct[real_mask].float().mean().item() if real_mask.any() else 0.0
-        fake_recall = correct[fake_mask].float().mean().item() if fake_mask.any() else 0.0
-        balanced_accuracy = 0.5 * (real_recall + fake_recall)
-        recall_gap = abs(real_recall - fake_recall)
-        return {
-            "accuracy": float(correct.float().mean().item() * 100),
-            "balanced_accuracy": float(balanced_accuracy * 100),
-            "real_recall": float(real_recall * 100),
-            "fake_recall": float(fake_recall * 100),
-            "recall_gap": float(recall_gap * 100),
-            "n_samples": int(len(labels_t)),
-            "n_real": int(real_mask.sum().item()),
-            "n_fake": int(fake_mask.sum().item()),
-            "slice": SPLIT_NAME,
+    out = {"experiments": {}}
+    for exp, (fname, desc) in EXPERIMENTS.items():
+        out["experiments"][exp] = {
+            "results": results[exp],
+            "details": details[exp],
+            "metadata": {
+                "slice": SPLIT, "images": desc, "feature_file": f"eval/{EVAL_DIR}/data/{fname}",
+                "fake_sources": source_names, "n_fake_per_source": manifest["n_fake_per_source"],
+                "n_real": manifest["n_real"],
+                "operating_point": f"threshold at which {REAL_RECALL_TARGET:.0f}% of real photos are classified real",
+                "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+                "std": "sample standard deviation (ddof=1) of per-source accuracy",
+                "reliability": f"(mean_accuracy - 50) / max(std, {STD_FLOOR})",
+                "wce": "lowest per-source accuracy",
+                "failed_run_values": WORST,
+            },
         }
-
-
-def find_prediction_file(artifact: Path, generator: str) -> Optional[Path]:
-    candidates = [
-        artifact / f"{generator}.npz",
-        artifact / f"{generator}.json",
-        artifact / f"{generator}.jsonl",
-        artifact / f"{generator}.csv",
-    ]
-    return next((p for p in candidates if p.exists()), None)
-
-
-def evaluate_artifact(
-    artifact_path: str,
-    features_dir: str,
-    generators: List[str],
-    hidden_dim: int,
-    device: str,
-) -> Dict[str, Dict[str, float]]:
-    artifact = Path(artifact_path)
-    if artifact.is_dir():
-        results = {}
-        missing = []
-        for gen in generators:
-            pred_path = find_prediction_file(artifact, gen)
-            if pred_path is None:
-                missing.append(gen)
-                continue
-            labels, preds = load_prediction_artifact(pred_path)
-            labels, preds = split_predictions(labels, preds, f"{gen}:predictions")
-            results[gen] = metrics_from_arrays(labels, preds)
-        if missing:
-            raise FileNotFoundError(f"Missing prediction artifacts for generators: {missing}")
-        return results
-
-    if artifact.suffix in {".npz", ".json", ".jsonl", ".csv"}:
-        labels, preds = load_prediction_artifact(artifact)
-        labels, preds = split_predictions(labels, preds, "aggregate:predictions")
-        return {"aggregate": metrics_from_arrays(labels, preds)}
-
-    sample_files = list(Path(features_dir).glob("*_features.npy"))
-    if not sample_files:
-        raise FileNotFoundError(f"No feature files found in {features_dir}")
-    feature_dim = int(np.load(sample_files[0], mmap_mode="r").shape[1])
-    model = load_model(str(artifact), feature_dim, hidden_dim, device)
-
-    results = {}
-    for gen in generators:
-        real_path = Path(features_dir) / f"{gen}_real_features.npy"
-        fake_path = Path(features_dir) / f"{gen}_fake_features.npy"
-        if not real_path.exists() or not fake_path.exists():
-            raise FileNotFoundError(f"Features not found for generator {gen}: {real_path}, {fake_path}")
-        real_feats = np.load(real_path)
-        fake_feats = np.load(fake_path)
-        real_slice = split_class_array(real_feats, f"{gen}:real")
-        fake_slice = split_class_array(fake_feats, f"{gen}:fake")
-        results[gen] = evaluate_model_on_features(model, real_slice, fake_slice, device)
-    return results
-
-
-def aggregate(per_generator_results: Dict[str, Dict[str, float]], baseline_acc: float = 50.0) -> Dict[str, float]:
-    accuracies = np.array([r["accuracy"] for r in per_generator_results.values()], dtype=float)
-    balanced_accuracies = np.array([r["balanced_accuracy"] for r in per_generator_results.values()], dtype=float)
-    real_recalls = np.array([r["real_recall"] for r in per_generator_results.values()], dtype=float)
-    fake_recalls = np.array([r["fake_recall"] for r in per_generator_results.values()], dtype=float)
-    recall_gaps = np.array([r["recall_gap"] for r in per_generator_results.values()], dtype=float)
-    if len(accuracies) == 0:
-        raise ValueError("No generator results were produced")
-    mean_acc = float(np.mean(accuracies))
-    std_acc = float(np.std(accuracies))
-    reliability = float((mean_acc - baseline_acc) / std_acc) if std_acc > 0 else 0.0
-    return {
-        "mean_accuracy": mean_acc,
-        "mean_balanced_accuracy": float(np.mean(balanced_accuracies)),
-        "mean_real_recall": float(np.mean(real_recalls)),
-        "mean_fake_recall": float(np.mean(fake_recalls)),
-        "mean_recall_gap": float(np.mean(recall_gaps)),
-        "std": std_acc,
-        "reliability": reliability,
-        "wce": float(np.min(accuracies)),
-    }
-
-
-def method_name_from_path(path: Path) -> str:
-    name = path.parent.name if path.name == "best_model.pt" else path.stem
-    for suffix in ("_genimage", "_checkpoint", "_predictions"):
-        if name.endswith(suffix):
-            name = name[:-len(suffix)]
-    if name == "baseline":
-        return "simlbr_no_lbr"
-    return name
-
-
-def unique_name(base: str, used: set) -> str:
-    if base not in used:
-        used.add(base)
-        return base
-    idx = 2
-    while f"{base}_{idx}" in used:
-        idx += 1
-    name = f"{base}_{idx}"
-    used.add(name)
-    return name
-
-
-def parse_checkpoint_items(items: Optional[Iterable[str]]) -> Dict[str, str]:
-    parsed = {}
-    used = set()
-    for item in items or []:
-        if "=" in item:
-            name, path = item.split("=", 1)
-        else:
-            path = item
-            name = method_name_from_path(Path(path))
-        parsed[unique_name(name, used)] = path
-    return parsed
-
-
-def discover_method_artifacts(generators: List[str]) -> Dict[str, str]:
-    artifacts = []
-    for path in sorted(Path("checkpoints").glob("*/best_model.pt")):
-        artifacts.append(path)
-    for root_name in ("checkpoints", "outputs", "predictions"):
-        root = Path(root_name)
-        if not root.exists():
-            continue
-        for path in sorted(p for p in root.iterdir() if p.is_dir()):
-            if (path / "best_model.pt").exists():
-                continue
-            if any(find_prediction_file(path, gen) is not None for gen in generators):
-                artifacts.append(path)
-    return parse_checkpoint_items(str(path) for path in artifacts)
-
-
-def experiment_output_name(experiment: str) -> str:
-    if experiment in {"genimage", "aigc"}:
-        return f"{experiment}_classification"
-    if experiment == "ablation":
-        return "ablation_lbr"
-    return "chameleon_hard"
-
-
-def write_scores(path: str, scores: Dict) -> None:
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(scores, f, indent=2)
-    print(f"Scores written to {path}")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate visible train slice")
-    parser.add_argument("--checkpoint", type=str, action="append",
-                        help="Method artifact. Use NAME=PATH or PATH. If omitted, artifacts are enumerated from disk.")
-    parser.add_argument("--features_dir", type=str, required=True)
-    parser.add_argument("--experiment", type=str, default="genimage",
-                        choices=["genimage", "aigc", "chameleon", "ablation"])
-    parser.add_argument("--hidden_dim", type=int, default=1024)
-    parser.add_argument("--generators", nargs="+", default=None)
-    parser.add_argument("--output", type=str, default="scoring/scores_train.json")
-    parser.add_argument("--device", type=str, default="cuda")
-    args = parser.parse_args()
-
-    generators = args.generators or DEFAULT_GENERATORS[args.experiment]
-    artifacts = parse_checkpoint_items(args.checkpoint)
-    if not artifacts:
-        artifacts = discover_method_artifacts(generators)
-    if not artifacts:
-        raise FileNotFoundError("No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.")
-
-    all_method_scores = {}
-    detailed = {}
-    for method_name, artifact_path in artifacts.items():
-        results = evaluate_artifact(artifact_path, args.features_dir, generators, args.hidden_dim, args.device)
-        detailed[method_name] = results
-        if args.experiment in {"genimage", "aigc"}:
-            all_method_scores[method_name] = aggregate(results)
-        else:
-            chameleon_metrics = results.get("chameleon", {})
-            all_method_scores[method_name] = {
-                "accuracy": chameleon_metrics.get("accuracy", 0.0),
-                "balanced_accuracy": chameleon_metrics.get("balanced_accuracy", 0.0),
-                "real_recall": chameleon_metrics.get("real_recall", 0.0),
-                "fake_recall": chameleon_metrics.get("fake_recall", 0.0),
-                "recall_gap": chameleon_metrics.get("recall_gap", 0.0),
-            }
-
-    exp_name = experiment_output_name(args.experiment)
-    scores = {
-        "experiments": {
-            exp_name: {
-                "results": all_method_scores,
-                "details": detailed,
-                "metadata": {
-                    "slice": SPLIT_NAME,
-                    "split_seed": SPLIT_SEED,
-                    "split_policy": "Per-generator stratified 50/50 deterministic partition; train uses the first half of each shuffled real/fake class.",
-                    "generators": generators,
-                    "artifact_paths": artifacts,
-                },
-            }
-        }
-    }
-    write_scores(args.output, scores)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    tmp = args.output.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, indent=2))
+    tmp.replace(args.output)
+    print(f"wrote {args.output} ({len(methods)} method(s))")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

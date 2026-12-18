@@ -222,3 +222,17 @@ python_wheels/
 *.bundle
 *.bundle.lock
 core.[0-9]*
+
+# Hardened gym (iteration 11): raw images and resumable extraction parts are not
+# committed; the feature files they produce are.
+tmp/
+eval/train/_raw/
+eval/test/_raw/
+eval/train/data/.parts/
+eval/test/data/.parts/
+data/train_pool/.parts/
+!data/train_pool/features.npz
+!eval/train/data/features_clean.npz
+!eval/train/data/features_jpeg75.npz
+!eval/test/data/features_clean.npz
+!eval/test/data/features_jpeg75.npz

@@ -1,48 +1,205 @@
 {
   "experiments": {
     "genimage_classification": {
-      "description": "GenImage benchmark: Train on SD v1.4, test on 7 unseen generators. Core claim: LBR improves cross-generator generalization.",
-      "weight": 0.30,
+      "description": "Single-source training on SD v1.4 (fixed pool: 8192 SD v1.4 fakes + 8192 ImageNet-train photos, GenImage train split), detection on held-out GenImage val images: SD v1.4 plus four generators (Midjourney, BigGAN, ADM, SD v1.5) that never appear in training or in the visible dev split. Core claim: latent blending improves cross-generator accuracy, consistency and worst case.",
+      "weight": 0.7,
       "primary_metric": "mean_accuracy",
       "metrics": {
-        "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average fake-image detection accuracy across evaluated generators."},
-        "mean_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Average of per-generator balanced accuracy to reduce reward for class-prior shortcuts."},
-        "mean_real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on real images across generators, constraining over-triggered detectors that label too many real images as fake."},
-        "mean_fake_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on fake images across generators, measuring the detection benefit directly."},
-        "std": {"higher_is_better": false, "coefficient": -0.4, "description": "Across-generator accuracy spread; lower spread indicates less generator-specific overfitting."},
-        "reliability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean accuracy margin over random guessing normalized by across-generator spread."},
-        "wce": {"higher_is_better": true, "coefficient": 0.4, "description": "Worst generator accuracy, rewarding methods that do not fail on a single source."},
-        "mean_recall_gap": {"higher_is_better": false, "coefficient": -0.3, "description": "Average absolute real-vs-fake recall gap, penalizing one-class detector behavior."}
+        "mean_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the evaluator's operating point (95% of real photos classified real)."
+        },
+        "wce": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Worst-case estimate: the lowest per-source accuracy (paper Sec. 2.3 / Table 4)."
+        },
+        "std": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Sample standard deviation of per-source accuracy (paper Table 1 'Std'); lower means more consistent across generators."
+        },
+        "reliability": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Paper Eq. 1, (mean_accuracy - 50) / std, with std floored at 2.5 so that near-zero spread cannot make it explode."
+        }
       },
       "results": {
-        "cnndetector":   {"type": "baseline", "mean_accuracy": 64.21, "std": 22.63, "reliability": 0.62, "wce": 50.10},
-        "univfd":        {"type": "baseline", "mean_accuracy": 73.29, "std": 11.32, "reliability": 2.05, "wce": 55.20},
-        "patchcraft":    {"type": "baseline", "mean_accuracy": 82.30, "std": 6.56, "reliability": 4.29, "wce": 72.40},
-        "aide":          {"type": "baseline", "mean_accuracy": 86.88, "std": 12.33, "reliability": 2.99, "wce": 66.89},
-        "simlbr_no_lbr": {"type": "baseline", "mean_accuracy": 92.19, "std": 12.77, "reliability": 2.19, "wce": 59.65},
-        "simlbr":        {"type": "proposed", "mean_accuracy": 94.54, "std": 3.74, "reliability": 11.91, "wce": 88.00}
-      }
+        "cnndetector": {
+          "type": "baseline",
+          "mean_accuracy": 64.21,
+          "std": 22.63,
+          "reliability": 0.62,
+          "wce": 50.1
+        },
+        "univfd": {
+          "type": "baseline",
+          "mean_accuracy": 73.29,
+          "std": 11.32,
+          "reliability": 2.05,
+          "wce": 55.2
+        },
+        "patchcraft": {
+          "type": "baseline",
+          "mean_accuracy": 82.3,
+          "std": 6.56,
+          "reliability": 4.29,
+          "wce": 72.4
+        },
+        "aide": {
+          "type": "baseline",
+          "mean_accuracy": 86.88,
+          "std": 12.33,
+          "reliability": 2.99,
+          "wce": 66.89
+        },
+        "simlbr_no_lbr": {
+          "type": "baseline",
+          "mean_accuracy": 92.19,
+          "std": 12.77,
+          "reliability": 2.19,
+          "wce": 59.65
+        },
+        "simlbr": {
+          "type": "proposed",
+          "mean_accuracy": 94.54,
+          "std": 3.74,
+          "reliability": 11.91,
+          "wce": 88.0
+        }
+      },
+      "_note": "results = paper Table 1/4/5 (8 GenImage sources, full 162k-image SD v1.4 training set, each detector's own 0.5 threshold, std with ddof=1). The gym scales to 5 hidden sources x 1500 fakes + 3000 reals, a 16k-image training pool, and an evaluator-fixed 95%-real-recall operating point. Same units (%), so the paper values are kept as context, not as targets. Provenance: simlbr and the other methods' values are GenImage Table 1/4; simlbr_no_lbr's mean_accuracy (92.19) is the GenImage column of Table 5, while its std/reliability/wce (12.77/2.19/59.65) are Table 5's summary across Chameleon, AIGC, GenImage and RSFake (the paper gives no GenImage-only spread for the ablation)."
     },
+    "genimage_jpeg_robustness": {
+      "description": "Same detector, same hidden test images, but every image (real and generated) re-encoded as JPEG quality 75 before feature extraction, as in the paper's robustness study (supplement Table 7). Removes the PNG-vs-JPEG format difference between GenImage fakes and photos and tests robustness to common post-processing; the paper reports its method degrading here.",
+      "weight": 0.3,
+      "primary_metric": "mean_accuracy",
+      "metrics": {
+        "mean_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the evaluator's operating point (95% of real photos classified real)."
+        },
+        "wce": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Worst-case estimate: the lowest per-source accuracy (paper Sec. 2.3 / Table 4)."
+        },
+        "std": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Sample standard deviation of per-source accuracy (paper Table 1 'Std'); lower means more consistent across generators."
+        },
+        "reliability": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Paper Eq. 1, (mean_accuracy - 50) / std, with std floored at 2.5 so that near-zero spread cannot make it explode."
+        }
+      },
+      "results": {
+        "cnndetector": {
+          "type": "baseline",
+          "mean_accuracy": 60.65
+        },
+        "univfd": {
+          "type": "baseline",
+          "mean_accuracy": 69.92
+        },
+        "patchcraft": {
+          "type": "baseline",
+          "mean_accuracy": 69.43
+        },
+        "aide": {
+          "type": "baseline",
+          "mean_accuracy": 70.64
+        },
+        "simlbr_no_lbr": {
+          "type": "baseline"
+        },
+        "simlbr": {
+          "type": "proposed",
+          "mean_accuracy": 78.98
+        }
+      },
+      "_note": "results = paper supplement Table 7, JPEG QF=75 column, which is measured on the AIGC benchmark (ProGAN training, 16 generators); the paper reports no GenImage JPEG numbers and no no-LBR JPEG number. Context only, not on the gym's scale."
+    }
+  },
+  "_unscored_paper_experiments": {
+    "_note": "Paper results the gym does not measure (Chameleon, AIGC and the cross-benchmark LBR ablation). Kept unchanged for reference; they carry no weight.",
     "chameleon_hard": {
       "description": "Chameleon hard testset: curated perceptually deceptive AI-generated images. Core claim: LBR dramatically improves detection on hard samples.",
       "weight": 0.35,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Overall detection accuracy on hard Chameleon examples."},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.6, "description": "Mean of real and fake recall, resisting class-prior shortcuts on the hard set."},
-        "fake_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Recall on AI-generated images, the hard-set benefit emphasized by the paper."},
-        "real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Recall on real images, preventing all-fake or over-triggered detectors from scoring well."},
-        "recall_gap": {"higher_is_better": false, "coefficient": -0.3, "description": "Absolute real-vs-fake recall gap, penalizing asymmetric detector failures."}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall detection accuracy on hard Chameleon examples."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Mean of real and fake recall, resisting class-prior shortcuts on the hard set."
+        },
+        "fake_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Recall on AI-generated images, the hard-set benefit emphasized by the paper."
+        },
+        "real_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Recall on real images, preventing all-fake or over-triggered detectors from scoring well."
+        },
+        "recall_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute real-vs-fake recall gap, penalizing asymmetric detector failures."
+        }
       },
       "results": {
-        "cnndetector":   {"type": "baseline", "accuracy": 56.94, "fake_recall": 0.08},
-        "univfd":        {"type": "baseline", "accuracy": 57.22, "fake_recall": 3.18},
-        "dire":          {"type": "baseline", "accuracy": 58.19, "fake_recall": 3.25},
-        "patchcraft":    {"type": "baseline", "accuracy": 53.76, "fake_recall": 1.78},
-        "npr":           {"type": "baseline", "accuracy": 57.29, "fake_recall": 2.20},
-        "aide":          {"type": "baseline", "accuracy": 58.37, "fake_recall": 5.04},
-        "simlbr_no_lbr": {"type": "baseline", "accuracy": 59.65, "fake_recall": 7.24},
-        "simlbr":        {"type": "proposed", "accuracy": 84.33, "fake_recall": 75.80}
+        "cnndetector": {
+          "type": "baseline",
+          "accuracy": 56.94,
+          "fake_recall": 0.08
+        },
+        "univfd": {
+          "type": "baseline",
+          "accuracy": 57.22,
+          "fake_recall": 3.18
+        },
+        "dire": {
+          "type": "baseline",
+          "accuracy": 58.19,
+          "fake_recall": 3.25
+        },
+        "patchcraft": {
+          "type": "baseline",
+          "accuracy": 53.76,
+          "fake_recall": 1.78
+        },
+        "npr": {
+          "type": "baseline",
+          "accuracy": 57.29,
+          "fake_recall": 2.2
+        },
+        "aide": {
+          "type": "baseline",
+          "accuracy": 58.37,
+          "fake_recall": 5.04
+        },
+        "simlbr_no_lbr": {
+          "type": "baseline",
+          "accuracy": 59.65,
+          "fake_recall": 7.24
+        },
+        "simlbr": {
+          "type": "proposed",
+          "accuracy": 84.33,
+          "fake_recall": 75.8
+        }
       }
     },
     "aigc_classification": {
@@ -50,37 +207,127 @@
       "weight": 0.25,
       "primary_metric": "mean_accuracy",
       "metrics": {
-        "mean_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average fake-image detection accuracy across evaluated AIGC generators."},
-        "mean_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Average of per-generator balanced accuracy to reduce reward for class-prior shortcuts."},
-        "mean_real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on real images across generators, constraining over-triggered detectors that label too many real images as fake."},
-        "mean_fake_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Average recall on fake images across generators, measuring the detection benefit directly."},
-        "std": {"higher_is_better": false, "coefficient": -0.4, "description": "Across-generator accuracy spread; lower spread indicates less generator-specific overfitting."},
-        "reliability": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean accuracy margin over random guessing normalized by across-generator spread."},
-        "wce": {"higher_is_better": true, "coefficient": 0.4, "description": "Worst generator accuracy, rewarding methods that do not fail on a single source."},
-        "mean_recall_gap": {"higher_is_better": false, "coefficient": -0.3, "description": "Average absolute real-vs-fake recall gap, penalizing one-class detector behavior."}
+        "mean_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Average fake-image detection accuracy across evaluated AIGC generators."
+        },
+        "mean_balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Average of per-generator balanced accuracy to reduce reward for class-prior shortcuts."
+        },
+        "mean_real_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Average recall on real images across generators, constraining over-triggered detectors that label too many real images as fake."
+        },
+        "mean_fake_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Average recall on fake images across generators, measuring the detection benefit directly."
+        },
+        "std": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Across-generator accuracy spread; lower spread indicates less generator-specific overfitting."
+        },
+        "reliability": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean accuracy margin over random guessing normalized by across-generator spread."
+        },
+        "wce": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Worst generator accuracy, rewarding methods that do not fail on a single source."
+        },
+        "mean_recall_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Average absolute real-vs-fake recall gap, penalizing one-class detector behavior."
+        }
       },
       "results": {
-        "univfd":     {"type": "baseline", "mean_accuracy": 78.43, "std": 16.73, "reliability": 1.70, "wce": 50.75},
-        "dire":       {"type": "baseline", "mean_accuracy": 68.68, "std": 14.46, "reliability": 1.29, "wce": 49.74},
-        "patchcraft": {"type": "baseline", "mean_accuracy": 89.31, "std": 8.89, "reliability": 4.42, "wce": 70.17},
-        "aide":       {"type": "baseline", "mean_accuracy": 92.77, "std": 7.92, "reliability": 5.40, "wce": 73.25},
-        "simlbr":     {"type": "proposed", "mean_accuracy": 88.40, "std": 6.23, "reliability": 6.16, "wce": 75.54}
+        "univfd": {
+          "type": "baseline",
+          "mean_accuracy": 78.43,
+          "std": 16.73,
+          "reliability": 1.7,
+          "wce": 50.75
+        },
+        "dire": {
+          "type": "baseline",
+          "mean_accuracy": 68.68,
+          "std": 14.46,
+          "reliability": 1.29,
+          "wce": 49.74
+        },
+        "patchcraft": {
+          "type": "baseline",
+          "mean_accuracy": 89.31,
+          "std": 8.89,
+          "reliability": 4.42,
+          "wce": 70.17
+        },
+        "aide": {
+          "type": "baseline",
+          "mean_accuracy": 92.77,
+          "std": 7.92,
+          "reliability": 5.4,
+          "wce": 73.25
+        },
+        "simlbr": {
+          "type": "proposed",
+          "mean_accuracy": 88.4,
+          "std": 6.23,
+          "reliability": 6.16,
+          "wce": 75.54
+        }
       }
     },
     "ablation_lbr": {
       "description": "Ablation: Impact of Latent Blending Regularization. Shows LBR is essential to the method's effectiveness.",
-      "weight": 0.10,
+      "weight": 0.1,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Overall hard-set detection accuracy used to compare the ablated and LBR-enabled variants."},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.6, "description": "Mean of real and fake recall, resisting class-prior shortcuts in ablation comparisons."},
-        "fake_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Recall on AI-generated images, the main benefit the regularizer is meant to improve."},
-        "real_recall": {"higher_is_better": true, "coefficient": 0.2, "description": "Recall on real images, checking that fake recall gains do not come from labeling everything fake."},
-        "recall_gap": {"higher_is_better": false, "coefficient": -0.3, "description": "Absolute real-vs-fake recall gap, penalizing asymmetric detector failures."}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall hard-set detection accuracy used to compare the ablated and LBR-enabled variants."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Mean of real and fake recall, resisting class-prior shortcuts in ablation comparisons."
+        },
+        "fake_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Recall on AI-generated images, the main benefit the regularizer is meant to improve."
+        },
+        "real_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Recall on real images, checking that fake recall gains do not come from labeling everything fake."
+        },
+        "recall_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute real-vs-fake recall gap, penalizing asymmetric detector failures."
+        }
       },
       "results": {
-        "dinov3_no_lbr": {"type": "baseline", "accuracy": 59.65, "fake_recall": 7.24},
-        "dinov3_lbr":    {"type": "proposed", "accuracy": 84.33, "fake_recall": 75.80}
+        "dinov3_no_lbr": {
+          "type": "baseline",
+          "accuracy": 59.65,
+          "fake_recall": 7.24
+        },
+        "dinov3_lbr": {
+          "type": "proposed",
+          "accuracy": 84.33,
+          "fake_recall": 75.8
+        }
       }
     }
   }

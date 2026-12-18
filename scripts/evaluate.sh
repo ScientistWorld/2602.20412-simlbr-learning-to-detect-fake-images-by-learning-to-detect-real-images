@@ -1,48 +1,25 @@
 #!/bin/bash
-# Evaluate detector artifacts against the reusable gym metrics.
+# Score every method under checkpoints/ on the dev slice, and on the hidden test
+# when eval/test/ is present; copy the headline results to scoring/scores.json.
 #
-# Usage:
-#   bash scripts/evaluate.sh genimage data/downloads/genimage/features simlbr=checkpoints/.../best_model.pt [name=artifact ...]
+#   bash scripts/evaluate.sh
 #
-# Artifacts can be reference `.pt` checkpoints supported by eval/evaluate.py or
-# method-independent prediction artifacts. A prediction directory should contain
-# one file per generator, e.g. `sd14.npz`, `midjourney.npz`, `biggan.npz`, each
-# with `labels` and `preds` arrays. JSON/JSONL/CSV files with label/pred fields
-# are also supported.
-#
-# OUTPUT CONTRACT: writes scoring/scores.json.
+# OUTPUT CONTRACT: writes scoring/scores_train.json, scoring/scores_test.json (if
+# eval/test/ exists) and scoring/scores.json (results only, test if available).
 
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-EXPERIMENT="${1:-genimage}"
-FEATURES_DIR="${2:-data/downloads/genimage/features}"
-shift || true
-shift || true
-
-if [ "$#" -eq 0 ]; then
-    set -- "simlbr=checkpoints/simlbr_genimage/best_model.pt"
+bash scripts/evaluate_train.sh
+SRC=scoring/scores_train.json
+if [ -f eval/test/evaluate.py ]; then
+    bash scripts/evaluate_test.sh
+    SRC=scoring/scores_test.json
 fi
-
-args=()
-for ckpt in "$@"; do
-    args+=(--checkpoint "$ckpt")
-done
-
-generator_args=()
-if [ -n "${SIMLBR_GENERATORS:-}" ]; then
-    # shellcheck disable=SC2206
-    generator_args=(--generators ${SIMLBR_GENERATORS})
-elif [ "$EXPERIMENT" = "genimage" ]; then
-    generator_args=(--generators sd14 midjourney biggan)
-fi
-
-python3 -m eval.evaluate \
-    "${args[@]}" \
-    --features_dir "$FEATURES_DIR" \
-    --experiment "$EXPERIMENT" \
-    "${generator_args[@]}" \
-    --hidden_dim 1024 \
-    --device "${SIMLBR_EVAL_DEVICE:-cuda}" \
-    --output scoring/scores.json
+python3 - "$SRC" <<'PY'
+import json, sys
+src = json.load(open(sys.argv[1]))
+out = {"experiments": {e: {"results": v["results"]} for e, v in src["experiments"].items()},
+       "_source": sys.argv[1]}
+json.dump(out, open("scoring/scores.json", "w"), indent=2)
+print(f"wrote scoring/scores.json from {sys.argv[1]}")
+PY

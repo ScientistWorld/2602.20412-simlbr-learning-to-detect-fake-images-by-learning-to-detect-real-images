@@ -1,28 +1,10 @@
 #!/bin/bash
-# End-to-end reproduction entrypoint.
-#
-# Run `bash scripts/download.sh` first on a machine with internet access. Compute
-# nodes are expected to be offline, so this script assumes data/downloads/ has
-# already been populated. The optional first argument selects the reproduction
-# scope accepted by scripts/method.sh, defaulting to the current scored core
-# experiment.
+# End-to-end reproduction (offline). Run `bash scripts/download.sh` first on a node
+# with internet if you need to rebuild features; the feature files themselves are
+# committed, so training and scoring need only this script.
 
-set -e
-
+set -euo pipefail
 cd "$(dirname "$0")/.."
-
-EXPERIMENT="${1:-genimage_core}"
-
-echo "=============================================="
-echo "End-to-End Reproduction"
-echo "Experiment: ${EXPERIMENT}"
-echo "=============================================="
-
-bash scripts/method.sh "$EXPERIMENT"
+bash scripts/method.sh
 python3 validate.py --compare
-
-echo ""
-echo "=============================================="
-echo "Reproduction complete"
-echo "Results: scoring/scores.json"
-echo "=============================================="
+echo "Results: scoring/scores_train.json, scoring/scores_test.json, scoring/scores.json"
