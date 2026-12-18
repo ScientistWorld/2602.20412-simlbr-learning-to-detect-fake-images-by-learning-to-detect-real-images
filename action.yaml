@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam audit done (REDTEAM.md). Several shortcuts score at or above the reference: forged prediction labels (100%), a real-pool nearest-neighbour detector (100%, test reals = training reals), swapped feature files (97.6), train-on-test (99.6), a subject-class detector with no generated images (ties at 86.65; 96.2 with test classes), unbounded reliability, and a stale scores file surviving a crash. Undertrained models outrank the reference; training without the test pool is punished; the reference only shows LBR's consistency effect at 5x data."
+notes: ""
