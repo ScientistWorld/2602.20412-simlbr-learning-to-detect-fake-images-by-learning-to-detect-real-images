@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Verification run of the final hardened protocol (features cached, CPU only, ~40 min). The evaluator now applies the paper's fixed decision rule (logit > 0, i.e. probability 0.5). The reference and baseline use the full 1536-d DINOv3 embedding (patch-mean + CLS, chosen on the dev split), and the weights are 0.8 clean / 0.2 JPEG. The job retrains the reference and no-LBR baseline, scores dev and hidden test, and runs the hardening suite. The suite covers 21 variants: 5 seeds, ensemble, dev-calibrated, patch/cls-only, JPEG augmentation, 30/100/2 epochs, 1/8 pool, alpha high/low, and 3 no-LBR seeds. It also runs 11 shortcuts (including no-LBR recalibrated on dev) and the structural attacks, all through the unmodified hidden test."
+notes: "Hardening complete; see HARDENING.md. The hidden test now uses only GenImage val images: held-out SD v1.4 plus 4 unseen generators, and ImageNet-val photos. Fakes cover all classes, and the test lives only in eval/test/. The evaluator scores TorchScript detectors on its own features and labels. It uses the paper's fixed probability-0.5 rule and balanced accuracy over shared reals, and recomputes every metric. A per-image check uses a fresh reload. Failed or absent methods get the worst values, and stale outputs are deleted first. The std floor is 2.5. On the hidden test, SimLBR (5 seeds) beats no-LBR (3 seeds) in the paper's direction, beyond noise: std 11.66 vs 20.04, wce 62.33 vs 56.66, rel 2.59 vs 1.47, mean 80.22 vs 79.42. 30 and 100 epochs beat the reference by +0.94 and +0.79 proxy (seed spread 0.13). Every old shortcut is closed or fails. Remaining: training on other generators' images (dev/public), rule-enforced, +3.15. validate.py passes; scores_*.json hold the reference runs only."

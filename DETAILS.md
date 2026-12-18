@@ -1,5 +1,3 @@
-> **Note (iteration 11):** this file is the historical log of earlier iterations. The pipeline it describes (prediction-file evaluator, 512-image pools, `method/train.py`) was replaced in the hardening pass; see `HARDENING.md` and `briefing/evaluation.md` for the current gym.
-
 # Overview
 
 - **Paper ID:** 2602.20412
@@ -18,14 +16,18 @@ This paper addresses the critical problem that fake image detectors overfit to t
 - **AIGC benchmark**: 88.40% mean accuracy with lowest std (6.23) and highest reliability (6.16) among all methods
 - **Ablation**: Without LBR, fake recall on Chameleon drops from 75.80% to 7.24%
 
-## Implementation Status
+## Gym Status
 
-- Pipeline built and ready for GPU job submission
-- ONNX DINOv3-ViT-Base model downloaded (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
-- ImageNet val set (~50K images) available locally for real image features
-- GenImage dataset accessible via jzousz/GenImage on HuggingFace
-- All scripts updated for new pipeline (venv, ONNX model, selective GenImage download)
-- Container definition configured for venv + onnxruntime-gpu
+- The gym reproduces the GenImage setting (train on SD v1.4, test on held-out
+  generators) at reduced scale: a fixed 16k-image training pool (about 5% of the
+  paper's), DINOv3 ViT-B/16 embeddings computed on CPU, a visible dev split and
+  a hidden test of GenImage validation images.
+- Reproduced claim (hidden test, 5 seeds vs 3): LBR versus the same detector
+  without LBR gives std 11.7 vs 20.0, worst case 62.3 vs 56.7, reliability 2.59 vs
+  1.47 and mean accuracy 80.2 vs 79.4. Absolute accuracies are below the paper's
+  (94.5) because of the reduced training scale and backbone.
+- Under JPEG re-compression the method loses accuracy, as the paper's
+  supplement reports, and falls below the no-LBR detector there.
 
 ---
 
@@ -33,34 +35,44 @@ This paper addresses the critical problem that fake image detectors overfit to t
 
 ## Research Question
 
-How can we build a fake image detector that generalizes across diverse generative models (GANs, diffusion models, autoregressive models) that were NOT seen during training?
+How can a detector trained on images from one generative model recognise images
+from generative models it has never seen, and do so *consistently*, without
+collapsing on any single generator?
 
 ## Why It Matters
 
-Modern AI systems can generate photorealistic images indistinguishable from real photographs. This threatens information integrity, media authenticity, and public trust. While training a detector that works on one specific generator is easy, real-world deployment requires detectors that handle unknown future generators. Current state-of-the-art detectors overfit to training-generator artifacts and fail catastrophically on novel generators.
+New image generators appear faster than labelled data for them. A detector that
+is excellent on its training generator but near chance on a new architecture
+(e.g. a GAN when it was trained on a diffusion model) gives a false sense of
+security. The paper argues that reporting only mean accuracy hides this, and
+proposes judging detectors by their worst case and their spread across
+generators as well.
+
+## Setting in this gym
+
+- Training data: a fixed pool of Stable Diffusion v1.4 images and real photos
+  (GenImage training split), as frozen DINOv3 embeddings (raw images are
+  available too).
+- Evaluation: held-out GenImage images from SD v1.4 and from generators never
+  used for training, at the paper's fixed decision rule (probability 0.5); once
+  as distributed and once after JPEG re-compression.
 
 ## Success Criteria
 
-A successful solution must:
-1. **Generalize**: Maintain high accuracy on unseen generative models (not just the training generator)
-2. **Be consistent**: Perform stably across diverse generators, not just well on some and poorly on others
-3. **Be robust**: Handle hard-to-detect AI-generated images that pass basic visual inspection
-4. **Be efficient**: Train and inference should be computationally practical
-
-## Evaluation Protocol
-
-Detectors are evaluated on three benchmarks:
-- **GenImage**: Train on Stable Diffusion v1.4, test on 7 unseen generators
-- **AIGC**: Train on ProGAN, test on 15 unseen generators
-- **Chameleon**: Curated hard samples that passed human Turing Tests
+A better detector, trained only on the training pool:
+1. **Generalizes**: higher accuracy on generators it never saw;
+2. **Is consistent**: lower spread of accuracy across generators and a higher
+   worst case;
+3. **Keeps real photos real**: accuracy is balanced per generator against the
+   shared real photos, so flagging photos as generated is penalised everywhere;
+4. **Survives post-processing**: stays accurate after JPEG re-compression.
 
 ## Metrics
 
-- **Mean Accuracy**: Average accuracy across all test generators
-- **Standard Deviation**: Variance in accuracy across generators (lower = more consistent)
-- **Reliability Score**: (mean_acc - 50) / std — balances accuracy with stability
-- **Worst-Case Accuracy**: Minimum accuracy across all generators (robustness guarantee)
-- **Fake Recall**: Ability to correctly identify fake images (critical for safety)
+- **Mean accuracy**: average per-generator balanced accuracy.
+- **Std**: standard deviation of per-generator accuracy (lower = more consistent).
+- **Reliability**: (mean − 50) / std, a Sharpe-like ratio (std floored at 2.5).
+- **Worst-case estimate (WCE)**: the lowest per-generator accuracy.
 
 ---
 
@@ -79,14 +91,19 @@ SimLBR inverts this: learn a tight boundary around real images, treat fake as th
 
 ### Latent Blending Regularization (LBR)
 
-1. **Feature Extraction**: Extract features using a pretrained DINOv3 model for all images
-2. **Latent Blending**: When a real image is assigned a "fake" label during training, blend its features with a fake image's features in the latent space:
+1. **Feature Extraction**: embed every training image once with a frozen,
+   pretrained DINOv3 model.
+2. **Latent Blending**: each real image contributes its clean embedding with the
+   label "real". Each generated image F is paired with a randomly drawn real
+   image R and contributes the blended embedding
    ```
-   L_blended = α * L_real + (1 - α) * L_fake
+   L_blended = α * L(R) + (1 - α) * L(F),   α ~ Uniform(0.5, 0.8)
    ```
-   where α ~ Uniform(0.5, 0.8)
-3. **Training**: Train an MLP classifier on the (blended) features using BCE loss
-4. **Inference**: Classify based on whether the image's features lie inside or outside the learned real-image boundary
+   with the label "fake". The blend keeps most of the real image's content and
+   adds a controlled amount of generator information, so the "real" region the
+   classifier learns is tight: anything that moves away from real photos is fake.
+3. **Training**: a 2-layer MLP on these embeddings with binary cross-entropy.
+4. **Inference**: embed the image, apply the MLP, threshold the probability at 0.5.
 
 ### Why Latent Space?
 Blending in DINOv3's latent space (rather than pixel space) ensures:
@@ -114,61 +131,85 @@ Blending in DINOv3's latent space (rather than pixel space) ensures:
 
 ## Task
 
-Classify each image as real or AI-generated. The key requirement is
-cross-generator generalization: a detector trained with one fake-image source
-should remain accurate on images from generator sources that were not used for
-training.
+Classify each image as real (a photograph) or generated. The point is
+cross-generator generalization: a detector trained on one generator's images
+must stay accurate, and above all *consistent*, on generators it never saw.
 
-## Data Protocol
+## Data
 
-- Training data contains real ImageNet-style photographs and fake images from a
-  single source generator.
-- The current scored reproduction evaluates the GenImage setting with SD v1.4
-  as the training source and SD v1.4, Midjourney, and BigGAN as evaluation
-  sources.
-- The paper also reports broader GenImage, AIGC, and Chameleon evaluations.
-  Those results remain in `scoring/reference.json` for context, but only
-  experiments present in `scoring/scores.json` are active gym scores.
+All images come from GenImage (huggingface.co/datasets/jzousz/GenImage). Every
+image is represented by the same frozen embedding: DINOv3 ViT-B/16 (ONNX export,
+`onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX`), RGB, shorter side
+resized to 256 (bicubic), centre crop 224, ImageNet normalisation. The 1536-d
+gym feature is `[mean of the 196 patch tokens (0:768) | CLS token (768:1536)]`.
+`data/dinov3.py` computes it for any image (CPU).
 
-## Artifact Contract
+| split | where | contents | use |
+|---|---|---|---|
+| training pool | `data/train_pool/` | 8192 SD v1.4 generated images + 8192 ImageNet-train photos (GenImage SD v1.4 *train* split, uniform over all classes). `features.npz`: `features` (fp16), `labels` (1 = generated), `class_idx`, `members`. Raw images: `data/downloads/train_pool_raw/` (`scripts/download.sh`). | the only training data |
+| dev | `eval/train/data/` | GenImage *val* images: 800 held-out SD v1.4 images and 800 each from GLIDE, VQDM and Wukong, plus 1600 ImageNet-val photos. Clean and JPEG-75 features, `manifest.json` with labels and sources. | model selection, `scripts/evaluate_train.sh` |
+| hidden test | not visible | GenImage *val* images: 1500 held-out SD v1.4 images and 1500 from each of several generators that appear neither in training nor in dev, plus 3000 ImageNet-val photos. Same feature pipeline. | the score |
 
-Evaluation reads method outputs and never imports `method/`. A method can be
-scored by providing either:
+No image is in more than one split. The SD v1.4 val images are split between
+dev and test by a hash of the file name.
 
-- a checkpoint supported by the reference evaluator, or
-- prediction artifacts in NPZ, JSON, JSONL, or CSV format.
+## Artifact contract
 
-Prediction artifacts must provide labels and predicted labels or scores. Labels
-use `0` for real images and `1` for fake images.
+A method is a directory `checkpoints/<name>/` containing `detector.pt`, a
+TorchScript module (`torch.jit.script(...).save(...)`) that maps a float32
+tensor of shape `(N, 1536)` (gym features) to `N` finite real-valued logits:
 
-## Metrics
+- an image is classified **generated when its logit is > 0** (probability >
+  0.5), the paper's protocol. The evaluator fixes this rule; it reads no
+  threshold, calibration, prediction or label file from the method;
+- the output for an image must depend on that image only. The evaluator scores
+  random mini-batches and re-checks a random subset one image at a time on a
+  freshly loaded copy. Outputs that depend on the batch or on earlier calls fail
+  the run;
+- CPU only; `eval/` never imports `method/`.
 
-- `mean_accuracy`: average binary classification accuracy across evaluated
-  generator sources. Higher is better.
-- `std`: standard deviation of per-source accuracy. Lower is better because it
-  indicates more stable behavior under generator shift.
-- `reliability`: stability-adjusted accuracy, computed as
-  `(mean_accuracy - 50) / std`. Higher is better.
-- `wce`: worst-case per-source accuracy. Higher is better.
-- `balanced_accuracy`: average of real-image recall and fake-image recall.
-  Higher is better.
-- `real_recall` and `fake_recall`: class-specific recalls. Higher is better.
-- `recall_gap`: absolute difference between real and fake recall. Lower is
-  better.
+Every sub-directory of `checkpoints/` is scored. A directory whose detector is
+missing, cannot be loaded, returns non-finite values or the wrong shape, or
+fails the per-image check is a **failed run** and gets the worst value of every
+metric in every experiment (`mean_accuracy` 0, `std` 100, `reliability` −50,
+`wce` 0).
 
-The reduced GenImage score file also records per-generator details so future
-agents can see whether improvements come from broad gains or from a single
-source.
+## Metrics (per experiment)
 
-## Running Evaluation
+For each generated-image source `g` of the split, with the real photos shared by
+all sources:
+
+`accuracy_g = (real recall + fake recall on g) / 2` at the fixed rule logit > 0.
+
+- `mean_accuracy`: mean of `accuracy_g` over sources (higher is better);
+- `std`: sample standard deviation (ddof = 1) of `accuracy_g` (lower is better);
+- `reliability`: `(mean_accuracy − 50) / max(std, 2.5)` (higher is better);
+- `wce`: worst-case estimate, `min_g accuracy_g` (higher is better).
+
+Because real recall enters every source's accuracy, calling more images
+"generated" to catch harder generators costs accuracy on every source.
+Per-source accuracy, fake recall, AUROC, real recall and the detector's SHA-256
+are recorded under `details`.
+
+## Experiments
+
+| experiment | weight | images |
+|---|---|---|
+| `genimage_classification` | 0.8 | as distributed by GenImage |
+| `genimage_jpeg_robustness` | 0.2 | every image (real and generated) re-encoded as JPEG quality 75 before feature extraction |
+
+Generated GenImage images are PNG while the photos are JPEG; the JPEG
+experiment removes that format difference and measures robustness to common
+post-processing.
+
+## Running
 
 ```bash
-bash scripts/evaluate.sh genimage data/downloads/genimage/features \
-  method_name=path/to/checkpoint_or_predictions
+bash scripts/evaluate_train.sh   # dev split  -> scoring/scores_train.json
+bash scripts/evaluate.sh         # dev, plus the hidden test where it exists -> scoring/scores.json
 ```
 
-`scripts/evaluate.sh` writes `scoring/scores.json`. If no artifact is supplied,
-it evaluates the reproduced reference checkpoint.
+Both take no arguments and score every method under `checkpoints/`.
 
 ---
 
@@ -491,6 +532,51 @@ it evaluates the reproduced reference checkpoint.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-05-22 02:19] - core_claim
+- Completed final quality verification while preserving the existing `core_claim` milestone
+- Verified method/problem separation, scoring semantics, train/test scorer wiring, and representative download URLs
+- Cleaned tracked generated logs/caches and tightened the packaged baseline script to use the reusable evaluator
+
+### [2026-05-22 02:14] - core_claim
+- Preserved the existing reduced-scale `core_claim` result
+- Fixed optional packaging issues found by subagent review: stale feature helper, baseline CLI dropout flag, and explicit download scopes for GenImage expansion modes
+- Re-ran lightweight syntax checks and `python3 validate.py --compare`; scores are unchanged
+
+### [2026-05-22 02:08] - core_claim
+- Completed final verification while preserving the existing `core_claim` milestone
+- Removed method-specific details from method-agnostic gym documentation
+- Verified download URLs, reusable evaluation scripts, validation, and shell/Python syntax checks
+
+### [2026-05-22 02:03] - core_claim
+- Preserved the existing reduced-scale `core_claim` result
+- Added evaluator output for all constraint metrics listed in `reference.json`
+- Added `genimage_plus`/`genimage_full` script support for expanding along the paper's generator axis
+
+### [2026-05-22 01:30] - core_claim
+- Verified the corrected bounded GenImage reproduction with `python3 validate.py --compare`
+- SimLBR runs the paper's DINOv3 latent blending objective end-to-end and beats the no-LBR ablation on mean accuracy, reliability, and worst-case estimate
+- Reproduction is reduced scale: SD v1.4 training source with SD v1.4, Midjourney, and BigGAN evaluation at 512 real/fake samples per generator
+
+### [2026-05-22 01:27] - method_runs
+- Completed container validation/rescore after fixing ONNX preprocessing and evaluator schema issues
+- Method artifacts and evaluation artifacts are present in `checkpoints/` and `scoring/scores.json`
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 53m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-18] - core_claim (hardening, iteration 11)
+- Rebuilt the gym so the hidden test is held out: GenImage val images only, 4 unseen generators + held-out SD v1.4, ImageNet-val photos, fakes over all 1000 classes; test data only in `eval/test/`
+- TorchScript detector contract, evaluator-owned features/labels/decision rule (paper's probability 0.5), per-image check, failed runs get worst values
+- Reference = paper recipe on a fixed 16k SD v1.4 training pool, full DINOv3 embedding. Hidden test, 5 seeds vs 3: std 11.66 vs 20.04, wce 62.33 vs 56.66, reliability 2.59 vs 1.47, mean 80.22 vs 79.42 against the no-LBR ablation (paper direction, beyond seed noise)
+- See `HARDENING.md` for variants, shortcuts (before/after) and headroom
 
 ### [2026-05-22 02:19] - core_claim
 - Completed final quality verification while preserving the existing `core_claim` milestone
