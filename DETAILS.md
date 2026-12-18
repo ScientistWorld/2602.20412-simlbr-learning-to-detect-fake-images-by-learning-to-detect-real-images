@@ -110,62 +110,63 @@ Blending in DINOv3's latent space (rather than pixel space) ensures:
 
 # Evaluation Protocol
 
-## Task: Cross-Generator AI-Generated Image Detection
+## Task
 
-Given an image, classify it as **real** or **AI-generated (fake)**.
+Classify each image as real or AI-generated. The key requirement is
+cross-generator generalization: a detector trained with one fake-image source
+should remain accurate on images from generator sources that were not used for
+training.
 
-The core challenge is **generalization**: a detector trained on one generative model (e.g., Stable Diffusion) must maintain accuracy when evaluated on images from completely different generators (e.g., BigGAN, Midjourney) that were never seen during training.
+## Data Protocol
 
-## Evaluation Protocol
+- Training data contains real ImageNet-style photographs and fake images from a
+  single source generator.
+- The current scored reproduction evaluates the GenImage setting with SD v1.4
+  as the training source and SD v1.4, Midjourney, and BigGAN as evaluation
+  sources.
+- The paper also reports broader GenImage, AIGC, and Chameleon evaluations.
+  Those results remain in `scoring/reference.json` for context, but only
+  experiments present in `scoring/scores.json` are active gym scores.
 
-### Training
-- **Real images**: ImageNet val set (~50K images from local storage)
-- **Fake images**: AI-generated images from a single source generator
-  - GenImage SD v1.4: stable diffusion v1.4 generated images
+## Artifact Contract
 
-### Testing
-- Evaluate on multiple unseen generators
-- Per-generator metrics computed, then aggregated
+Evaluation reads method outputs and never imports `method/`. A method can be
+scored by providing either:
 
-### Metrics
+- a checkpoint supported by the reference evaluator, or
+- prediction artifacts in NPZ, JSON, JSONL, or CSV format.
 
-**Primary**:
-1. **Mean Accuracy**: Average accuracy across all test generators. Higher is better.
+Prediction artifacts must provide labels and predicted labels or scores. Labels
+use `0` for real images and `1` for fake images.
 
-**Reliability Metrics**:
-2. **Standard Deviation**: Std of accuracy across generators. Lower is better (more consistent).
-3. **Reliability Score**: (mean_accuracy - 50) / std. Balances accuracy with stability. Higher is better.
-4. **Worst-Case Estimate (WCE)**: Minimum accuracy across all generators. Higher is better (robustness guarantee).
-5. **Fake Recall**: Percentage of fake images correctly classified as fake. Critical for safety — detectors that classify fakes as real are dangerous. Higher is better.
+## Metrics
 
-### Target Performance (from paper, GenImage benchmark, train on SD v1.4)
+- `mean_accuracy`: average binary classification accuracy across evaluated
+  generator sources. Higher is better.
+- `std`: standard deviation of per-source accuracy. Lower is better because it
+  indicates more stable behavior under generator shift.
+- `reliability`: stability-adjusted accuracy, computed as
+  `(mean_accuracy - 50) / std`. Higher is better.
+- `wce`: worst-case per-source accuracy. Higher is better.
+- `balanced_accuracy`: average of real-image recall and fake-image recall.
+  Higher is better.
+- `real_recall` and `fake_recall`: class-specific recalls. Higher is better.
+- `recall_gap`: absolute difference between real and fake recall. Lower is
+  better.
 
-| Method | Mean Accuracy | Std | Reliability | WCE |
-|--------|-------------|-----|-------------|-----|
-| AIDE (prior SOTA) | 86.88% | 12.33 | 2.99 | 66.89% |
-| SimLBR | 94.54% | 3.74 | 11.91 | 88.00% |
+The reduced GenImage score file also records per-generator details so future
+agents can see whether improvements come from broad gains or from a single
+source.
 
-### Evaluation Details
+## Running Evaluation
 
-- Precomputed features (DINOv3 ONNX, 768-dim) for all images
-- MLP classifier (2-layer, hidden_dim=1024) trained with BCE loss
-- Latent Blending Regularization: α ~ Uniform(0.5, 0.8) for fake-labeled real images
-- Fixed random seed (42) for reproducibility
-- Full-scale target: thousands of real and fake images per generator, matching the paper's benchmark protocol when resources allow
-- Current bounded reproduction: 256 real and 256 fake images per generator in `scoring/scores.json`; the next submitted job raises this to 512 per class/generator
+```bash
+bash scripts/evaluate.sh genimage data/downloads/genimage/features \
+  method_name=path/to/checkpoint_or_predictions
+```
 
-## Implementation Notes
-
-- **Feature Extractor**: ONNX DINOv3-ViT-Base (onnx-community/dinov3-vitb16-pretrain-lvd1689m-ONNX)
-  - Publicly accessible (no auth required)
-  - 768-dimensional features (mean-pooled patch tokens)
-  - Current jobs use CPU ONNX Runtime because the available CUDA ONNX stack failed with a cuDNN frontend mismatch
-- **Real Images**: ImageNet val set from local storage (~50K images)
-- **Fake Images**: GenImage dataset (jzousz/GenImage on HuggingFace, zip format)
-  - Download selectively: training generator + test generators
-  - Extract to local storage before feature extraction
-- **Paper Training**: Batch size 500, Adam optimizer (lr=1e-4, weight_decay=1e-2), max 10 epochs
-- **Current Bounded Training**: Batch size 128, max 50 epochs, patience-based checkpoint selection; this gives the smaller subset enough stochastic LBR updates while preserving the paper's objective and optimizer
+`scripts/evaluate.sh` writes `scoring/scores.json`. If no artifact is supplied,
+it evaluates the reproduced reference checkpoint.
 
 ---
 
