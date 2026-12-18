@@ -12,7 +12,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1 TORCHDYNAMO_DISABLE=1
-SMOKE="${SMOKE:-1}"   # TEMPORARY: smoke-test default; set back to 0 for the full job
+SMOKE="${SMOKE:-0}"
 LIMIT="${LIMIT:-0}"
 echo "start $(date) host=$(hostname) nproc=$(nproc) smoke=$SMOKE limit=$LIMIT"
 python3 -c "import torch, numpy, onnxruntime, PIL; print('torch', torch.__version__, 'numpy', numpy.__version__, 'ort', onnxruntime.__version__, 'PIL', PIL.__version__)"

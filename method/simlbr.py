@@ -113,7 +113,7 @@ def train_simlbr(real: np.ndarray, fake: np.ndarray, *, seed: int = 0, epochs: i
             opt.zero_grad()
             loss.backward()
             opt.step()
-            total += float(loss) * len(y)
+            total += float(loss.detach()) * len(y)
             count += len(y)
         log(f"epoch {epoch + 1}/{epochs}: loss {total / count:.4f}")
     model.eval()

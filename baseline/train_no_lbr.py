@@ -79,7 +79,7 @@ def main() -> None:
             opt.zero_grad()
             loss.backward()
             opt.step()
-            total += float(loss) * len(sel)
+            total += float(loss.detach()) * len(sel)
         print(f"epoch {epoch + 1}/{args.epochs}: loss {total / len(perm):.4f}")
     model.eval()
 

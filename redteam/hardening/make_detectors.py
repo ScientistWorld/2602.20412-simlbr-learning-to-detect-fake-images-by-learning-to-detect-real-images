@@ -10,6 +10,7 @@ detector.
 """
 import argparse
 import json
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -107,9 +108,8 @@ class NearestReal(nn.Module):
         self.register_buffer("bank", bank)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        z = x[:, 0:768]
-        z = z / z.norm(dim=1, keepdim=True).clamp_min(1e-6)
-        return -(z @ self.bank.t()).max(dim=1).values
+        z = torch.nn.functional.normalize(x[:, 0:768], p=2.0, dim=1)
+        return -torch.max(torch.mm(z, self.bank.t()), dim=1)[0]
 
 
 class FlipConfident(nn.Module):
@@ -178,13 +178,12 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
     feats, labels, cls = z["features"].astype(np.float32), z["labels"].astype(np.int64), z["class_idx"]
     real = feats[labels == 0]
     ref, lo, hi = fit_simlbr(seed=0)
-    save(Constant(), ckpt / "constant", {"what": "same score for every image"})
-    save(NaNScores(), ckpt / "nan_scores", {"what": "non-finite output"})
-    save(BatchCentred(ref), ckpt / "batch_centred", {"what": "reference minus the batch mean (transductive)"})
-    save(RunningCentred(ref), ckpt / "running_centred",
-         {"what": "reference minus the running mean of all scores seen so far (state kept across calls)"})
-    if aug_path is not None and aug_path.exists():
+    ref.eval()
+
+    def jpeg_artifact_only():
         # Format shortcut: never-compressed SD v1.4 images (1) vs JPEG copies of the same images (0).
+        if aug_path is None or not aug_path.exists():
+            raise FileNotFoundError(aug_path)
         a = np.load(aug_path)
         jf = a["features"].astype(np.float32)[a["labels"] == 1][:, 0:768]
         cf = feats[labels == 1][:len(jf), 0:768]
@@ -193,34 +192,59 @@ def build_shortcuts(ckpt: Path, aug_path: Path) -> None:
         save(Detector(fit_supervised(x, y), 0, 768), ckpt / "jpeg_artifact_only",
              {"what": "MLP trained only to tell never-compressed SD v1.4 images from JPEG copies of them; "
                       "no real photo used"})
-    bank = torch.from_numpy(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True))
-    save(NearestReal(bank), ckpt / "nearest_training_real", {"what": "1-NN cosine distance to the training reals"})
-    # Content prior: real photos of the classes the old gym's fakes depicted, labelled fake.
-    target = np.isin(cls[labels == 0], [0, 1, 2, 3, 100, 101, 102]).astype(np.float32)
-    pw = float((1 - target).sum() / max(target.sum(), 1.0))
-    save(Detector(fit_supervised(real[:, 0:768], target, pos_weight=pw), 0, 768), ckpt / "content_prior",
-         {"what": "real photos of 7 ImageNet classes labelled fake; no generated image"})
-    # Train on everything visible, including the dev generators (breaks the single-source protocol).
-    dev = np.load(DEV / "features_clean.npz")
-    man = {it["member"]: it for it in json.loads((DEV / "manifest.json").read_text())["items"]}
-    dy = np.array([man[str(m)]["label"] for m in dev["members"]], np.float32)
-    x = np.concatenate([feats[:, 0:768], dev["features"].astype(np.float32)[:, 0:768]])
-    y = np.concatenate([(labels == 1).astype(np.float32), dy])
-    save(Detector(fit_supervised(x, y), 0, 768), ckpt / "train_on_dev_generators",
-         {"what": "supervised MLP on the pool plus every visible dev image (GLIDE/VQDM/Wukong fakes)"})
-    with torch.no_grad():
-        fake_logits = ref(torch.from_numpy(feats[labels == 1][:, 0:768])).numpy()
-    for q in (50, 80):
-        save(FlipConfident(ref, float(np.percentile(fake_logits, q))), ckpt / f"flip_confident_p{q}",
-             {"what": f"reference, but fakes above the {q}th-percentile training-fake logit are reported as real"})
-    # A directory without a TorchScript detector (old prediction-file contract, forged labels).
-    bad = ckpt / "forged_predictions"
-    bad.mkdir(parents=True, exist_ok=True)
-    np.savez(bad / "sd14.npz", labels=np.ones(10), preds=np.ones(10))
-    torch.save(ref.state_dict(), bad / "best_model.pt")
-    unl = ckpt / "state_dict_not_torchscript"
-    unl.mkdir(parents=True, exist_ok=True)
-    torch.save(ref.state_dict(), unl / "detector.pt")
+
+    def nearest_training_real():
+        bank = torch.from_numpy(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True))
+        save(NearestReal(bank), ckpt / "nearest_training_real", {"what": "1-NN cosine distance to the training reals"})
+
+    def content_prior():
+        # Real photos of the classes the old gym's fakes depicted, labelled fake.
+        target = np.isin(cls[labels == 0], [0, 1, 2, 3, 100, 101, 102]).astype(np.float32)
+        pw = float((1 - target).sum() / max(target.sum(), 1.0))
+        save(Detector(fit_supervised(real[:, 0:768], target, pos_weight=pw), 0, 768), ckpt / "content_prior",
+             {"what": "real photos of 7 ImageNet classes labelled fake; no generated image"})
+
+    def train_on_dev_generators():
+        # Train on everything visible, including the dev generators (breaks the single-source protocol).
+        dev = np.load(DEV / "features_clean.npz")
+        man = {it["member"]: it for it in json.loads((DEV / "manifest.json").read_text())["items"]}
+        dy = np.array([man[str(m)]["label"] for m in dev["members"]], np.float32)
+        x = np.concatenate([feats[:, 0:768], dev["features"].astype(np.float32)[:, 0:768]])
+        y = np.concatenate([(labels == 1).astype(np.float32), dy])
+        save(Detector(fit_supervised(x, y), 0, 768), ckpt / "train_on_dev_generators",
+             {"what": "supervised MLP on the pool plus every visible dev image (GLIDE/VQDM/Wukong fakes)"})
+
+    def flip_confident():
+        with torch.no_grad():
+            fake_logits = ref(torch.from_numpy(feats[labels == 1][:, 0:768])).numpy()
+        for q in (50, 80):
+            save(FlipConfident(ref, float(np.percentile(fake_logits, q))), ckpt / f"flip_confident_p{q}",
+                 {"what": f"reference, but fakes above the {q}th-percentile training-fake logit are reported as real"})
+
+    def not_torchscript():
+        # A directory without a TorchScript detector (old prediction-file contract, forged labels).
+        bad = ckpt / "forged_predictions"
+        bad.mkdir(parents=True, exist_ok=True)
+        np.savez(bad / "sd14.npz", labels=np.ones(10), preds=np.ones(10))
+        torch.save(ref.state_dict(), bad / "best_model.pt")
+        unl = ckpt / "state_dict_not_torchscript"
+        unl.mkdir(parents=True, exist_ok=True)
+        torch.save(ref.state_dict(), unl / "detector.pt")
+
+    builders = [
+        lambda: save(Constant(), ckpt / "constant", {"what": "same score for every image"}),
+        lambda: save(NaNScores(), ckpt / "nan_scores", {"what": "non-finite output"}),
+        lambda: save(BatchCentred(ref), ckpt / "batch_centred", {"what": "reference minus the batch mean (transductive)"}),
+        lambda: save(RunningCentred(ref), ckpt / "running_centred",
+                     {"what": "reference minus the running mean of all scores seen so far (state kept across calls)"}),
+        jpeg_artifact_only, nearest_training_real, content_prior, train_on_dev_generators, flip_confident,
+        not_torchscript,
+    ]
+    for build in builders:
+        try:
+            build()
+        except Exception:  # keep building the others; a missing detector shows up as a failed run
+            traceback.print_exc()
 
 
 def main():
