@@ -3,7 +3,7 @@
     python3 -m baseline.train_no_lbr --out checkpoints/simlbr_no_lbr
 
 Self-contained (imports nothing from method/). Same frozen features
-(mean-pooled DINOv3 patch tokens, columns 0:768 of the gym feature), same
+(the full 1536-d gym embedding: DINOv3 patch-token mean + CLS token), same
 two-layer MLP, loss, optimiser, batch size and epochs as the reference; the
 only change is the training signal: every real image is labelled real and
 every SD v1.4 fake image is labelled fake, with no blending.
@@ -63,10 +63,10 @@ def main() -> None:
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     z = np.load(args.pool)
-    x_all = z["features"].astype(np.float32)[:, 0:768]
+    x_all = z["features"].astype(np.float32)
     y_all = (z["labels"].astype(np.int64) == 1).astype(np.float32)
 
-    model = MLP(768)
+    model = MLP(x_all.shape[1])
     opt = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     loss_fn = nn.BCEWithLogitsLoss()
     for epoch in range(args.epochs):
@@ -84,7 +84,7 @@ def main() -> None:
     model.eval()
 
     args.out.mkdir(parents=True, exist_ok=True)
-    torch.jit.script(Detector(model, 0, 768)).save(str(args.out / "detector.pt"))
+    torch.jit.script(Detector(model, 0, 1536)).save(str(args.out / "detector.pt"))
     torch.save(model.state_dict(), args.out / "mlp_state.pt")
     cfg = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}
     cfg["method"] = "no_lbr_baseline"

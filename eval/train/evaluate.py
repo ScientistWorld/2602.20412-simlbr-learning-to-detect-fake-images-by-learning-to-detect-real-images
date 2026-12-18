@@ -5,12 +5,13 @@
 Scores every method directory under ``checkpoints/``. A method is a directory
 ``checkpoints/<name>/`` holding ``detector.pt``: a TorchScript module whose
 ``forward(x)`` maps a float32 tensor of shape (N, 1536) -- frozen DINOv3
-features, see data/dinov3.py -- to N real-valued scores, higher meaning "more
-likely generated". The evaluator owns everything else:
+features, see data/dinov3.py -- to N logits: an image is classified as
+generated when its score is > 0 (probability > 0.5), as in the paper's protocol.
+The evaluator owns everything else:
 
 * the dev images, their features and their labels (eval/train/data/);
-* the operating point: the threshold is set so that 95% of the dev set's real
-  photos are classified real, separately for each experiment;
+* the decision rule: score > 0 means "generated"; nothing else is read from the
+  method (no thresholds, no calibration files, no predictions);
 * every number: per-source accuracy, mean, std, reliability and worst case are
   recomputed here from the raw scores. Nothing the method writes is read.
 
@@ -26,7 +27,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import os
 import sys
 import traceback
@@ -45,7 +45,7 @@ EXPERIMENTS = {
     "genimage_jpeg_robustness": ("features_jpeg75.npz", "every image re-encoded as JPEG, quality 75"),
 }
 FEATURE_DIM = 1536
-REAL_RECALL_TARGET = 95.0   # percent of real photos that must be classified real
+THRESHOLD = 0.0             # score > THRESHOLD -> "generated" (logit 0 = probability 0.5)
 STD_FLOOR = 2.5             # reliability = (mean - 50) / max(std, STD_FLOOR)
 WORST = {"mean_accuracy": 0.0, "std": 100.0, "reliability": -50.0, "wce": 0.0}
 BATCH = 64
@@ -118,8 +118,7 @@ def auroc(pos: np.ndarray, neg: np.ndarray) -> float:
 def compute_metrics(scores: np.ndarray, labels: np.ndarray, sources: np.ndarray,
                     source_names: List[str]) -> Tuple[Dict[str, float], dict]:
     real = scores[labels == 0]
-    k = int(math.ceil(REAL_RECALL_TARGET / 100.0 * len(real)))
-    tau = float(np.sort(real)[k - 1])
+    tau = THRESHOLD
     real_recall = 100.0 * float(np.mean(real <= tau))
     per_source, accs = {}, []
     for g in source_names:
@@ -211,8 +210,9 @@ def main() -> int:
                 "slice": SPLIT, "images": desc, "feature_file": f"eval/{EVAL_DIR}/data/{fname}",
                 "fake_sources": source_names, "n_fake_per_source": manifest["n_fake_per_source"],
                 "n_real": manifest["n_real"],
-                "operating_point": f"threshold at which {REAL_RECALL_TARGET:.0f}% of real photos are classified real",
-                "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+                "decision_rule": "score > 0 (logit; probability 0.5) -> generated, fixed by the evaluator",
+                "per_source_accuracy": "(real recall + fake recall of that source) / 2, i.e. balanced accuracy "
+                                       "on that source's fakes and the shared real photos",
                 "std": "sample standard deviation (ddof=1) of per-source accuracy",
                 "reliability": f"(mean_accuracy - 50) / max(std, {STD_FLOOR})",
                 "wce": "lowest per-source accuracy",

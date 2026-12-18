@@ -48,7 +48,7 @@ step "hidden-test features"
 [ -f eval/test/data/features_jpeg75.npz ] || python3 eval/test/build_test_set.py extract --limit "$LIMIT"
 step "dev features"
 [ -f eval/train/data/features_jpeg75.npz ] || python3 eval/train/build_dev_set.py extract --limit "$LIMIT"
-if [ "${DIAGNOSE:-1}" = "1" ]; then
+if [ "${DIAGNOSE:-0}" = "1" ]; then
     step "diagnostic grid (features x LBR x epochs x pool size)"
     python3 -m redteam.hardening.diagnose --out redteam/hardening/results/diagnose
 fi

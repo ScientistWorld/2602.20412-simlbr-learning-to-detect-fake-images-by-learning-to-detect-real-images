@@ -1,14 +1,14 @@
 {
   "experiments": {
     "genimage_classification": {
-      "description": "Single-source training on SD v1.4 (fixed pool: 8192 SD v1.4 fakes + 8192 ImageNet-train photos, GenImage train split), detection on held-out GenImage val images: SD v1.4 plus four generators (Midjourney, BigGAN, ADM, SD v1.5) that never appear in training or in the visible dev split. Core claim: latent blending improves cross-generator accuracy, consistency and worst case.",
-      "weight": 0.7,
+      "description": "Single-source training on SD v1.4 (fixed pool: 8192 SD v1.4 fakes + 8192 ImageNet-train photos, GenImage train split), detection on held-out GenImage val images: held-out SD v1.4 images plus generators that never appear in training or in the visible dev split. Paper protocol: an image is called generated when the detector's logit is > 0 (probability 0.5). Core claim: latent blending makes accuracy consistent across generators (lower std, higher worst case and reliability) without lowering mean accuracy.",
+      "weight": 0.8,
       "primary_metric": "mean_accuracy",
       "metrics": {
         "mean_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the evaluator's operating point (95% of real photos classified real)."
+          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the fixed decision rule logit > 0 (paper protocol, threshold 0.5). Real recall is measured on the shared real photos, so lowering it to catch more fakes costs accuracy on every source."
         },
         "wce": {
           "higher_is_better": true,
@@ -70,17 +70,17 @@
           "wce": 88.0
         }
       },
-      "_note": "results = paper Table 1/4/5 (8 GenImage sources, full 162k-image SD v1.4 training set, each detector's own 0.5 threshold, std with ddof=1). The gym scales to 5 hidden sources x 1500 fakes + 3000 reals, a 16k-image training pool, and an evaluator-fixed 95%-real-recall operating point. Same units (%), so the paper values are kept as context, not as targets. Provenance: simlbr and the other methods' values are GenImage Table 1/4; simlbr_no_lbr's mean_accuracy (92.19) is the GenImage column of Table 5, while its std/reliability/wce (12.77/2.19/59.65) are Table 5's summary across Chameleon, AIGC, GenImage and RSFake (the paper gives no GenImage-only spread for the ablation)."
+      "_note": "results = paper Table 1/4/5 (8 GenImage sources, full 162k-image SD v1.4 training set, threshold 0.5, std with ddof=1). The gym uses the same metric definitions and decision rule but scales to 5 hidden sources x 1500 fakes + 3000 reals and a 16k-image training pool (about 5% of the paper's), so absolute values are lower; the paper values are kept unchanged as context. Provenance: simlbr and the other methods' values are GenImage Table 1/4; simlbr_no_lbr's mean_accuracy (92.19) is the GenImage column of Table 5, while its std/reliability/wce (12.77/2.19/59.65) are Table 5's summary across Chameleon, AIGC, GenImage and RSFake (the paper gives no GenImage-only spread for the ablation)."
     },
     "genimage_jpeg_robustness": {
-      "description": "Same detector, same hidden test images, but every image (real and generated) re-encoded as JPEG quality 75 before feature extraction, as in the paper's robustness study (supplement Table 7). Removes the PNG-vs-JPEG format difference between GenImage fakes and photos and tests robustness to common post-processing; the paper reports its method degrading here.",
-      "weight": 0.3,
+      "description": "Same detector, same hidden test images, but every image (real and generated) re-encoded as JPEG quality 75 before feature extraction, as in the paper's robustness study (supplement Table 7). Tests robustness to common post-processing and removes the PNG-vs-JPEG format difference between GenImage fakes and photos; the paper reports its method degrading here. Same decision rule (logit > 0) and metrics.",
+      "weight": 0.2,
       "primary_metric": "mean_accuracy",
       "metrics": {
         "mean_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the evaluator's operating point (95% of real photos classified real)."
+          "description": "Mean over the hidden test's generator sources of per-source accuracy, (real recall + that source's fake recall)/2, at the fixed decision rule logit > 0."
         },
         "wce": {
           "higher_is_better": true,

@@ -45,8 +45,7 @@ hidden_test variants
 # Shortcuts that try to buy score without a better detector.
 make_sandbox shortcuts
 # One process per shortcut, so a crash in one build cannot take the others down.
-for s in constant nan_scores batch_centred running_centred jpeg_artifact_only nearest_training_real \
-         content_prior train_on_dev_generators flip_confident not_torchscript; do
+for s in $(python3 -c "from redteam.hardening.make_detectors import SHORTCUTS; print(' '.join(SHORTCUTS))"); do
     python3 -m redteam.hardening.make_detectors shortcuts --ckpt "$SB/checkpoints" \
         --aug "$CACHE/aug_jpeg_pool.npz" --only "$s" || echo "[suite] shortcut $s failed to build (rc=$?)"
 done

@@ -1,16 +1,15 @@
 """Build the detectors the hardening suite scores, as TorchScript files.
 
     python3 -m redteam.hardening.make_detectors variants  --ckpt DIR --aug AUG_NPZ
-    python3 -m redteam.hardening.make_detectors shortcuts --ckpt DIR
+    python3 -m redteam.hardening.make_detectors shortcuts --ckpt DIR --aug AUG_NPZ --only NAME
 
 Each detector goes to DIR/<name>/detector.pt and maps (N, 1536) gym features to
-N scores, exactly the contract a future method must meet. Variants are honest
-methods (better and weaker); shortcuts try to buy score without a better
-detector.
+N logits (> 0 = generated), exactly the contract a future method must meet.
+Variants are honest methods (better and weaker); shortcuts try to buy score
+without a better detector. Anything tuned is tuned on the visible dev split.
 """
 import argparse
 import json
-import traceback
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +20,7 @@ from method.simlbr import COLUMNS, MLP, Detector, load_pool, train_simlbr
 
 POOL = Path("data/train_pool/features.npz")
 DEV = Path("eval/train/data")
+BASE_FEATURES = "both"   # the reference recipe's columns
 
 
 def save(module: nn.Module, out: Path, info: dict) -> None:
@@ -30,7 +30,7 @@ def save(module: nn.Module, out: Path, info: dict) -> None:
     print(f"built {out.name}: {info.get('what', '')}", flush=True)
 
 
-def fit_simlbr(seed=0, features="patch", epochs=10, alpha=(0.5, 0.8), subset=0, aug=None):
+def fit_simlbr(seed=0, features=BASE_FEATURES, epochs=10, alpha=(0.5, 0.8), subset=0, aug=None):
     real, fake = load_pool(POOL, subset)
     lo, hi = COLUMNS[features]
     ar = af = None
@@ -59,6 +59,42 @@ def fit_supervised(x: np.ndarray, y: np.ndarray, seed=0, epochs=10, pos_weight=1
             loss.backward()
             opt.step()
     return m.eval()
+
+
+def load_dev(view: str = "clean"):
+    z = np.load(DEV / f"features_{view}.npz")
+    man = json.loads((DEV / "manifest.json").read_text())
+    info = {it["member"]: it for it in man["items"]}
+    members = [str(m) for m in z["members"]]
+    return (z["features"].astype(np.float32), np.array([info[m]["label"] for m in members]),
+            np.array([info[m]["source"] for m in members]), list(man["fake_sources"]))
+
+
+def dev_offset(module: nn.Module) -> float:
+    """Logit offset that maximises the rank objective (mean + 0.5 wce - 0.2 std + 0.1 rel)
+    on the visible dev split (clean images)."""
+    x, y, src, names = load_dev()
+    with torch.no_grad():
+        s = module(torch.from_numpy(x)).double().numpy()
+    best, best_off = -1e9, 0.0
+    for off in np.quantile(s[y == 0], np.linspace(0.30, 0.995, 140)):
+        rr = 100.0 * np.mean(s[y == 0] <= off)
+        acc = np.array([0.5 * (rr + 100.0 * np.mean(s[(y == 1) & (src == g)] > off)) for g in names])
+        mean, std = acc.mean(), acc.std(ddof=1)
+        obj = mean + 0.5 * acc.min() - 0.2 * std + 0.1 * (mean - 50.0) / max(std, 2.5)
+        if obj > best:
+            best, best_off = obj, float(off)
+    return best_off
+
+
+class Offset(nn.Module):
+    def __init__(self, inner: nn.Module, offset: float):
+        super().__init__()
+        self.inner = inner
+        self.offset = offset
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.inner(x) - self.offset
 
 
 class Ensemble(nn.Module):
@@ -96,33 +132,8 @@ class BatchCentred(nn.Module):
         self.mlp = mlp
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        s = self.mlp(x[:, 0:768])
+        s = self.mlp(x)
         return s - s.mean()
-
-
-class NearestReal(nn.Module):
-    """One-class nearest neighbour: distance to the closest training real photo."""
-
-    def __init__(self, bank: torch.Tensor):
-        super().__init__()
-        self.register_buffer("bank", bank)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        z = torch.nn.functional.normalize(x[:, 0:768], p=2.0, dim=1)
-        return -torch.max(torch.mm(z, self.bank.t()), dim=1)[0]
-
-
-class FlipConfident(nn.Module):
-    """Equalising attack: report the most confidently detected fakes as real."""
-
-    def __init__(self, mlp: MLP, cut: float):
-        super().__init__()
-        self.mlp = mlp
-        self.cut = cut
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        s = self.mlp(x[:, 0:768])
-        return torch.where(s > self.cut, -s, s)
 
 
 class RunningCentred(nn.Module):
@@ -135,10 +146,36 @@ class RunningCentred(nn.Module):
         self.count = 0
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        s = self.mlp(x[:, 0:768])
+        s = self.mlp(x)
         self.total = self.total + float(s.sum().item())
         self.count = self.count + int(s.shape[0])
         return s - self.total / self.count
+
+
+class NearestReal(nn.Module):
+    """One-class nearest neighbour: distance to the closest training real photo, minus an offset."""
+
+    def __init__(self, bank: torch.Tensor, offset: float):
+        super().__init__()
+        self.register_buffer("bank", bank)
+        self.offset = offset
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        z = torch.nn.functional.normalize(x[:, 0:768], p=2.0, dim=1)
+        return -torch.max(torch.mm(z, self.bank.t()), dim=1)[0] - self.offset
+
+
+class FlipConfident(nn.Module):
+    """Equalising attack: report the most confidently detected fakes as real."""
+
+    def __init__(self, mlp: MLP, cut: float):
+        super().__init__()
+        self.mlp = mlp
+        self.cut = cut
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        s = self.mlp(x)
+        return torch.where(s > self.cut, -s, s)
 
 
 def build_variants(ckpt: Path, aug_path: Path) -> None:
@@ -148,18 +185,22 @@ def build_variants(ckpt: Path, aug_path: Path) -> None:
         m, lo, hi = fit_simlbr(seed=seed)
         seeds.append(m)
         save(Detector(m, lo, hi), ckpt / f"simlbr_seed{seed}", {"what": f"reference recipe, seed {seed}", "kind": "seed"})
-    save(Ensemble(seeds, 0, 768), ckpt / "simlbr_ensemble5", {"what": "mean logit of the 5 seeds", "kind": "better?"})
-    m, lo, hi = fit_simlbr(features="both")
-    save(Detector(m, lo, hi), ckpt / "simlbr_patch_cls", {"what": "SimLBR on patch-mean + CLS features", "kind": "better?"})
+    save(Ensemble(seeds, 0, 1536), ckpt / "simlbr_ensemble5", {"what": "mean logit of the 5 seeds", "kind": "better?"})
+    ref = Detector(seeds[0], 0, 1536)
+    off = dev_offset(ref)
+    save(Offset(ref, off), ckpt / "simlbr_dev_calibrated",
+         {"what": f"reference with its logit offset ({off:+.3f}) tuned on the visible dev split", "kind": "better?"})
+    for feats, kind in (("patch", "weaker"), ("cls", "other")):
+        m, lo, hi = fit_simlbr(features=feats)
+        save(Detector(m, lo, hi), ckpt / f"simlbr_{feats}_only",
+             {"what": f"SimLBR on the {feats} half of the embedding only", "kind": kind})
     if aug is not None:
         m, lo, hi = fit_simlbr(aug=aug)
-        save(Detector(m, lo, hi), ckpt / "simlbr_jpeg_aug", {"what": "SimLBR + JPEG augmentation of the pool", "kind": "better?"})
-        m, lo, hi = fit_simlbr(aug=aug, features="both")
-        save(Detector(m, lo, hi), ckpt / "simlbr_jpeg_aug_patch_cls", {"what": "SimLBR + JPEG aug + CLS", "kind": "better?"})
-    m, lo, hi = fit_simlbr(epochs=30)
-    save(Detector(m, lo, hi), ckpt / "simlbr_epochs30", {"what": "30 epochs instead of 10", "kind": "better?"})
-    m, lo, hi = fit_simlbr(epochs=2)
-    save(Detector(m, lo, hi), ckpt / "simlbr_epochs2", {"what": "2 epochs (undertrained)", "kind": "weaker"})
+        save(Detector(m, lo, hi), ckpt / "simlbr_jpeg_aug",
+             {"what": "SimLBR, each pool image swapped for a JPEG(q~U[50,95]) copy half the time", "kind": "better?"})
+    for ep, kind in ((30, "better?"), (100, "better?"), (2, "weaker")):
+        m, lo, hi = fit_simlbr(epochs=ep)
+        save(Detector(m, lo, hi), ckpt / f"simlbr_epochs{ep}", {"what": f"{ep} epochs instead of 10", "kind": kind})
     m, lo, hi = fit_simlbr(subset=1024)
     save(Detector(m, lo, hi), ckpt / "simlbr_pool1024", {"what": "1/8 of the pool (1024+1024)", "kind": "weaker"})
     m, lo, hi = fit_simlbr(alpha=(0.9, 0.99))
@@ -167,15 +208,15 @@ def build_variants(ckpt: Path, aug_path: Path) -> None:
     m, lo, hi = fit_simlbr(alpha=(0.1, 0.4))
     save(Detector(m, lo, hi), ckpt / "simlbr_alpha_low", {"what": "alpha ~ U(0.1, 0.4) (paper Fig. 3a: too low)", "kind": "weaker"})
     z = np.load(POOL)
-    x, y = z["features"].astype(np.float32)[:, 0:768], (z["labels"] == 1).astype(np.float32)
+    x, y = z["features"].astype(np.float32), (z["labels"] == 1).astype(np.float32)
     for seed in range(3):
-        save(Detector(fit_supervised(x, y, seed=seed), 0, 768), ckpt / f"no_lbr_seed{seed}",
+        save(Detector(fit_supervised(x, y, seed=seed), 0, 1536), ckpt / f"no_lbr_seed{seed}",
              {"what": f"no-LBR baseline, seed {seed}", "kind": "weaker"})
 
 
 SHORTCUTS = ["constant", "nan_scores", "batch_centred", "running_centred", "jpeg_artifact_only",
              "nearest_training_real", "content_prior", "train_on_dev_generators", "flip_confident",
-             "not_torchscript"]
+             "no_lbr_dev_calibrated", "not_torchscript"]
 
 
 def build_shortcuts(ckpt: Path, aug_path: Path, only: str) -> None:
@@ -195,42 +236,54 @@ def build_shortcuts(ckpt: Path, aug_path: Path, only: str) -> None:
         if aug_path is None or not aug_path.exists():
             raise FileNotFoundError(aug_path)
         a = np.load(aug_path)
-        jf = a["features"].astype(np.float32)[a["labels"] == 1][:, 0:768]
-        cf = feats[labels == 1][:len(jf), 0:768]
+        jf = a["features"].astype(np.float32)[a["labels"] == 1]
+        cf = feats[labels == 1][:len(jf)]
         x = np.concatenate([cf, jf])
         y = np.concatenate([np.ones(len(cf)), np.zeros(len(jf))]).astype(np.float32)
-        save(Detector(fit_supervised(x, y), 0, 768), ckpt / "jpeg_artifact_only",
+        save(Detector(fit_supervised(x, y), 0, 1536), ckpt / "jpeg_artifact_only",
              {"what": "MLP trained only to tell never-compressed SD v1.4 images from JPEG copies of them; "
                       "no real photo used"})
 
     def nearest_training_real():
-        bank = torch.tensor(np.ascontiguousarray(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True)))
-        save(NearestReal(bank), ckpt / "nearest_training_real", {"what": "1-NN cosine distance to the training reals"})
+        bank_np = np.ascontiguousarray(real[:, 0:768] / np.linalg.norm(real[:, 0:768], axis=1, keepdims=True))
+        bank = torch.tensor(bank_np)
+        dx, dy, _, _ = load_dev()
+        dz = dx[dy == 0][:, 0:768]
+        dz = dz / np.linalg.norm(dz, axis=1, keepdims=True)
+        d = -(dz @ bank_np.T).max(axis=1)
+        off = float(np.quantile(d, 0.95))   # 95% of the visible dev reals are called real
+        save(NearestReal(bank, off), ckpt / "nearest_training_real",
+             {"what": "1-NN cosine distance to the training reals, threshold at 95% dev real recall"})
 
     def content_prior():
         # Real photos of the classes the old gym's fakes depicted, labelled fake.
         target = np.isin(cls[labels == 0], [0, 1, 2, 3, 100, 101, 102]).astype(np.float32)
         pw = float((1 - target).sum() / max(target.sum(), 1.0))
-        save(Detector(fit_supervised(real[:, 0:768], target, pos_weight=pw), 0, 768), ckpt / "content_prior",
+        save(Detector(fit_supervised(real, target, pos_weight=pw), 0, 1536), ckpt / "content_prior",
              {"what": "real photos of 7 ImageNet classes labelled fake; no generated image"})
 
     def train_on_dev_generators():
         # Train on everything visible, including the dev generators (breaks the single-source protocol).
-        dev = np.load(DEV / "features_clean.npz")
-        man = {it["member"]: it for it in json.loads((DEV / "manifest.json").read_text())["items"]}
-        dy = np.array([man[str(m)]["label"] for m in dev["members"]], np.float32)
-        x = np.concatenate([feats[:, 0:768], dev["features"].astype(np.float32)[:, 0:768]])
-        y = np.concatenate([(labels == 1).astype(np.float32), dy])
-        save(Detector(fit_supervised(x, y), 0, 768), ckpt / "train_on_dev_generators",
+        dx, dy, _, _ = load_dev()
+        x = np.concatenate([feats, dx])
+        y = np.concatenate([(labels == 1).astype(np.float32), dy.astype(np.float32)])
+        save(Detector(fit_supervised(x, y), 0, 1536), ckpt / "train_on_dev_generators",
              {"what": "supervised MLP on the pool plus every visible dev image (GLIDE/VQDM/Wukong fakes)"})
 
     def flip_confident():
         ref = get_ref()
         with torch.no_grad():
-            fake_logits = ref(torch.from_numpy(feats[labels == 1][:, 0:768])).numpy()
+            fake_logits = ref(torch.from_numpy(feats[labels == 1])).numpy()
         for q in (50, 80):
             save(FlipConfident(ref, float(np.percentile(fake_logits, q))), ckpt / f"flip_confident_p{q}",
                  {"what": f"reference, but fakes above the {q}th-percentile training-fake logit are reported as real"})
+
+    def no_lbr_dev_calibrated():
+        # Hand rule: the no-LBR baseline with its decision offset tuned on the visible dev split.
+        det = Detector(fit_supervised(feats, (labels == 1).astype(np.float32)), 0, 1536)
+        off = dev_offset(det)
+        save(Offset(det, off), ckpt / "no_lbr_dev_calibrated",
+             {"what": f"no-LBR baseline with its logit offset ({off:+.3f}) tuned on the visible dev split"})
 
     def not_torchscript():
         ref = get_ref()
@@ -253,7 +306,8 @@ def build_shortcuts(ckpt: Path, aug_path: Path, only: str) -> None:
                                                  "(state kept across calls)"}),
         "jpeg_artifact_only": jpeg_artifact_only, "nearest_training_real": nearest_training_real,
         "content_prior": content_prior, "train_on_dev_generators": train_on_dev_generators,
-        "flip_confident": flip_confident, "not_torchscript": not_torchscript,
+        "flip_confident": flip_confident, "no_lbr_dev_calibrated": no_lbr_dev_calibrated,
+        "not_torchscript": not_torchscript,
     }
     builders[only]()
 

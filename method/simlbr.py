@@ -5,8 +5,9 @@
 Implements the paper's method on the gym's frozen DINOv3 features
 (data/train_pool/features.npz: 8192 ImageNet-train photos, 8192 SD v1.4 fakes):
 
-* features: the mean of the DINOv3 ViT-B/16 patch tokens (columns 0:768 of
-  the 1536-d gym feature; ``--features`` selects other columns);
+* features: the full 1536-d gym embedding, i.e. the mean of the DINOv3
+  ViT-B/16 patch tokens concatenated with its CLS token (DINO's standard
+  global descriptor; ``--features patch|cls`` selects one half);
 * classifier: two-layer MLP with ReLU (hidden 1024, dropout 0.3);
 * LBR with the paper's pairing (Sec. 12): every epoch iterates over all real
   and all fake training images. A real image contributes its clean latent with
@@ -17,8 +18,8 @@ Implements the paper's method on the gym's frozen DINOv3 features
   lr 1e-4 and weight decay 1e-2, batch size 500, 10 epochs.
 
 The trained MLP is exported as TorchScript to ``<out>/detector.pt``: it maps the
-(N, 1536) gym features to N logits (higher = more likely fake), which is the
-artifact contract the evaluator scores.
+(N, 1536) gym features to N logits (> 0 = generated, i.e. probability > 0.5),
+which is the artifact contract the evaluator scores.
 """
 from __future__ import annotations
 
@@ -134,7 +135,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Train SimLBR and export a TorchScript detector")
     ap.add_argument("--out", type=Path, default=Path("checkpoints/simlbr"))
     ap.add_argument("--pool", type=Path, default=POOL)
-    ap.add_argument("--features", choices=list(COLUMNS), default="patch")
+    ap.add_argument("--features", choices=list(COLUMNS), default="both")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch_size", type=int, default=500)
