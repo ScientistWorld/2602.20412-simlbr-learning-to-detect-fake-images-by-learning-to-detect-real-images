@@ -1,0 +1,68 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "knn_val": {
+          "mean_accuracy": 54.296875,
+          "mean_balanced_accuracy": 54.296875,
+          "mean_real_recall": 26.432291666666668,
+          "mean_fake_recall": 82.16145833333333,
+          "mean_recall_gap": 55.729166666666664,
+          "std": 2.3491690823787392,
+          "reliability": 1.8291041850631875,
+          "wce": 50.9765625
+        }
+      },
+      "details": {
+        "knn_val": {
+          "sd14": {
+            "accuracy": 55.859375,
+            "balanced_accuracy": 55.859375,
+            "real_recall": 24.609375,
+            "fake_recall": 87.109375,
+            "recall_gap": 62.5,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "midjourney": {
+            "accuracy": 50.9765625,
+            "balanced_accuracy": 50.9765625,
+            "real_recall": 28.125,
+            "fake_recall": 73.828125,
+            "recall_gap": 45.703125,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "biggan": {
+            "accuracy": 56.0546875,
+            "balanced_accuracy": 56.0546875,
+            "real_recall": 26.5625,
+            "fake_recall": 85.546875,
+            "recall_gap": 58.984375,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          }
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "split_seed": 260220412,
+        "split_policy": "Per-generator stratified 50/50 deterministic partition; train uses the first half of each shuffled real/fake class.",
+        "generators": [
+          "sd14",
+          "midjourney",
+          "biggan"
+        ],
+        "artifact_paths": {
+          "knn_val": "predictions/knn_val"
+        }
+      }
+    }
+  }
+}

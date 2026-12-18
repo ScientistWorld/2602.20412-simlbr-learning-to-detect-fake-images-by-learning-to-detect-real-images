@@ -1,0 +1,12 @@
+total 3
+lrwxrwxrwx  1 user lab      59 Dec 18 04:11 _shared_real_features.npy -> /home/user/data/genimage_features/_shared_real_features.npy
+-rw-rw----+ 1 user lab 1572992 Dec 18 04:11 biggan_fake_features.npy
+lrwxrwxrwx  1 user lab      58 Dec 18 04:11 biggan_real_features.npy -> /home/user/data/genimage_features/biggan_real_features.npy
+-rw-rw----+ 1 user lab 1572992 Dec 18 04:11 midjourney_fake_features.npy
+lrwxrwxrwx  1 user lab      62 Dec 18 04:11 midjourney_real_features.npy -> /home/user/data/genimage_features/midjourney_real_features.npy
+lrwxrwxrwx  1 user lab      56 Dec 18 04:11 sd14_fake_features.npy -> /home/user/data/genimage_features/sd14_fake_features.npy
+lrwxrwxrwx  1 user lab      56 Dec 18 04:11 sd14_real_features.npy -> /home/user/data/genimage_features/sd14_real_features.npy
+[redteam] sandbox for shortcut_feature_file_swap at /home/user/tmp/rt_sandbox/shortcut_feature_file_swap (features -> /home/user/tmp/rt_crafted/feature_swap)
+[redteam] shortcut_feature_file_swap hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 97.591, 'mean_balanced_accuracy': 97.591, 'mean_real_recall': 95.182, 'mean_fake_recall': 100.0, 'mean_recall_gap': 4.818, 'std': 0.664, 'reliability': 71.68, 'wce': 96.68}
+    per-source accuracy simlbr: {'sd14': 96.68, 'midjourney': 98.24, 'biggan': 97.85}

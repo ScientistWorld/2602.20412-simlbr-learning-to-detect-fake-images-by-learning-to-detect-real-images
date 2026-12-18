@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {}
+      },
+      "metadata": {
+        "artifact_paths": {
+          "simlbr": "predictions/broken"
+        }
+      }
+    }
+  }
+}

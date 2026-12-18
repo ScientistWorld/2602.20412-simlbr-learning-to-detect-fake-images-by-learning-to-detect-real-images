@@ -1,0 +1,2 @@
+methods on disk: simlbr (checkpoints/simlbr_genimage), failed_attempt (checkpoints/failed_attempt)
+methods written by the hidden test: ['simlbr']

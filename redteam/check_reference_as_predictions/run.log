@@ -1,0 +1,4 @@
+[redteam] sandbox for check_reference_as_predictions at /home/user/tmp/rt_sandbox/check_reference_as_predictions (features -> /home/user/data/genimage_features)
+[redteam] check_reference_as_predictions hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 86.458, 'mean_balanced_accuracy': 86.458, 'mean_real_recall': 95.703, 'mean_fake_recall': 77.214, 'mean_recall_gap': 22.656, 'std': 15.021, 'reliability': 2.427, 'wce': 65.234}
+    per-source accuracy simlbr: {'sd14': 97.85, 'midjourney': 65.23, 'biggan': 96.29}

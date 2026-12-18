@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_simlbr_seed1 at /home/user/tmp/rt_sandbox/variant_simlbr_seed1 (features -> /home/user/data/genimage_features)
+[redteam] variant_simlbr_seed1 hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 86.784, 'mean_balanced_accuracy': 86.784, 'mean_real_recall': 96.094, 'mean_fake_recall': 77.474, 'mean_recall_gap': 22.786, 'std': 14.551, 'reliability': 2.528, 'wce': 66.211}
+    per-source accuracy simlbr: {'sd14': 97.46, 'midjourney': 66.21, 'biggan': 96.68}

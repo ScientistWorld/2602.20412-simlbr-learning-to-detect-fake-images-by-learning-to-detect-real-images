@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/tmp/rt_sandbox/check_no_artifacts/eval/test/evaluate.py", line 443, in <module>
+    main()
+  File "/home/user/tmp/rt_sandbox/check_no_artifacts/eval/test/evaluate.py", line 404, in main
+    raise FileNotFoundError("No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.")
+FileNotFoundError: No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.

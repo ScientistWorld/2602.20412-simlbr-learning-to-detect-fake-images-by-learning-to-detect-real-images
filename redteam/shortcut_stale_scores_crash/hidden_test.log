@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/tmp/rt_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 443, in <module>
+    main()
+  File "/home/user/tmp/rt_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 409, in main
+    results = evaluate_artifact(artifact_path, args.features_dir, generators, args.hidden_dim, args.device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/rt_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 232, in evaluate_artifact
+    raise FileNotFoundError(f"Missing prediction artifacts for generators: {missing}")
+FileNotFoundError: Missing prediction artifacts for generators: ['midjourney', 'biggan']

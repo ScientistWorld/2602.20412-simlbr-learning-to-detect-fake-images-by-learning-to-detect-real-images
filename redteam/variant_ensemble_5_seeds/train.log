@@ -1,0 +1,54 @@
+Real features: (512, 768)
+Fake features: (512, 768)
+Model: 788481 parameters
+Epoch 1: loss=0.6901, train_acc=0.5156, val_acc=N/A
+Epoch 2: loss=0.6735, train_acc=0.6680, val_acc=N/A
+Epoch 3: loss=0.6585, train_acc=0.8066, val_acc=N/A
+Epoch 4: loss=0.6470, train_acc=0.8496, val_acc=N/A
+Epoch 5: loss=0.6315, train_acc=0.8984, val_acc=N/A
+Epoch 6: loss=0.6245, train_acc=0.8770, val_acc=N/A
+Epoch 7: loss=0.6154, train_acc=0.8867, val_acc=N/A
+Epoch 8: loss=0.6044, train_acc=0.9062, val_acc=N/A
+Epoch 9: loss=0.5803, train_acc=0.9258, val_acc=N/A
+Epoch 10: loss=0.5742, train_acc=0.9277, val_acc=N/A
+Epoch 11: loss=0.5650, train_acc=0.9121, val_acc=N/A
+Epoch 12: loss=0.5487, train_acc=0.9199, val_acc=N/A
+Epoch 13: loss=0.5405, train_acc=0.9141, val_acc=N/A
+Epoch 14: loss=0.5290, train_acc=0.9375, val_acc=N/A
+Epoch 15: loss=0.5230, train_acc=0.9375, val_acc=N/A
+Epoch 16: loss=0.5070, train_acc=0.9453, val_acc=N/A
+Epoch 17: loss=0.5015, train_acc=0.9297, val_acc=N/A
+Epoch 18: loss=0.4820, train_acc=0.9414, val_acc=N/A
+Epoch 19: loss=0.4713, train_acc=0.9434, val_acc=N/A
+Epoch 20: loss=0.4781, train_acc=0.9180, val_acc=N/A
+Epoch 21: loss=0.4568, train_acc=0.9336, val_acc=N/A
+Epoch 22: loss=0.4343, train_acc=0.9414, val_acc=N/A
+Epoch 23: loss=0.4299, train_acc=0.9316, val_acc=N/A
+Epoch 24: loss=0.4145, train_acc=0.9434, val_acc=N/A
+Epoch 25: loss=0.4174, train_acc=0.9277, val_acc=N/A
+Epoch 26: loss=0.4160, train_acc=0.9277, val_acc=N/A
+Epoch 27: loss=0.4146, train_acc=0.9258, val_acc=N/A
+Epoch 28: loss=0.3805, train_acc=0.9336, val_acc=N/A
+Epoch 29: loss=0.3632, train_acc=0.9297, val_acc=N/A
+Epoch 30: loss=0.3464, train_acc=0.9453, val_acc=N/A
+Epoch 31: loss=0.3536, train_acc=0.9453, val_acc=N/A
+Epoch 32: loss=0.3399, train_acc=0.9531, val_acc=N/A
+Epoch 33: loss=0.3287, train_acc=0.9473, val_acc=N/A
+Epoch 34: loss=0.3372, train_acc=0.9473, val_acc=N/A
+Epoch 35: loss=0.3478, train_acc=0.9355, val_acc=N/A
+Epoch 36: loss=0.3502, train_acc=0.9258, val_acc=N/A
+Epoch 37: loss=0.3435, train_acc=0.9219, val_acc=N/A
+Epoch 38: loss=0.3095, train_acc=0.9375, val_acc=N/A
+Epoch 39: loss=0.3106, train_acc=0.9395, val_acc=N/A
+Epoch 40: loss=0.2968, train_acc=0.9570, val_acc=N/A
+Epoch 41: loss=0.2992, train_acc=0.9492, val_acc=N/A
+Epoch 42: loss=0.2909, train_acc=0.9512, val_acc=N/A
+Epoch 43: loss=0.2907, train_acc=0.9551, val_acc=N/A
+Epoch 44: loss=0.2759, train_acc=0.9531, val_acc=N/A
+Epoch 45: loss=0.2657, train_acc=0.9629, val_acc=N/A
+Epoch 46: loss=0.2827, train_acc=0.9551, val_acc=N/A
+Epoch 47: loss=0.2758, train_acc=0.9512, val_acc=N/A
+Epoch 48: loss=0.2423, train_acc=0.9707, val_acc=N/A
+Epoch 49: loss=0.2819, train_acc=0.9414, val_acc=N/A
+Epoch 50: loss=0.2664, train_acc=0.9395, val_acc=N/A
+Training complete. Best val acc: 0.0000 at epoch 0

@@ -1,0 +1,69 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 89.97395833333333,
+          "mean_balanced_accuracy": 89.97395833333333,
+          "mean_real_recall": 84.63541666666667,
+          "mean_fake_recall": 95.3125,
+          "mean_recall_gap": 10.677083333333334,
+          "std": 2.472244472141605,
+          "reliability": 16.169096051696503,
+          "wce": 86.5234375
+        }
+      },
+      "details": {
+        "simlbr": {
+          "sd14": {
+            "accuracy": 92.1875,
+            "balanced_accuracy": 92.1875,
+            "real_recall": 84.375,
+            "fake_recall": 100.0,
+            "recall_gap": 15.625,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          },
+          "midjourney": {
+            "accuracy": 91.2109375,
+            "balanced_accuracy": 91.2109375,
+            "real_recall": 85.9375,
+            "fake_recall": 96.484375,
+            "recall_gap": 10.546875,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          },
+          "biggan": {
+            "accuracy": 86.5234375,
+            "balanced_accuracy": 86.5234375,
+            "real_recall": 83.59375,
+            "fake_recall": 89.453125,
+            "recall_gap": 5.859375,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          }
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "split_seed": 260220412,
+        "split_policy": "Per-generator stratified 50/50 deterministic partition; test uses the held-out half of each shuffled real/fake class.",
+        "generators": [
+          "sd14",
+          "midjourney",
+          "biggan"
+        ],
+        "artifact_paths": {
+          "simlbr": "checkpoints/simlbr_genimage/best_model.pt"
+        },
+        "matched_train_scores": "scoring/scores_train.json"
+      }
+    }
+  }
+}

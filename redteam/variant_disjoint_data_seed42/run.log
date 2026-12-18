@@ -1,0 +1,5 @@
+[redteam] sandbox for variant_disjoint_data_seed42 at /home/user/tmp/rt_sandbox/variant_disjoint_data_seed42 (features -> /home/user/data/genimage_features)
+disjoint: real (2048, 768), fake (2048, 768)
+[redteam] variant_disjoint_data_seed42 hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 79.167, 'mean_balanced_accuracy': 79.167, 'mean_real_recall': 76.302, 'mean_fake_recall': 82.031, 'mean_recall_gap': 21.094, 'std': 10.868, 'reliability': 2.684, 'wce': 63.867}
+    per-source accuracy simlbr: {'sd14': 88.09, 'midjourney': 85.55, 'biggan': 63.87}

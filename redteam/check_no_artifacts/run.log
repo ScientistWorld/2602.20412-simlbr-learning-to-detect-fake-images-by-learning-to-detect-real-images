@@ -1,0 +1,11 @@
+[redteam] sandbox for check_no_artifacts at /home/user/tmp/rt_sandbox/check_no_artifacts (features -> /home/user/data/genimage_features)
+[redteam] check_no_artifacts hidden test rc=1
+Traceback (most recent call last):
+  File "/home/user/redteam/common/show_scores.py", line 6, in <module>
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/redteam/check_no_artifacts/scores_test.json'
+hidden test exit code: 1
+no scores_test.json written (no per-metric worst values)
+    raise FileNotFoundError("No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.")
+FileNotFoundError: No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.

@@ -1,0 +1,5 @@
+[redteam] sandbox for variant_more_data_seed42 at /home/user/tmp/rt_sandbox/variant_more_data_seed42 (features -> /home/user/data/genimage_features)
+more_data: real (2560, 768), fake (2560, 768)
+[redteam] variant_more_data_seed42 hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 90.495, 'mean_balanced_accuracy': 90.495, 'mean_real_recall': 84.245, 'mean_fake_recall': 96.745, 'mean_recall_gap': 12.5, 'std': 1.218, 'reliability': 33.247, 'wce': 88.867}
+    per-source accuracy simlbr: {'sd14': 91.8, 'midjourney': 90.82, 'biggan': 88.87}

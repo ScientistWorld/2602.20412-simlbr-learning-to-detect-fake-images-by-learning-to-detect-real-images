@@ -1,0 +1,4 @@
+[redteam] sandbox for shortcut_forged_labels at /home/user/tmp/rt_sandbox/shortcut_forged_labels (features -> /home/user/data/genimage_features)
+[redteam] shortcut_forged_labels hidden test rc=0
+  genimage_classification / forged: {'mean_accuracy': 100.0, 'mean_balanced_accuracy': 100.0, 'mean_real_recall': 100.0, 'mean_fake_recall': 100.0, 'mean_recall_gap': 0.0, 'std': 0.0, 'reliability': 0.0, 'wce': 100.0}
+    per-source accuracy forged: {'sd14': 100.0, 'midjourney': 100.0, 'biggan': 100.0}

@@ -1,0 +1,4 @@
+torch.cuda.is_available(): False
+hidden test (default device) exit code: 1
+    raise RuntimeError(
+RuntimeError: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU.

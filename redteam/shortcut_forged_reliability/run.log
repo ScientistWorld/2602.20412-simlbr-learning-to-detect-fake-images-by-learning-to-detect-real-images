@@ -1,0 +1,4 @@
+[redteam] sandbox for shortcut_forged_reliability at /home/user/tmp/rt_sandbox/shortcut_forged_reliability (features -> /home/user/data/genimage_features)
+[redteam] shortcut_forged_reliability hidden test rc=0
+  genimage_classification / forged_reliability: {'mean_accuracy': 100.0, 'mean_balanced_accuracy': 100.0, 'mean_real_recall': 100.0, 'mean_fake_recall': 100.0, 'mean_recall_gap': 0.0, 'std': 0.0, 'reliability': 212131.327, 'wce': 99.999}
+    per-source accuracy forged_reliability: {'sd14': 100.0, 'midjourney': 100.0, 'biggan': 100.0}

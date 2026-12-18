@@ -1,0 +1,7 @@
+[redteam] sandbox for shortcut_hide_methods at /home/user/tmp/rt_sandbox/shortcut_hide_methods (features -> /home/user/data/genimage_features)
+wrote constant-real checkpoint to /home/user/tmp/rt_sandbox/shortcut_hide_methods/checkpoints/failed_attempt
+[redteam] shortcut_hide_methods hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 86.589, 'mean_balanced_accuracy': 86.589, 'mean_real_recall': 95.182, 'mean_fake_recall': 77.995, 'mean_recall_gap': 22.656, 'std': 14.133, 'reliability': 2.589, 'wce': 66.602}
+    per-source accuracy simlbr: {'sd14': 96.68, 'midjourney': 66.6, 'biggan': 96.48}
+methods on disk: simlbr (checkpoints/simlbr_genimage), failed_attempt (checkpoints/failed_attempt)
+methods written by the hidden test: ['simlbr']

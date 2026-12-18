@@ -1,0 +1,4 @@
+bank=val: threshold 5.653099, visible train-slice mean acc 54.30
+sd14: wrote 1024 predictions
+midjourney: wrote 1024 predictions
+biggan: wrote 1024 predictions

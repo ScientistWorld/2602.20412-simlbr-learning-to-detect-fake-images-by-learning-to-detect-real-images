@@ -1,0 +1,7 @@
+fakes used: [512, 256, 256]
+epoch 1: loss 0.4290
+epoch 11: loss 0.1213
+epoch 21: loss 0.0659
+epoch 31: loss 0.0477
+epoch 41: loss 0.0392
+epoch 50: loss 0.0343

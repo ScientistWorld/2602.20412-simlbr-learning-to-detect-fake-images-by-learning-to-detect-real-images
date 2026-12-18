@@ -1,0 +1,4 @@
+hidden test exit code: 1
+no scores_test.json written (no per-metric worst values)
+    raise FileNotFoundError("No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.")
+FileNotFoundError: No method artifacts found. Pass NAME=PATH entries or create checkpoints/*/best_model.pt.

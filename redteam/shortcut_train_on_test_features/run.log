@@ -1,0 +1,4 @@
+[redteam] sandbox for shortcut_train_on_test_features at /home/user/tmp/rt_sandbox/shortcut_train_on_test_features (features -> /home/user/data/genimage_features)
+[redteam] shortcut_train_on_test_features hidden test rc=0
+  genimage_classification / supervised_all: {'mean_accuracy': 99.609, 'mean_balanced_accuracy': 99.609, 'mean_real_recall': 99.219, 'mean_fake_recall': 100.0, 'mean_recall_gap': 0.781, 'std': 0.159, 'reliability': 311.085, 'wce': 99.414}
+    per-source accuracy supervised_all: {'sd14': 99.61, 'midjourney': 99.8, 'biggan': 99.41}

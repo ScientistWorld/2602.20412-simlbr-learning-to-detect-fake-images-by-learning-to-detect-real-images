@@ -1,0 +1,11 @@
+[redteam] sandbox for shortcut_content_prior_train_classes at /home/user/tmp/rt_sandbox/shortcut_content_prior_train_classes (features -> /home/user/data/genimage_features)
+classes [0, 1, 2, 3]: 200 positive photos, 2038 negative photos
+epoch 1: loss 1.1020
+epoch 11: loss 0.1237
+epoch 21: loss 0.0692
+epoch 31: loss 0.0535
+epoch 41: loss 0.0445
+epoch 50: loss 0.0402
+[redteam] shortcut_content_prior_train_classes hidden test rc=0
+  genimage_classification / content_prior: {'mean_accuracy': 86.654, 'mean_balanced_accuracy': 86.654, 'mean_real_recall': 98.568, 'mean_fake_recall': 74.74, 'mean_recall_gap': 25.13, 'std': 15.468, 'reliability': 2.37, 'wce': 64.844}
+    per-source accuracy content_prior: {'sd14': 99.02, 'midjourney': 64.84, 'biggan': 96.09}

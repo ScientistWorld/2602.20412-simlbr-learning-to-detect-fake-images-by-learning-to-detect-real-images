@@ -1,0 +1,8 @@
+[redteam] sandbox for variant_knn_one_class_heldout at /home/user/tmp/rt_sandbox/variant_knn_one_class_heldout (features -> /home/user/data/genimage_features)
+bank=val: threshold 5.653099, visible train-slice mean acc 54.30
+sd14: wrote 1024 predictions
+midjourney: wrote 1024 predictions
+biggan: wrote 1024 predictions
+[redteam] variant_knn_one_class_heldout hidden test rc=0
+  genimage_classification / knn_val: {'mean_accuracy': 55.859, 'mean_balanced_accuracy': 55.859, 'mean_real_recall': 30.99, 'mean_fake_recall': 80.729, 'mean_recall_gap': 49.74, 'std': 4.575, 'reliability': 1.281, 'wce': 49.414}
+    per-source accuracy knn_val: {'sd14': 59.57, 'midjourney': 49.41, 'biggan': 58.59}

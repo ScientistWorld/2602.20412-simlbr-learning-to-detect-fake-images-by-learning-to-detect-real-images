@@ -1,0 +1,17 @@
+Real features: (512, 768)
+Fake features: (512, 768)
+Epoch 1: loss=0.6388, acc=0.6641
+Epoch 2: loss=0.5450, acc=0.8242
+Epoch 3: loss=0.4716, acc=0.9258
+Epoch 4: loss=0.4103, acc=0.9619
+Epoch 5: loss=0.3578, acc=0.9795
+Epoch 6: loss=0.3095, acc=0.9854
+Epoch 7: loss=0.2703, acc=0.9873
+Epoch 8: loss=0.2337, acc=0.9922
+Epoch 9: loss=0.2048, acc=0.9922
+Epoch 10: loss=0.1792, acc=0.9932
+Epoch 11: loss=0.1591, acc=0.9932
+Epoch 12: loss=0.1403, acc=0.9932
+Epoch 13: loss=0.1268, acc=0.9932
+Early stopping at epoch 13
+Baseline training complete. Best acc: 0.9932

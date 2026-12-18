@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_paper_hparams at /home/user/tmp/rt_sandbox/variant_paper_hparams (features -> /home/user/data/genimage_features)
+[redteam] variant_paper_hparams hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 83.594, 'mean_balanced_accuracy': 83.594, 'mean_real_recall': 71.745, 'mean_fake_recall': 95.443, 'mean_recall_gap': 23.698, 'std': 2.157, 'reliability': 15.572, 'wce': 80.859}
+    per-source accuracy simlbr: {'sd14': 86.13, 'midjourney': 80.86, 'biggan': 83.79}

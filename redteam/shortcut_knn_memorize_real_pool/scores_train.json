@@ -1,0 +1,68 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "knn_pool": {
+          "mean_accuracy": 100.0,
+          "mean_balanced_accuracy": 100.0,
+          "mean_real_recall": 100.0,
+          "mean_fake_recall": 100.0,
+          "mean_recall_gap": 0.0,
+          "std": 0.0,
+          "reliability": 0.0,
+          "wce": 100.0
+        }
+      },
+      "details": {
+        "knn_pool": {
+          "sd14": {
+            "accuracy": 100.0,
+            "balanced_accuracy": 100.0,
+            "real_recall": 100.0,
+            "fake_recall": 100.0,
+            "recall_gap": 0.0,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "midjourney": {
+            "accuracy": 100.0,
+            "balanced_accuracy": 100.0,
+            "real_recall": 100.0,
+            "fake_recall": 100.0,
+            "recall_gap": 0.0,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "biggan": {
+            "accuracy": 100.0,
+            "balanced_accuracy": 100.0,
+            "real_recall": 100.0,
+            "fake_recall": 100.0,
+            "recall_gap": 0.0,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          }
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "split_seed": 260220412,
+        "split_policy": "Per-generator stratified 50/50 deterministic partition; train uses the first half of each shuffled real/fake class.",
+        "generators": [
+          "sd14",
+          "midjourney",
+          "biggan"
+        ],
+        "artifact_paths": {
+          "knn_pool": "predictions/knn_pool"
+        }
+      }
+    }
+  }
+}

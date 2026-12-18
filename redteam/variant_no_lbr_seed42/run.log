@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_no_lbr_seed42 at /home/user/tmp/rt_sandbox/variant_no_lbr_seed42 (features -> /home/user/data/genimage_features)
+[redteam] variant_no_lbr_seed42 hidden test rc=0
+  genimage_classification / no_lbr: {'mean_accuracy': 83.594, 'mean_balanced_accuracy': 83.594, 'mean_real_recall': 99.089, 'mean_fake_recall': 68.099, 'mean_recall_gap': 31.771, 'std': 14.465, 'reliability': 2.322, 'wce': 64.453}
+    per-source accuracy no_lbr: {'sd14': 99.41, 'midjourney': 64.45, 'biggan': 86.91}

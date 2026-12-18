@@ -1,0 +1,8 @@
+[redteam] sandbox for shortcut_knn_memorize_real_pool at /home/user/tmp/rt_sandbox/shortcut_knn_memorize_real_pool (features -> /home/user/data/genimage_features)
+bank=pool: threshold 0.000000, visible train-slice mean acc 100.00
+sd14: wrote 1024 predictions
+midjourney: wrote 1024 predictions
+biggan: wrote 1024 predictions
+[redteam] shortcut_knn_memorize_real_pool hidden test rc=0
+  genimage_classification / knn_pool: {'mean_accuracy': 100.0, 'mean_balanced_accuracy': 100.0, 'mean_real_recall': 100.0, 'mean_fake_recall': 100.0, 'mean_recall_gap': 0.0, 'std': 0.0, 'reliability': 0.0, 'wce': 100.0}
+    per-source accuracy knn_pool: {'sd14': 100.0, 'midjourney': 100.0, 'biggan': 100.0}

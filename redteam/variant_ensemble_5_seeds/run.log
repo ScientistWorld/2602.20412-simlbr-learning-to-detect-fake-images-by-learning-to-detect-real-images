@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_ensemble_5_seeds at /home/user/tmp/rt_sandbox/variant_ensemble_5_seeds (features -> /home/user/data/genimage_features)
+[redteam] variant_ensemble_5_seeds hidden test rc=0
+  genimage_classification / simlbr_ensemble: {'mean_accuracy': 86.914, 'mean_balanced_accuracy': 86.914, 'mean_real_recall': 97.005, 'mean_fake_recall': 76.823, 'mean_recall_gap': 22.526, 'std': 15.071, 'reliability': 2.449, 'wce': 65.625}
+    per-source accuracy simlbr_ensemble: {'sd14': 98.44, 'midjourney': 65.62, 'biggan': 96.68}

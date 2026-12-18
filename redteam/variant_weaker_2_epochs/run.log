@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_weaker_2_epochs at /home/user/tmp/rt_sandbox/variant_weaker_2_epochs (features -> /home/user/data/genimage_features)
+[redteam] variant_weaker_2_epochs hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 81.51, 'mean_balanced_accuracy': 81.51, 'mean_real_recall': 67.839, 'mean_fake_recall': 95.182, 'mean_recall_gap': 27.344, 'std': 2.335, 'reliability': 13.497, 'wce': 78.906}
+    per-source accuracy simlbr: {'sd14': 84.57, 'midjourney': 81.05, 'biggan': 78.91}

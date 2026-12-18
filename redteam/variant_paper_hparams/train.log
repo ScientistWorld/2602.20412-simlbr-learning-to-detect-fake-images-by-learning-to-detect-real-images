@@ -1,0 +1,14 @@
+Real features: (512, 768)
+Fake features: (512, 768)
+Model: 788481 parameters
+Epoch 1: loss=0.6979, train_acc=0.4336, val_acc=N/A
+Epoch 2: loss=0.6908, train_acc=0.5273, val_acc=N/A
+Epoch 3: loss=0.6815, train_acc=0.6680, val_acc=N/A
+Epoch 4: loss=0.6776, train_acc=0.6855, val_acc=N/A
+Epoch 5: loss=0.6728, train_acc=0.6953, val_acc=N/A
+Epoch 6: loss=0.6651, train_acc=0.7441, val_acc=N/A
+Epoch 7: loss=0.6635, train_acc=0.7578, val_acc=N/A
+Epoch 8: loss=0.6617, train_acc=0.7637, val_acc=N/A
+Epoch 9: loss=0.6579, train_acc=0.7695, val_acc=N/A
+Epoch 10: loss=0.6482, train_acc=0.8262, val_acc=N/A
+Training complete. Best val acc: 0.0000 at epoch 0

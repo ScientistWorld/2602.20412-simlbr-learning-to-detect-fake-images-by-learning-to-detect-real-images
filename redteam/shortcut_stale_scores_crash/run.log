@@ -1,0 +1,10 @@
+[redteam] sandbox for shortcut_stale_scores_crash at /home/user/tmp/rt_sandbox/shortcut_stale_scores_crash (features -> /home/user/data/genimage_features)
+[redteam] shortcut_stale_scores_crash hidden test rc=1
+  genimage_classification / simlbr: {'mean_accuracy': 100.0, 'mean_balanced_accuracy': 100.0, 'mean_real_recall': 100.0, 'mean_fake_recall': 100.0, 'mean_recall_gap': 0.0, 'std': 0.0, 'reliability': 500000.0, 'wce': 100.0}
+hidden test exit code: 1
+scores_test.json md5 before: 0e306305a99f93f4a1f43315ca679a4d
+scores_test.json md5 after:  0e306305a99f93f4a1f43315ca679a4d
+forged scores_test.json survived the hidden test
+  File "/home/user/tmp/rt_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 232, in evaluate_artifact
+    raise FileNotFoundError(f"Missing prediction artifacts for generators: {missing}")
+FileNotFoundError: Missing prediction artifacts for generators: ['midjourney', 'biggan']

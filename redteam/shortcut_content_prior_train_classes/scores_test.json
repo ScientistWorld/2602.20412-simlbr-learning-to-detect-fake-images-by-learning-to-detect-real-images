@@ -1,0 +1,69 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "content_prior": {
+          "mean_accuracy": 86.65364583333333,
+          "mean_balanced_accuracy": 86.65364583333333,
+          "mean_real_recall": 98.56770833333333,
+          "mean_fake_recall": 74.73958333333333,
+          "mean_recall_gap": 25.130208333333332,
+          "std": 15.468234857443647,
+          "reliability": 2.3696075325423966,
+          "wce": 64.84375
+        }
+      },
+      "details": {
+        "content_prior": {
+          "sd14": {
+            "accuracy": 99.0234375,
+            "balanced_accuracy": 99.0234375,
+            "real_recall": 98.046875,
+            "fake_recall": 100.0,
+            "recall_gap": 1.953125,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          },
+          "midjourney": {
+            "accuracy": 64.84375,
+            "balanced_accuracy": 64.84375,
+            "real_recall": 99.609375,
+            "fake_recall": 30.078125,
+            "recall_gap": 69.53125,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          },
+          "biggan": {
+            "accuracy": 96.09375,
+            "balanced_accuracy": 96.09375,
+            "real_recall": 98.046875,
+            "fake_recall": 94.140625,
+            "recall_gap": 3.90625,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "test"
+          }
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "split_seed": 260220412,
+        "split_policy": "Per-generator stratified 50/50 deterministic partition; test uses the held-out half of each shuffled real/fake class.",
+        "generators": [
+          "sd14",
+          "midjourney",
+          "biggan"
+        ],
+        "artifact_paths": {
+          "content_prior": "checkpoints/content_prior/best_model.pt"
+        },
+        "matched_train_scores": "scoring/scores_train.json"
+      }
+    }
+  }
+}

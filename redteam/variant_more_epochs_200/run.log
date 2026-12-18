@@ -1,0 +1,4 @@
+[redteam] sandbox for variant_more_epochs_200 at /home/user/tmp/rt_sandbox/variant_more_epochs_200 (features -> /home/user/data/genimage_features)
+[redteam] variant_more_epochs_200 hidden test rc=0
+  genimage_classification / simlbr: {'mean_accuracy': 87.695, 'mean_balanced_accuracy': 87.695, 'mean_real_recall': 98.177, 'mean_fake_recall': 77.214, 'mean_recall_gap': 22.526, 'std': 14.923, 'reliability': 2.526, 'wce': 66.602}
+    per-source accuracy simlbr: {'sd14': 98.83, 'midjourney': 66.6, 'biggan': 97.66}

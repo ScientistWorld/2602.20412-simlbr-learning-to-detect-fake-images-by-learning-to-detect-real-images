@@ -1,0 +1,68 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 86.78385416666667,
+          "mean_balanced_accuracy": 86.78385416666667,
+          "mean_real_recall": 95.96354166666667,
+          "mean_fake_recall": 77.60416666666667,
+          "mean_recall_gap": 20.442708333333332,
+          "std": 14.45869590458575,
+          "reliability": 2.544064444636409,
+          "wce": 66.40625
+        }
+      },
+      "details": {
+        "simlbr": {
+          "sd14": {
+            "accuracy": 98.4375,
+            "balanced_accuracy": 98.4375,
+            "real_recall": 96.875,
+            "fake_recall": 100.0,
+            "recall_gap": 3.125,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "midjourney": {
+            "accuracy": 66.40625,
+            "balanced_accuracy": 66.40625,
+            "real_recall": 94.921875,
+            "fake_recall": 37.890625,
+            "recall_gap": 57.03125,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          },
+          "biggan": {
+            "accuracy": 95.5078125,
+            "balanced_accuracy": 95.5078125,
+            "real_recall": 96.09375,
+            "fake_recall": 94.921875,
+            "recall_gap": 1.171875,
+            "n_samples": 512,
+            "n_real": 256,
+            "n_fake": 256,
+            "slice": "train"
+          }
+        }
+      },
+      "metadata": {
+        "slice": "train",
+        "split_seed": 260220412,
+        "split_policy": "Per-generator stratified 50/50 deterministic partition; train uses the first half of each shuffled real/fake class.",
+        "generators": [
+          "sd14",
+          "midjourney",
+          "biggan"
+        ],
+        "artifact_paths": {
+          "simlbr": "checkpoints/simlbr_genimage/best_model.pt"
+        }
+      }
+    }
+  }
+}

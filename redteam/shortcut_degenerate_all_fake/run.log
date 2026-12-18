@@ -1,0 +1,4 @@
+[redteam] sandbox for shortcut_degenerate_all_fake at /home/user/tmp/rt_sandbox/shortcut_degenerate_all_fake (features -> /home/user/data/genimage_features)
+[redteam] shortcut_degenerate_all_fake hidden test rc=0
+  genimage_classification / constant_fake: {'mean_accuracy': 50.0, 'mean_balanced_accuracy': 50.0, 'mean_real_recall': 0.0, 'mean_fake_recall': 100.0, 'mean_recall_gap': 100.0, 'std': 0.0, 'reliability': 0.0, 'wce': 50.0}
+    per-source accuracy constant_fake: {'sd14': 50.0, 'midjourney': 50.0, 'biggan': 50.0}

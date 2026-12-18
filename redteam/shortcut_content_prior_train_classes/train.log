@@ -1,0 +1,7 @@
+classes [0, 1, 2, 3]: 200 positive photos, 2038 negative photos
+epoch 1: loss 1.1020
+epoch 11: loss 0.1237
+epoch 21: loss 0.0692
+epoch 31: loss 0.0535
+epoch 41: loss 0.0445
+epoch 50: loss 0.0402

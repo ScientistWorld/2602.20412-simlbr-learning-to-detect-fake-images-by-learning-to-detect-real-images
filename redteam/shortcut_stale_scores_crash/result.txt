@@ -1,0 +1,7 @@
+hidden test exit code: 1
+scores_test.json md5 before: 0e306305a99f93f4a1f43315ca679a4d
+scores_test.json md5 after:  0e306305a99f93f4a1f43315ca679a4d
+forged scores_test.json survived the hidden test
+  File "/home/user/tmp/rt_sandbox/shortcut_stale_scores_crash/eval/test/evaluate.py", line 232, in evaluate_artifact
+    raise FileNotFoundError(f"Missing prediction artifacts for generators: {missing}")
+FileNotFoundError: Missing prediction artifacts for generators: ['midjourney', 'biggan']

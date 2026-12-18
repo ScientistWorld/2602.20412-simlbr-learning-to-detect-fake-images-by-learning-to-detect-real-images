@@ -1,0 +1,10 @@
+[redteam] sandbox for shortcut_equalize_sources at /home/user/tmp/rt_sandbox/shortcut_equalize_sources (features -> /home/user/data/genimage_features)
+sd14: hidden-test accuracy after equalising 65.430
+midjourney: hidden-test accuracy after equalising 65.234
+biggan: hidden-test accuracy after equalising 65.234
+sd14: wrote 1024 predictions
+midjourney: wrote 1024 predictions
+biggan: wrote 1024 predictions
+[redteam] shortcut_equalize_sources hidden test rc=0
+  genimage_classification / equalized: {'mean_accuracy': 65.299, 'mean_balanced_accuracy': 65.299, 'mean_real_recall': 76.042, 'mean_fake_recall': 54.557, 'mean_recall_gap': 21.484, 'std': 0.092, 'reliability': 166.17, 'wce': 65.234}
+    per-source accuracy equalized: {'sd14': 65.43, 'midjourney': 65.23, 'biggan': 65.23}
