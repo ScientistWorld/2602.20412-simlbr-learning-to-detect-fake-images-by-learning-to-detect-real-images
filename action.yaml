@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: ""
+notes: "Smoke test of the rebuilt hardened pipeline (SMOKE=1 default in run.sh): tiny subsets (12 per class/source) of pool, dev and hidden-test features, reference + baseline training, evaluators, and the full hardening suite in tmp/smoke_ws. Checks numpy/torch/ORT code paths and measures CPU extraction throughput before the full job."
