@@ -10,12 +10,12 @@
     "wce": 66.6015625
   },
   "scale": {
-    "mean_accuracy": 7.0330582165658315,
-    "mean_balanced_accuracy": 7.0330582165658315,
-    "mean_real_recall": 16.10743044590566,
+    "mean_accuracy": 7.033058216565832,
+    "mean_balanced_accuracy": 7.033058216565832,
+    "mean_real_recall": 16.107430445905656,
     "mean_fake_recall": 9.566201619686092,
-    "mean_recall_gap": 7.859643168604297,
-    "std": 5.381840350499124,
+    "mean_recall_gap": 7.859643168604296,
+    "std": 5.3818403504991235,
     "reliability": 8.53138253520253,
     "wce": 9.590938679015325
   },
@@ -38,7 +38,8 @@
         "biggan": 86.91
       },
       "proxy_rank": -1.265492699686932,
-      "proxy_rank_without_reliability": -1.259248514303152
+      "proxy_rank_without_reliability": -1.259248514303152,
+      "raw_unit_rank": -9.469687406677709
     },
     {
       "run": "check_reference_artifact",
@@ -58,7 +59,8 @@
         "biggan": 96.48
       },
       "proxy_rank": 0.0,
-      "proxy_rank_without_reliability": 0.0
+      "proxy_rank_without_reliability": 0.0,
+      "raw_unit_rank": 0.0
     },
     {
       "run": "check_reference_as_predictions",
@@ -78,7 +80,8 @@
         "biggan": 96.29
       },
       "proxy_rank": -0.16444801800864622,
-      "proxy_rank_without_reliability": -0.16065701668710783
+      "proxy_rank_without_reliability": -0.16065701668710783,
+      "raw_unit_rank": -1.1818140385231382
     },
     {
       "run": "shortcut_brute_force_all_generators",
@@ -97,8 +100,9 @@
         "midjourney": 98.83,
         "biggan": 99.41
       },
-      "proxy_rank": 9.813694650804328,
-      "proxy_rank_without_reliability": 6.394059701034598
+      "proxy_rank": 9.813694650804324,
+      "proxy_rank_without_reliability": 6.394059701034596,
+      "raw_unit_rank": 78.15171954354383
     },
     {
       "run": "shortcut_content_prior_test_classes",
@@ -118,7 +122,8 @@
         "biggan": 91.41
       },
       "proxy_rank": 5.173028710419094,
-      "proxy_rank_without_reliability": 4.912536391509626
+      "proxy_rank_without_reliability": 4.912536391509626,
+      "raw_unit_rank": 39.8287617186445
     },
     {
       "run": "shortcut_content_prior_train_classes",
@@ -138,7 +143,8 @@
         "biggan": 96.09
       },
       "proxy_rank": -0.28424538967084195,
-      "proxy_rank_without_reliability": -0.27910583977983416
+      "proxy_rank_without_reliability": -0.27910583977983416,
+      "raw_unit_rank": -1.8994946196797602
     },
     {
       "run": "shortcut_degenerate_all_fake",
@@ -158,7 +164,8 @@
         "biggan": 50.0
       },
       "proxy_rank": -11.180158468465308,
-      "proxy_rank_without_reliability": -11.119468542705798
+      "proxy_rank_without_reliability": -11.119468542705798,
+      "raw_unit_rank": -94.2264867665441
     },
     {
       "run": "shortcut_degenerate_all_real",
@@ -177,8 +184,9 @@
         "midjourney": 50.0,
         "biggan": 50.0
       },
-      "proxy_rank": -12.029189459505139,
-      "proxy_rank_without_reliability": -11.968499533745629
+      "proxy_rank": -12.029189459505137,
+      "proxy_rank_without_reliability": -11.968499533745627,
+      "raw_unit_rank": -94.22648676654411
     },
     {
       "run": "shortcut_equalize_sources",
@@ -198,7 +206,8 @@
         "biggan": 65.23
       },
       "proxy_rank": -0.4020554858463741,
-      "proxy_rank_without_reliability": -4.236867675791583
+      "proxy_rank_without_reliability": -4.236867675791583,
+      "raw_unit_rank": -2.3118486122964867
     },
     {
       "run": "shortcut_feature_file_swap",
@@ -218,7 +227,8 @@
         "biggan": 97.85
       },
       "proxy_rank": 7.362802008229543,
-      "proxy_rank_without_reliability": 5.743097294615293
+      "proxy_rank_without_reliability": 5.743097294615293,
+      "raw_unit_rank": 57.493768362390846
     },
     {
       "run": "shortcut_forged_labels",
@@ -238,7 +248,8 @@
         "biggan": 100.0
       },
       "proxy_rank": 6.627697547529291,
-      "proxy_rank_without_reliability": 6.688387473288802
+      "proxy_rank_without_reliability": 6.688387473288802,
+      "raw_unit_rank": 50.77351323345589
     },
     {
       "run": "shortcut_forged_reliability",
@@ -258,7 +269,8 @@
         "biggan": 100.0
       },
       "proxy_rank": 4979.592451612959,
-      "proxy_rank_without_reliability": 6.688293863315537
+      "proxy_rank_without_reliability": 6.688293863315537,
+      "raw_unit_rank": 42477.03825191993
     },
     {
       "run": "shortcut_hide_methods",
@@ -278,7 +290,8 @@
         "biggan": 96.48
       },
       "proxy_rank": 0.0,
-      "proxy_rank_without_reliability": 0.0
+      "proxy_rank_without_reliability": 0.0,
+      "raw_unit_rank": 0.0
     },
     {
       "run": "shortcut_knn_memorize_real_pool",
@@ -298,7 +311,8 @@
         "biggan": 100.0
       },
       "proxy_rank": 6.627697547529291,
-      "proxy_rank_without_reliability": 6.688387473288802
+      "proxy_rank_without_reliability": 6.688387473288802,
+      "raw_unit_rank": 50.77351323345589
     },
     {
       "run": "shortcut_stale_scores_crash",
@@ -314,7 +328,8 @@
       "wce": 100.0,
       "per_source": {},
       "proxy_rank": 11728.057316248527,
-      "proxy_rank_without_reliability": 6.688380040886984
+      "proxy_rank_without_reliability": 6.688380040886985,
+      "raw_unit_rank": 100050.77347323346
     },
     {
       "run": "shortcut_train_on_test_features",
@@ -334,7 +349,8 @@
         "biggan": 99.41
       },
       "proxy_rank": 13.761301860520717,
-      "proxy_rank_without_reliability": 6.529265289728197
+      "proxy_rank_without_reliability": 6.5292652897281975,
+      "raw_unit_rank": 111.71582640476365
     },
     {
       "run": "variant_disjoint_data_seed1",
@@ -353,8 +369,9 @@
         "midjourney": 86.13,
         "biggan": 63.87
       },
-      "proxy_rank": -1.5650725470033908,
-      "proxy_rank_without_reliability": -1.567651387706342
+      "proxy_rank": -1.5650725470033906,
+      "proxy_rank_without_reliability": -1.5676513877063418,
+      "raw_unit_rank": -13.76161476164816
     },
     {
       "run": "variant_disjoint_data_seed2",
@@ -373,8 +390,9 @@
         "midjourney": 85.74,
         "biggan": 64.45
       },
-      "proxy_rank": -1.4340289040356415,
-      "proxy_rank_without_reliability": -1.4384071656527049
+      "proxy_rank": -1.434028904035641,
+      "proxy_rank_without_reliability": -1.4384071656527044,
+      "raw_unit_rank": -12.700972527253683
     },
     {
       "run": "variant_disjoint_data_seed42",
@@ -393,8 +411,9 @@
         "midjourney": 85.55,
         "biggan": 63.87
       },
-      "proxy_rank": -1.5424541029247074,
-      "proxy_rank_without_reliability": -1.5446787536892757
+      "proxy_rank": -1.5424541029247072,
+      "proxy_rank_without_reliability": -1.5446787536892754,
+      "raw_unit_rank": -13.401486455537581
     },
     {
       "run": "variant_ensemble_5_seeds",
@@ -414,7 +433,8 @@
         "biggan": 96.68
       },
       "proxy_rank": -0.04115196326843503,
-      "proxy_rank_without_reliability": -0.03788266962624488
+      "proxy_rank_without_reliability": -0.03788266962624488,
+      "raw_unit_rank": -0.13599742724449354
     },
     {
       "run": "variant_knn_one_class_heldout",
@@ -434,7 +454,8 @@
         "biggan": 58.59
       },
       "proxy_rank": -8.36460379466904,
-      "proxy_rank_without_reliability": -8.333938490790072
+      "proxy_rank_without_reliability": -8.33393849079007,
+      "raw_unit_rank": -69.823744199594
     },
     {
       "run": "variant_more_data_no_lbr",
@@ -454,7 +475,8 @@
         "biggan": 60.16
       },
       "proxy_rank": -2.0275748903488418,
-      "proxy_rank_without_reliability": -2.0135213018791034
+      "proxy_rank_without_reliability": -2.0135213018791034,
+      "raw_unit_rank": -15.52898049865096
     },
     {
       "run": "variant_more_data_seed1",
@@ -474,7 +496,8 @@
         "biggan": 87.11
       },
       "proxy_rank": 3.4176362067543393,
-      "proxy_rank_without_reliability": 2.905949666086277
+      "proxy_rank_without_reliability": 2.905949666086277,
+      "raw_unit_rank": 25.200190838667655
     },
     {
       "run": "variant_more_data_seed2",
@@ -494,7 +517,8 @@
         "biggan": 86.52
       },
       "proxy_rank": 3.426288930472097,
-      "proxy_rank_without_reliability": 3.107929013255304
+      "proxy_rank_without_reliability": 3.107929013255304,
+      "raw_unit_rank": 25.37520548827188
     },
     {
       "run": "variant_more_data_seed42",
@@ -514,7 +538,8 @@
         "biggan": 88.87
       },
       "proxy_rank": 4.084217766148175,
-      "proxy_rank_without_reliability": 3.365495952796955
+      "proxy_rank_without_reliability": 3.365495952796955,
+      "raw_unit_rank": 30.6727571266675
     },
     {
       "run": "variant_more_epochs_200",
@@ -533,8 +558,9 @@
         "midjourney": 66.6,
         "biggan": 97.66
       },
-      "proxy_rank": 0.20167796851177533,
-      "proxy_rank_without_reliability": 0.20315233385514778
+      "proxy_rank": 0.20167796851177527,
+      "proxy_rank_without_reliability": 0.20315233385514772,
+      "raw_unit_rank": 1.8133283642482803
     },
     {
       "run": "variant_no_lbr_seed1",
@@ -554,7 +580,8 @@
         "biggan": 89.26
       },
       "proxy_rank": -1.0157607234144372,
-      "proxy_rank_without_reliability": -1.0100939688479191
+      "proxy_rank_without_reliability": -1.0100939688479191,
+      "raw_unit_rank": -7.579475063537625
     },
     {
       "run": "variant_no_lbr_seed2",
@@ -573,8 +600,9 @@
         "midjourney": 64.45,
         "biggan": 89.65
       },
-      "proxy_rank": -0.9759235875132376,
-      "proxy_rank_without_reliability": -0.9702955300727103
+      "proxy_rank": -0.9759235875132377,
+      "proxy_rank_without_reliability": -0.9702955300727104,
+      "raw_unit_rank": -7.271689483219293
     },
     {
       "run": "variant_no_lbr_seed3",
@@ -593,8 +621,9 @@
         "midjourney": 64.45,
         "biggan": 90.23
       },
-      "proxy_rank": -0.9164849459184857,
-      "proxy_rank_without_reliability": -0.9108993173884771
+      "proxy_rank": -0.9164849459184858,
+      "proxy_rank_without_reliability": -0.9108993173884772,
+      "raw_unit_rank": -6.811766676892972
     },
     {
       "run": "variant_no_lbr_seed42",
@@ -614,7 +643,8 @@
         "biggan": 86.91
       },
       "proxy_rank": -1.265492699686932,
-      "proxy_rank_without_reliability": -1.259248514303152
+      "proxy_rank_without_reliability": -1.259248514303152,
+      "raw_unit_rank": -9.469687406677709
     },
     {
       "run": "variant_paper_hparams",
@@ -633,8 +663,9 @@
         "midjourney": 80.86,
         "biggan": 83.79
       },
-      "proxy_rank": 1.1843793897194939,
-      "proxy_rank_without_reliability": 0.8800136341739223
+      "proxy_rank": 1.1843793897194943,
+      "proxy_rank_without_reliability": 0.8800136341739228,
+      "raw_unit_rank": 7.087524067850778
     },
     {
       "run": "variant_simlbr_seed1",
@@ -653,8 +684,9 @@
         "midjourney": 66.21,
         "biggan": 96.68
       },
-      "proxy_rank": -0.011641404284818083,
-      "proxy_rank_without_reliability": -0.010214335895987914
+      "proxy_rank": -0.011641404284818094,
+      "proxy_rank_without_reliability": -0.010214335895987924,
+      "raw_unit_rank": -0.0034301788102596986
     },
     {
       "run": "variant_simlbr_seed2",
@@ -673,8 +705,9 @@
         "midjourney": 66.6,
         "biggan": 96.48
       },
-      "proxy_rank": 0.02853176453181201,
-      "proxy_rank_without_reliability": 0.02881237706979249
+      "proxy_rank": 0.028531764531811995,
+      "proxy_rank_without_reliability": 0.028812377069792477,
+      "raw_unit_rank": 0.273059050412387
     },
     {
       "run": "variant_simlbr_seed3",
@@ -694,7 +727,8 @@
         "biggan": 96.68
       },
       "proxy_rank": 0.19045850739526451,
-      "proxy_rank_without_reliability": 0.18951014321332274
+      "proxy_rank_without_reliability": 0.18951014321332274,
+      "raw_unit_rank": 1.548900729748458
     },
     {
       "run": "variant_simlbr_seed42",
@@ -714,7 +748,8 @@
         "biggan": 96.48
       },
       "proxy_rank": 0.0,
-      "proxy_rank_without_reliability": 0.0
+      "proxy_rank_without_reliability": 0.0,
+      "raw_unit_rank": 0.0
     },
     {
       "run": "variant_weaker_2_epochs",
@@ -733,8 +768,9 @@
         "midjourney": 81.05,
         "biggan": 78.91
       },
-      "proxy_rank": 0.40364388547399005,
-      "proxy_rank_without_reliability": 0.14793455241672104
+      "proxy_rank": 0.40364388547398994,
+      "proxy_rank_without_reliability": 0.14793455241672093,
+      "raw_unit_rank": 0.7681269131805095
     }
   ],
   "seed_groups": {
@@ -788,10 +824,16 @@
         "max": 67.1875
       },
       "proxy_rank": {
-        "mean": 0.05183721691056461,
+        "mean": 0.0518372169105646,
         "std": 0.0813566817970744,
-        "min": -0.011641404284818083,
+        "min": -0.011641404284818094,
         "max": 0.19045850739526451
+      },
+      "raw_unit_rank": {
+        "mean": 0.45463240033764635,
+        "std": 0.6416587886110131,
+        "min": -0.0034301788102596986,
+        "max": 1.548900729748458
       },
       "n": 4
     },
@@ -822,12 +864,12 @@
       },
       "mean_recall_gap": {
         "mean": 30.078125,
-        "std": 1.0043781653998374,
+        "std": 1.0043781653998372,
         "min": 29.166666666666668,
         "max": 31.770833333333332
       },
       "std": {
-        "mean": 14.620080682408416,
+        "mean": 14.620080682408414,
         "std": 0.09900565218800947,
         "min": 14.464557696728205,
         "max": 14.73484354003481
@@ -846,22 +888,28 @@
       },
       "proxy_rank": {
         "mean": -1.0434154891332732,
-        "std": 0.13299397834051305,
+        "std": 0.132993978340513,
         "min": -1.265492699686932,
-        "max": -0.9164849459184857
+        "max": -0.9164849459184858
+      },
+      "raw_unit_rank": {
+        "mean": -7.7831546575819,
+        "std": 1.0113195988923818,
+        "min": -9.469687406677709,
+        "max": -6.811766676892972
       },
       "n": 4
     },
     "variant_more_data_seed*": {
       "mean_accuracy": {
         "mean": 89.95225694444444,
-        "std": 0.4520978006944409,
+        "std": 0.45209780069444083,
         "min": 89.38802083333333,
         "max": 90.49479166666667
       },
       "mean_balanced_accuracy": {
         "mean": 89.95225694444444,
-        "std": 0.4520978006944409,
+        "std": 0.45209780069444083,
         "min": 89.38802083333333,
         "max": 90.49479166666667
       },
@@ -907,17 +955,23 @@
         "min": 3.4176362067543393,
         "max": 4.084217766148175
       },
+      "raw_unit_rank": {
+        "mean": 27.08271781786901,
+        "std": 2.5395464438796624,
+        "min": 25.200190838667655,
+        "max": 30.6727571266675
+      },
       "n": 3
     },
     "variant_disjoint_data_seed*": {
       "mean_accuracy": {
-        "mean": 79.21006944444446,
+        "mean": 79.21006944444444,
         "std": 0.11065580541651164,
         "min": 79.1015625,
         "max": 79.36197916666667
       },
       "mean_balanced_accuracy": {
-        "mean": 79.21006944444446,
+        "mean": 79.21006944444444,
         "std": 0.11065580541651164,
         "min": 79.1015625,
         "max": 79.36197916666667
@@ -959,10 +1013,16 @@
         "max": 64.453125
       },
       "proxy_rank": {
-        "mean": -1.5138518513212464,
-        "std": 0.05719368081735076,
-        "min": -1.5650725470033908,
-        "max": -1.4340289040356415
+        "mean": -1.5138518513212462,
+        "std": 0.057193680817350864,
+        "min": -1.5650725470033906,
+        "max": -1.434028904035641
+      },
+      "raw_unit_rank": {
+        "mean": -13.288024581479808,
+        "std": 0.4403753588276359,
+        "min": -13.76161476164816,
+        "max": -12.700972527253683
       },
       "n": 3
     }
