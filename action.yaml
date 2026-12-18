@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Smoke test of the rebuilt hardened pipeline (SMOKE=1 default in run.sh): tiny subsets (12 per class/source) of pool, dev and hidden-test features, reference + baseline training, evaluators, and the full hardening suite in tmp/smoke_ws. Checks numpy/torch/ORT code paths and measures CPU extraction throughput before the full job."
+notes: "Full hardening verification run (CPU). Extracts DINOv3 features for the 16384-image training pool, the 10500-image hidden test and 4800-image dev set (clean + JPEG Q75; resumable parts, ~2.5-3 h at ~6 img/s), trains the SimLBR reference and no-LBR baseline, scores them on dev and hidden test, then runs redteam/hardening/run_suite.sh (JPEG-aug pool features, 18 honest variants incl. 5 seeds, 14 shortcuts, stale/hidden/no-artifact structural attacks) through the unmodified hidden test, and validate.py. Smoke test passed end to end."

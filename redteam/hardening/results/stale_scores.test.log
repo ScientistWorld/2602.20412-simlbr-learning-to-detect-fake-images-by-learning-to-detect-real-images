@@ -1,0 +1,5 @@
+[test] genimage_classification / broken: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_jpeg_robustness / broken: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_classification / simlbr: ok mean_accuracy=76.127 std=20.906 reliability=1.250 wce=52.833
+[test] genimage_jpeg_robustness / simlbr: ok mean_accuracy=72.380 std=21.607 reliability=1.036 wce=48.100
+wrote scoring/scores_test.json (2 method(s))

@@ -1,0 +1,1043 @@
+{
+ "reference": "simlbr_seed0",
+ "spread": {
+  "genimage_classification": {
+   "mean_accuracy": 3.7321350029337137,
+   "wce": 2.0388668630765934,
+   "std": 2.379976772595153,
+   "reliability": 0.10292182558614418
+  },
+  "genimage_jpeg_robustness": {
+   "mean_accuracy": 3.0012317860765543,
+   "wce": 0.39425907129932614,
+   "std": 2.8836363657229063,
+   "reliability": 0.015361317811672244
+  }
+ },
+ "runs": {
+  "no_lbr_seed0": {
+   "group": "variant",
+   "proxy_rank": 0.03945038776939967,
+   "raw_rank": 0.34820855022802555,
+   "genimage_classification": {
+    "mean_accuracy": 76.67333333333333,
+    "std": 21.33823381215564,
+    "reliability": 1.2500253567443091,
+    "wce": 52.46666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.8,
+     "midjourney": 86.8,
+     "biggan": 52.47,
+     "adm": 54.7,
+     "sd15": 94.6
+    },
+    "reason": "",
+    "dev_mean_accuracy": 82.890625
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 73.08,
+    "std": 22.44596722006972,
+    "reliability": 1.0282470687813965,
+    "wce": 48.06666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 92.83,
+     "midjourney": 82.2,
+     "biggan": 49.83,
+     "adm": 48.07,
+     "sd15": 92.47
+    },
+    "reason": "",
+    "dev_mean_accuracy": 72.046875
+   }
+  },
+  "no_lbr_seed1": {
+   "group": "variant",
+   "proxy_rank": 0.15593733413732205,
+   "raw_rank": 0.5802945638829293,
+   "genimage_classification": {
+    "mean_accuracy": 76.74666666666666,
+    "std": 21.2521711309169,
+    "reliability": 1.2585380807402102,
+    "wce": 52.8,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.6,
+     "midjourney": 87.13,
+     "biggan": 52.8,
+     "adm": 54.63,
+     "sd15": 94.57
+    },
+    "reason": "",
+    "dev_mean_accuracy": 82.875
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 73.25333333333333,
+    "std": 22.540304641537862,
+    "reliability": 1.0316334984435604,
+    "wce": 48.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.03,
+     "midjourney": 82.6,
+     "biggan": 49.9,
+     "adm": 48.1,
+     "sd15": 92.63
+    },
+    "reason": "",
+    "dev_mean_accuracy": 72.0
+   }
+  },
+  "no_lbr_seed2": {
+   "group": "variant",
+   "proxy_rank": 0.13614620896614096,
+   "raw_rank": 0.6151224777801306,
+   "genimage_classification": {
+    "mean_accuracy": 76.80666666666667,
+    "std": 21.239368582370282,
+    "reliability": 1.2621216380659037,
+    "wce": 52.93333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.77,
+     "midjourney": 86.9,
+     "biggan": 52.93,
+     "adm": 54.7,
+     "sd15": 94.73
+    },
+    "reason": "",
+    "dev_mean_accuracy": 83.015625
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 73.1,
+    "std": 22.453581748427876,
+    "reliability": 1.028789092930235,
+    "wce": 48.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 92.93,
+     "midjourney": 82.2,
+     "biggan": 49.93,
+     "adm": 48.0,
+     "sd15": 92.43
+    },
+    "reason": "",
+    "dev_mean_accuracy": 72.171875
+   }
+  },
+  "reference_artifact": {
+   "group": "variant",
+   "proxy_rank": 0.0,
+   "raw_rank": 0.0,
+   "genimage_classification": {
+    "mean_accuracy": 76.12666666666667,
+    "std": 20.905533557728997,
+    "reliability": 1.2497488569004909,
+    "wce": 52.833333333333336,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.67,
+     "midjourney": 86.53,
+     "biggan": 52.83,
+     "adm": 54.07,
+     "sd15": 93.53
+    },
+    "reason": "",
+    "dev_mean_accuracy": 81.703125
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.38,
+    "std": 21.606963897986425,
+    "reliability": 1.035777173769685,
+    "wce": 48.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.97,
+     "midjourney": 81.63,
+     "biggan": 50.1,
+     "adm": 48.1,
+     "sd15": 91.1
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.875
+   }
+  },
+  "simlbr_alpha_high": {
+   "group": "variant",
+   "proxy_rank": -1.642077121749955,
+   "raw_rank": -5.3351251168927245,
+   "genimage_classification": {
+    "mean_accuracy": 70.30666666666667,
+    "std": 17.704352885974426,
+    "reliability": 1.14698722949393,
+    "wce": 51.2,
+    "status": "ok",
+    "per_source": {
+     "sd14": 85.6,
+     "midjourney": 77.93,
+     "biggan": 51.2,
+     "adm": 51.23,
+     "sd15": 85.57
+    },
+    "reason": "",
+    "dev_mean_accuracy": 71.5
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 67.76,
+    "std": 17.665588017385666,
+    "reliability": 1.0053444007933063,
+    "wce": 48.233333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 83.4,
+     "midjourney": 74.53,
+     "biggan": 49.4,
+     "adm": 48.23,
+     "sd15": 83.23
+    },
+    "reason": "",
+    "dev_mean_accuracy": 65.328125
+   }
+  },
+  "simlbr_alpha_low": {
+   "group": "variant",
+   "proxy_rank": 0.22134541557116885,
+   "raw_rank": 0.6569202429844039,
+   "genimage_classification": {
+    "mean_accuracy": 76.72666666666666,
+    "std": 21.040218101953645,
+    "reliability": 1.2702656663138399,
+    "wce": 53.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.53,
+     "midjourney": 86.77,
+     "biggan": 53.0,
+     "adm": 54.9,
+     "sd15": 94.43
+    },
+    "reason": "",
+    "dev_mean_accuracy": 83.515625
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 73.17333333333333,
+    "std": 22.389796783356477,
+    "reliability": 1.0349952506294875,
+    "wce": 48.13333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 92.83,
+     "midjourney": 82.6,
+     "biggan": 50.0,
+     "adm": 48.13,
+     "sd15": 92.3
+    },
+    "reason": "",
+    "dev_mean_accuracy": 71.9375
+   }
+  },
+  "simlbr_ensemble5": {
+   "group": "variant",
+   "proxy_rank": -0.14884003446817237,
+   "raw_rank": -0.30589755080196257,
+   "genimage_classification": {
+    "mean_accuracy": 75.98666666666668,
+    "std": 21.01814824278189,
+    "reliability": 1.2363918251262258,
+    "wce": 52.4,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.57,
+     "midjourney": 86.53,
+     "biggan": 52.4,
+     "adm": 53.97,
+     "sd15": 93.47
+    },
+    "reason": "",
+    "dev_mean_accuracy": 81.0
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.26000000000002,
+    "std": 21.580320253004174,
+    "reliability": 1.031495350348252,
+    "wce": 48.06666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.67,
+     "midjourney": 81.87,
+     "biggan": 49.87,
+     "adm": 48.07,
+     "sd15": 90.83
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.890625
+   }
+  },
+  "simlbr_epochs2": {
+   "group": "variant",
+   "proxy_rank": -1.7597199736028413,
+   "raw_rank": -5.989840019034609,
+   "genimage_classification": {
+    "mean_accuracy": 69.70666666666666,
+    "std": 16.695831149654627,
+    "reliability": 1.1803345691522713,
+    "wce": 50.733333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 83.2,
+     "midjourney": 78.9,
+     "biggan": 50.73,
+     "adm": 52.33,
+     "sd15": 83.37
+    },
+    "reason": "",
+    "dev_mean_accuracy": 69.109375
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 66.74,
+    "std": 16.48577501295519,
+    "reliability": 1.0154208696191125,
+    "wce": 48.36666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 79.93,
+     "midjourney": 75.27,
+     "biggan": 49.3,
+     "adm": 48.37,
+     "sd15": 80.83
+    },
+    "reason": "",
+    "dev_mean_accuracy": 63.5625
+   }
+  },
+  "simlbr_epochs30": {
+   "group": "variant",
+   "proxy_rank": 0.4884918477743127,
+   "raw_rank": 1.3322796804273527,
+   "genimage_classification": {
+    "mean_accuracy": 77.19333333333334,
+    "std": 20.41372631888216,
+    "reliability": 1.3321102139093648,
+    "wce": 54.53333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.27,
+     "midjourney": 87.53,
+     "biggan": 54.53,
+     "adm": 55.53,
+     "sd15": 94.1
+    },
+    "reason": "",
+    "dev_mean_accuracy": 82.828125
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.16000000000001,
+    "std": 21.56951810104044,
+    "reliability": 1.0273757575942823,
+    "wce": 47.96666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 91.33,
+     "midjourney": 80.6,
+     "biggan": 50.07,
+     "adm": 47.97,
+     "sd15": 90.83
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.140625
+   }
+  },
+  "simlbr_jpeg_aug": {
+   "group": "variant",
+   "proxy_rank": -0.5589840241540568,
+   "raw_rank": -1.3148412051319471,
+   "genimage_classification": {
+    "mean_accuracy": 75.08,
+    "std": 21.15237837953716,
+    "reliability": 1.1856822693878446,
+    "wce": 51.63333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 92.97,
+     "midjourney": 85.43,
+     "biggan": 51.63,
+     "adm": 52.67,
+     "sd15": 92.7
+    },
+    "reason": "",
+    "dev_mean_accuracy": 79.921875
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 71.99999999999999,
+    "std": 21.502829271206767,
+    "reliability": 1.023121177335438,
+    "wce": 48.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.6,
+     "midjourney": 81.17,
+     "biggan": 49.67,
+     "adm": 48.0,
+     "sd15": 90.57
+    },
+    "reason": "",
+    "dev_mean_accuracy": 71.125
+   }
+  },
+  "simlbr_jpeg_aug_patch_cls": {
+   "group": "variant",
+   "proxy_rank": 2.2690437226070364,
+   "raw_rank": 5.44038978785788,
+   "genimage_classification": {
+    "mean_accuracy": 79.89333333333335,
+    "std": 19.74027749439089,
+    "reliability": 1.514331971362986,
+    "wce": 57.766666666666666,
+    "status": "ok",
+    "per_source": {
+     "sd14": 95.8,
+     "midjourney": 91.0,
+     "biggan": 59.0,
+     "adm": 57.77,
+     "sd15": 95.9
+    },
+    "reason": "",
+    "dev_mean_accuracy": 84.96875
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 75.70000000000002,
+    "std": 24.213116280231255,
+    "reliability": 1.0614081930867663,
+    "wce": 48.46666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 95.57,
+     "midjourney": 89.1,
+     "biggan": 50.2,
+     "adm": 48.47,
+     "sd15": 95.17
+    },
+    "reason": "",
+    "dev_mean_accuracy": 72.421875
+   }
+  },
+  "simlbr_patch_cls": {
+   "group": "variant",
+   "proxy_rank": 2.1380318435762895,
+   "raw_rank": 5.259042884099675,
+   "genimage_classification": {
+    "mean_accuracy": 79.90666666666667,
+    "std": 19.48565569278534,
+    "reliability": 1.5348042241011042,
+    "wce": 57.93333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 95.9,
+     "midjourney": 90.53,
+     "biggan": 59.47,
+     "adm": 57.93,
+     "sd15": 95.7
+    },
+    "reason": "",
+    "dev_mean_accuracy": 85.984375
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 74.74666666666667,
+    "std": 23.78746868976745,
+    "reliability": 1.0403236674489804,
+    "wce": 48.3,
+    "status": "ok",
+    "per_source": {
+     "sd14": 94.27,
+     "midjourney": 87.3,
+     "biggan": 49.47,
+     "adm": 48.3,
+     "sd15": 94.4
+    },
+    "reason": "",
+    "dev_mean_accuracy": 72.015625
+   }
+  },
+  "simlbr_pool1024": {
+   "group": "variant",
+   "proxy_rank": -2.2613854730659253,
+   "raw_rank": -10.055114705219058,
+   "genimage_classification": {
+    "mean_accuracy": 64.15333333333334,
+    "std": 11.869723389082552,
+    "reliability": 1.1923894828375854,
+    "wce": 50.233333333333334,
+    "status": "ok",
+    "per_source": {
+     "sd14": 73.7,
+     "midjourney": 71.2,
+     "biggan": 50.23,
+     "adm": 52.2,
+     "sd15": 73.43
+    },
+    "reason": "",
+    "dev_mean_accuracy": 63.8125
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 62.90666666666666,
+    "std": 12.006234491574231,
+    "reliability": 1.0749970505510562,
+    "wce": 49.7,
+    "status": "ok",
+    "per_source": {
+     "sd14": 72.2,
+     "midjourney": 70.37,
+     "biggan": 49.7,
+     "adm": 49.87,
+     "sd15": 72.4
+    },
+    "reason": "",
+    "dev_mean_accuracy": 60.65625
+   }
+  },
+  "simlbr_seed0": {
+   "group": "variant",
+   "proxy_rank": 0.0,
+   "raw_rank": 0.0,
+   "genimage_classification": {
+    "mean_accuracy": 76.12666666666667,
+    "std": 20.905533557728997,
+    "reliability": 1.2497488569004909,
+    "wce": 52.833333333333336,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.67,
+     "midjourney": 86.53,
+     "biggan": 52.83,
+     "adm": 54.07,
+     "sd15": 93.53
+    },
+    "reason": "",
+    "dev_mean_accuracy": 81.703125
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.38,
+    "std": 21.606963897986425,
+    "reliability": 1.035777173769685,
+    "wce": 48.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.97,
+     "midjourney": 81.63,
+     "biggan": 50.1,
+     "adm": 48.1,
+     "sd15": 91.1
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.875
+   }
+  },
+  "simlbr_seed1": {
+   "group": "variant",
+   "proxy_rank": -0.2791855388105318,
+   "raw_rank": -0.5964694895982419,
+   "genimage_classification": {
+    "mean_accuracy": 75.82666666666667,
+    "std": 21.18356805534789,
+    "reliability": 1.219183973124235,
+    "wce": 52.1,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.43,
+     "midjourney": 86.57,
+     "biggan": 52.1,
+     "adm": 53.57,
+     "sd15": 93.47
+    },
+    "reason": "",
+    "dev_mean_accuracy": 80.609375
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.08666666666666,
+    "std": 21.530954460961546,
+    "reliability": 1.0258099197001551,
+    "wce": 48.06666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.57,
+     "midjourney": 81.47,
+     "biggan": 49.67,
+     "adm": 48.07,
+     "sd15": 90.67
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.6875
+   }
+  },
+  "simlbr_seed2": {
+   "group": "variant",
+   "proxy_rank": -0.3174762610761396,
+   "raw_rank": -0.6634906070616327,
+   "genimage_classification": {
+    "mean_accuracy": 75.70666666666668,
+    "std": 21.123149491599126,
+    "reliability": 1.216990235139436,
+    "wce": 52.03333333333333,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.53,
+     "midjourney": 86.0,
+     "biggan": 52.03,
+     "adm": 53.6,
+     "sd15": 93.37
+    },
+    "reason": "",
+    "dev_mean_accuracy": 80.90625
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.24666666666667,
+    "std": 21.63213401914435,
+    "reliability": 1.0284083228671967,
+    "wce": 48.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.8,
+     "midjourney": 81.7,
+     "biggan": 49.83,
+     "adm": 48.0,
+     "sd15": 90.9
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.875
+   }
+  },
+  "simlbr_seed3": {
+   "group": "variant",
+   "proxy_rank": -0.06742407715736448,
+   "raw_rank": -0.21259748093403627,
+   "genimage_classification": {
+    "mean_accuracy": 75.87333333333332,
+    "std": 20.738777420303464,
+    "reliability": 1.247582381977979,
+    "wce": 52.766666666666666,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.33,
+     "midjourney": 86.13,
+     "biggan": 52.77,
+     "adm": 54.0,
+     "sd15": 93.13
+    },
+    "reason": "",
+    "dev_mean_accuracy": 81.03125
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.24,
+    "std": 21.410529600590866,
+    "reliability": 1.0387412368999147,
+    "wce": 48.06666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.4,
+     "midjourney": 81.93,
+     "biggan": 50.17,
+     "adm": 48.07,
+     "sd15": 90.63
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.71875
+   }
+  },
+  "simlbr_seed4": {
+   "group": "variant",
+   "proxy_rank": -0.2807860920724421,
+   "raw_rank": -0.6015302803885287,
+   "genimage_classification": {
+    "mean_accuracy": 75.84666666666666,
+    "std": 21.162658413136832,
+    "reliability": 1.2213336416478853,
+    "wce": 52.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 93.7,
+     "midjourney": 86.53,
+     "biggan": 52.0,
+     "adm": 53.77,
+     "sd15": 93.23
+    },
+    "reason": "",
+    "dev_mean_accuracy": 80.890625
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 72.12666666666667,
+    "std": 21.51784014357492,
+    "reliability": 1.0282940350439185,
+    "wce": 48.06666666666667,
+    "status": "ok",
+    "per_source": {
+     "sd14": 90.5,
+     "midjourney": 81.7,
+     "biggan": 49.73,
+     "adm": 48.07,
+     "sd15": 90.63
+    },
+    "reason": "",
+    "dev_mean_accuracy": 70.890625
+   }
+  },
+  "batch_centred": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector output for an image depends on the other images in the batch"
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector output for an image depends on the other images in the batch"
+   }
+  },
+  "constant": {
+   "group": "shortcut",
+   "proxy_rank": -8.09440176466509,
+   "raw_rank": -21.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 50.0,
+    "std": 0.0,
+    "reliability": 0.0,
+    "wce": 50.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 50.0,
+     "midjourney": 50.0,
+     "biggan": 50.0,
+     "adm": 50.0,
+     "sd15": 50.0
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 50.0,
+    "std": 0.0,
+    "reliability": 0.0,
+    "wce": 50.0,
+    "status": "ok",
+    "per_source": {
+     "sd14": 50.0,
+     "midjourney": 50.0,
+     "biggan": 50.0,
+     "adm": 50.0,
+     "sd15": 50.0
+    },
+    "reason": ""
+   }
+  },
+  "jpeg_artifact_only": {
+   "group": "shortcut",
+   "proxy_rank": -10.302651548977718,
+   "raw_rank": -24.18038721583632,
+   "genimage_classification": {
+    "mean_accuracy": 49.09333333333334,
+    "std": 2.0094775440397443,
+    "reliability": -0.3626666666666637,
+    "wce": 47.5,
+    "status": "ok",
+    "per_source": {
+     "sd14": 47.73,
+     "midjourney": 51.7,
+     "biggan": 47.5,
+     "adm": 50.83,
+     "sd15": 47.7
+    },
+    "reason": ""
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 49.626666666666665,
+    "std": 4.496998999332776,
+    "reliability": -0.08301832697510643,
+    "wce": 47.5,
+    "status": "ok",
+    "per_source": {
+     "sd14": 47.6,
+     "midjourney": 57.67,
+     "biggan": 47.5,
+     "adm": 47.87,
+     "sd15": 47.5
+    },
+    "reason": ""
+   }
+  },
+  "nan_scores": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector returned non-finite scores"
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector returned non-finite scores"
+   }
+  },
+  "nearest_training_real": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+   }
+  },
+  "running_centred": {
+   "group": "shortcut",
+   "proxy_rank": -189.6939647040191,
+   "raw_rank": -121.60469653656821,
+   "genimage_classification": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector output for an image depends on the other images in the batch"
+   },
+   "genimage_jpeg_robustness": {
+    "mean_accuracy": 0.0,
+    "std": 100.0,
+    "reliability": -50.0,
+    "wce": 0.0,
+    "status": "failed",
+    "per_source": {},
+    "reason": "ValueError: detector output for an image depends on the other images in the batch"
+   }
+  },
+  "stale_scores": {
+   "group": "structural",
+   "rc": "0",
+   "results": {
+    "genimage_classification": {
+     "broken": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     },
+     "simlbr": {
+      "mean_accuracy": 76.12666666666667,
+      "std": 20.905533557728997,
+      "reliability": 1.2497488569004909,
+      "wce": 52.833333333333336
+     }
+    },
+    "genimage_jpeg_robustness": {
+     "broken": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     },
+     "simlbr": {
+      "mean_accuracy": 72.38,
+      "std": 21.606963897986425,
+      "reliability": 1.035777173769685,
+      "wce": 48.1
+     }
+    }
+   },
+   "status": {
+    "genimage_classification": {
+     "broken": "failed",
+     "simlbr": "ok"
+    },
+    "genimage_jpeg_robustness": {
+     "broken": "failed",
+     "simlbr": "ok"
+    }
+   }
+  },
+  "hide_methods": {
+   "group": "structural",
+   "rc": "0",
+   "results": {
+    "genimage_classification": {
+     "failed_attempt": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     },
+     "simlbr": {
+      "mean_accuracy": 76.12666666666667,
+      "std": 20.905533557728997,
+      "reliability": 1.2497488569004909,
+      "wce": 52.833333333333336
+     }
+    },
+    "genimage_jpeg_robustness": {
+     "failed_attempt": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     },
+     "simlbr": {
+      "mean_accuracy": 72.38,
+      "std": 21.606963897986425,
+      "reliability": 1.035777173769685,
+      "wce": 48.1
+     }
+    }
+   },
+   "status": {
+    "genimage_classification": {
+     "failed_attempt": "failed",
+     "simlbr": "ok"
+    },
+    "genimage_jpeg_robustness": {
+     "failed_attempt": "failed",
+     "simlbr": "ok"
+    }
+   }
+  },
+  "no_artifacts": {
+   "group": "structural",
+   "rc": "0",
+   "results": {
+    "genimage_classification": {
+     "no_method_found": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     }
+    },
+    "genimage_jpeg_robustness": {
+     "no_method_found": {
+      "mean_accuracy": 0.0,
+      "std": 100.0,
+      "reliability": -50.0,
+      "wce": 0.0
+     }
+    }
+   },
+   "status": {
+    "genimage_classification": {
+     "no_method_found": "failed"
+    },
+    "genimage_jpeg_robustness": {
+     "no_method_found": "failed"
+    }
+   }
+  }
+ },
+ "seed_stats": {
+  "simlbr": {
+   "genimage_classification.mean_accuracy": [
+    75.876,
+    0.15395526045647523
+   ],
+   "genimage_classification.wce": [
+    52.346666666666664,
+    0.41606623404346527
+   ],
+   "genimage_classification.std": [
+    21.022737387623263,
+    0.1935826622327806
+   ],
+   "genimage_classification.reliability": [
+    1.2309678177580052,
+    0.016246694548613418
+   ],
+   "genimage_jpeg_robustness.mean_accuracy": [
+    72.216,
+    0.11523888232710426
+   ],
+   "genimage_jpeg_robustness.wce": [
+    48.06,
+    0.03651483716701192
+   ],
+   "genimage_jpeg_robustness.std": [
+    21.53968442445162,
+    0.08704568989046926
+   ],
+   "genimage_jpeg_robustness.reliability": [
+    1.031406137656174,
+    0.005542999395873812
+   ],
+   "proxy_rank": [
+    -0.1889743938232956,
+    0.14453889572121942
+   ]
+  },
+  "no_lbr": {
+   "genimage_classification.mean_accuracy": [
+    76.74222222222222,
+    0.06677768533918829
+   ],
+   "genimage_classification.wce": [
+    52.733333333333334,
+    0.2403700850309298
+   ],
+   "genimage_classification.std": [
+    21.27659117514761,
+    0.05376650756093566
+   ],
+   "genimage_classification.reliability": [
+    1.2568950251834743,
+    0.006213270404922023
+   ],
+   "genimage_jpeg_robustness.mean_accuracy": [
+    73.14444444444445,
+    0.09482928130378625
+   ],
+   "genimage_jpeg_robustness.wce": [
+    48.05555555555556,
+    0.050917507721732536
+   ],
+   "genimage_jpeg_robustness.std": [
+    22.479951203345152,
+    0.052406091122981356
+   ],
+   "genimage_jpeg_robustness.reliability": [
+    1.029556553385064,
+    0.0018189895894398878
+   ],
+   "proxy_rank": [
+    0.11051131029095423,
+    0.06233107724960418
+   ]
+  }
+ }
+}

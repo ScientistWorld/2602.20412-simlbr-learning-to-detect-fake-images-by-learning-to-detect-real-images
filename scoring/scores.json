@@ -1,0 +1,37 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 76.12666666666667,
+          "std": 20.905533557728997,
+          "reliability": 1.2497488569004909,
+          "wce": 52.833333333333336
+        },
+        "simlbr_no_lbr": {
+          "mean_accuracy": 76.67333333333333,
+          "std": 21.33823381215564,
+          "reliability": 1.2500253567443091,
+          "wce": 52.46666666666667
+        }
+      }
+    },
+    "genimage_jpeg_robustness": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 72.38,
+          "std": 21.606963897986425,
+          "reliability": 1.035777173769685,
+          "wce": 48.1
+        },
+        "simlbr_no_lbr": {
+          "mean_accuracy": 73.08,
+          "std": 22.44596722006972,
+          "reliability": 1.0282470687813965,
+          "wce": 48.06666666666667
+        }
+      }
+    }
+  },
+  "_source": "scoring/scores_test.json"
+}

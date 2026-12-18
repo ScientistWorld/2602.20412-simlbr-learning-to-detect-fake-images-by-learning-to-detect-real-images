@@ -1,0 +1,86 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "no_method_found": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      },
+      "details": {
+        "no_method_found": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/no_method_found/detector.pt is missing"
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": "images as distributed by GenImage",
+        "feature_file": "eval/test/data/features_clean.npz",
+        "fake_sources": [
+          "sd14",
+          "midjourney",
+          "biggan",
+          "adm",
+          "sd15"
+        ],
+        "n_fake_per_source": 1500,
+        "n_real": 3000,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    },
+    "genimage_jpeg_robustness": {
+      "results": {
+        "no_method_found": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      },
+      "details": {
+        "no_method_found": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/no_method_found/detector.pt is missing"
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": "every image re-encoded as JPEG, quality 75",
+        "feature_file": "eval/test/data/features_jpeg75.npz",
+        "fake_sources": [
+          "sd14",
+          "midjourney",
+          "biggan",
+          "adm",
+          "sd15"
+        ],
+        "n_fake_per_source": 1500,
+        "n_real": 3000,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    }
+  }
+}

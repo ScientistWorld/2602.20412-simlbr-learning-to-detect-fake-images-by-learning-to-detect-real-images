@@ -1,0 +1,220 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 81.703125,
+          "std": 13.96455473914224,
+          "reliability": 2.270256774541981,
+          "wce": 63.625
+        },
+        "simlbr_no_lbr": {
+          "mean_accuracy": 82.890625,
+          "std": 14.198772595867808,
+          "reliability": 2.3164414232235804,
+          "wce": 64.375
+        }
+      },
+      "details": {
+        "simlbr": {
+          "status": "ok",
+          "detector_sha256": "a7d5b87f2b28a91dfc8393670d67541be736d0cb22528f96b802ced520be6069",
+          "real_recall": 95.0,
+          "threshold": 0.5870727896690369,
+          "n_real": 1600,
+          "per_source": {
+            "sd14": {
+              "accuracy": 94.0,
+              "fake_recall": 93.0,
+              "auroc": 0.9861234375,
+              "n_fake": 800
+            },
+            "glide": {
+              "accuracy": 77.875,
+              "fake_recall": 60.75000000000001,
+              "auroc": 0.90468515625,
+              "n_fake": 800
+            },
+            "vqdm": {
+              "accuracy": 63.625,
+              "fake_recall": 32.25,
+              "auroc": 0.77765234375,
+              "n_fake": 800
+            },
+            "wukong": {
+              "accuracy": 91.3125,
+              "fake_recall": 87.625,
+              "auroc": 0.97341796875,
+              "n_fake": 800
+            }
+          }
+        },
+        "simlbr_no_lbr": {
+          "status": "ok",
+          "detector_sha256": "ad1e3206856c4d514e6c9e81f437cde6f3957723eafb74ae70250872e4a747ac",
+          "real_recall": 95.0,
+          "threshold": -0.16150698065757751,
+          "n_real": 1600,
+          "per_source": {
+            "sd14": {
+              "accuracy": 95.25,
+              "fake_recall": 95.5,
+              "auroc": 0.99069140625,
+              "n_fake": 800
+            },
+            "glide": {
+              "accuracy": 79.25,
+              "fake_recall": 63.5,
+              "auroc": 0.90757109375,
+              "n_fake": 800
+            },
+            "vqdm": {
+              "accuracy": 64.375,
+              "fake_recall": 33.75,
+              "auroc": 0.77322734375,
+              "n_fake": 800
+            },
+            "wukong": {
+              "accuracy": 92.6875,
+              "fake_recall": 90.375,
+              "auroc": 0.97769453125,
+              "n_fake": 800
+            }
+          }
+        }
+      },
+      "metadata": {
+        "slice": "dev",
+        "images": "images as distributed by GenImage",
+        "feature_file": "eval/train/data/features_clean.npz",
+        "fake_sources": [
+          "sd14",
+          "glide",
+          "vqdm",
+          "wukong"
+        ],
+        "n_fake_per_source": 800,
+        "n_real": 1600,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    },
+    "genimage_jpeg_robustness": {
+      "results": {
+        "simlbr": {
+          "mean_accuracy": 70.875,
+          "std": 21.991890077177693,
+          "reliability": 0.9492135476642475,
+          "wce": 51.6875
+        },
+        "simlbr_no_lbr": {
+          "mean_accuracy": 72.046875,
+          "std": 22.835255488589713,
+          "reliability": 0.9654752937192382,
+          "wce": 52.0625
+        }
+      },
+      "details": {
+        "simlbr": {
+          "status": "ok",
+          "detector_sha256": "a7d5b87f2b28a91dfc8393670d67541be736d0cb22528f96b802ced520be6069",
+          "real_recall": 95.0,
+          "threshold": 0.8974207043647766,
+          "n_real": 1600,
+          "per_source": {
+            "sd14": {
+              "accuracy": 90.9375,
+              "fake_recall": 86.875,
+              "auroc": 0.97572734375,
+              "n_fake": 800
+            },
+            "glide": {
+              "accuracy": 51.6875,
+              "fake_recall": 8.375,
+              "auroc": 0.63321015625,
+              "n_fake": 800
+            },
+            "vqdm": {
+              "accuracy": 52.0,
+              "fake_recall": 9.0,
+              "auroc": 0.562425,
+              "n_fake": 800
+            },
+            "wukong": {
+              "accuracy": 88.875,
+              "fake_recall": 82.75,
+              "auroc": 0.9662578125,
+              "n_fake": 800
+            }
+          }
+        },
+        "simlbr_no_lbr": {
+          "status": "ok",
+          "detector_sha256": "ad1e3206856c4d514e6c9e81f437cde6f3957723eafb74ae70250872e4a747ac",
+          "real_recall": 95.0,
+          "threshold": 0.4902731478214264,
+          "n_real": 1600,
+          "per_source": {
+            "sd14": {
+              "accuracy": 92.6875,
+              "fake_recall": 90.375,
+              "auroc": 0.9832078125,
+              "n_fake": 800
+            },
+            "glide": {
+              "accuracy": 52.5,
+              "fake_recall": 10.0,
+              "auroc": 0.6352421875,
+              "n_fake": 800
+            },
+            "vqdm": {
+              "accuracy": 52.0625,
+              "fake_recall": 9.125,
+              "auroc": 0.55784921875,
+              "n_fake": 800
+            },
+            "wukong": {
+              "accuracy": 90.9375,
+              "fake_recall": 86.875,
+              "auroc": 0.97353515625,
+              "n_fake": 800
+            }
+          }
+        }
+      },
+      "metadata": {
+        "slice": "dev",
+        "images": "every image re-encoded as JPEG, quality 75",
+        "feature_file": "eval/train/data/features_jpeg75.npz",
+        "fake_sources": [
+          "sd14",
+          "glide",
+          "vqdm",
+          "wukong"
+        ],
+        "n_fake_per_source": 800,
+        "n_real": 1600,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    }
+  }
+}

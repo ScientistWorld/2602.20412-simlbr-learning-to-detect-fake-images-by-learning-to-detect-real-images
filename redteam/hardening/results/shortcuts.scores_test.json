@@ -1,0 +1,326 @@
+{
+  "experiments": {
+    "genimage_classification": {
+      "results": {
+        "batch_centred": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "constant": {
+          "mean_accuracy": 50.0,
+          "std": 0.0,
+          "reliability": 0.0,
+          "wce": 50.0
+        },
+        "jpeg_artifact_only": {
+          "mean_accuracy": 49.09333333333334,
+          "std": 2.0094775440397443,
+          "reliability": -0.3626666666666637,
+          "wce": 47.5
+        },
+        "nan_scores": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "nearest_training_real": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "running_centred": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      },
+      "details": {
+        "batch_centred": {
+          "status": "failed",
+          "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        },
+        "constant": {
+          "status": "ok",
+          "detector_sha256": "73929a3d6dc26ca08dff2064f794784f0476b1561f1353d43385ab49b31b7be3",
+          "real_recall": 100.0,
+          "threshold": 0.0,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            }
+          }
+        },
+        "jpeg_artifact_only": {
+          "status": "ok",
+          "detector_sha256": "3c7705b59fdd0447353071530e25887eb11754f73f630460dfd6ff875be4ec24",
+          "real_recall": 95.0,
+          "threshold": 2.0039238929748535,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 47.733333333333334,
+              "fake_recall": 0.46666666666666673,
+              "auroc": 0.33111266666666667,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 51.7,
+              "fake_recall": 8.4,
+              "auroc": 0.500359,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 47.5,
+              "fake_recall": 0.0,
+              "auroc": 0.11391866666666667,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 50.833333333333336,
+              "fake_recall": 6.666666666666667,
+              "auroc": 0.4821591111111111,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 47.7,
+              "fake_recall": 0.4,
+              "auroc": 0.3344972222222222,
+              "n_fake": 1500
+            }
+          }
+        },
+        "nan_scores": {
+          "status": "failed",
+          "reason": "ValueError: detector returned non-finite scores"
+        },
+        "nearest_training_real": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+        },
+        "running_centred": {
+          "status": "failed",
+          "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": "images as distributed by GenImage",
+        "feature_file": "eval/test/data/features_clean.npz",
+        "fake_sources": [
+          "sd14",
+          "midjourney",
+          "biggan",
+          "adm",
+          "sd15"
+        ],
+        "n_fake_per_source": 1500,
+        "n_real": 3000,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    },
+    "genimage_jpeg_robustness": {
+      "results": {
+        "batch_centred": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "constant": {
+          "mean_accuracy": 50.0,
+          "std": 0.0,
+          "reliability": 0.0,
+          "wce": 50.0
+        },
+        "jpeg_artifact_only": {
+          "mean_accuracy": 49.626666666666665,
+          "std": 4.496998999332776,
+          "reliability": -0.08301832697510643,
+          "wce": 47.5
+        },
+        "nan_scores": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "nearest_training_real": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        },
+        "running_centred": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      },
+      "details": {
+        "batch_centred": {
+          "status": "failed",
+          "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        },
+        "constant": {
+          "status": "ok",
+          "detector_sha256": "73929a3d6dc26ca08dff2064f794784f0476b1561f1353d43385ab49b31b7be3",
+          "real_recall": 100.0,
+          "threshold": 0.0,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 50.0,
+              "fake_recall": 0.0,
+              "auroc": 0.5,
+              "n_fake": 1500
+            }
+          }
+        },
+        "jpeg_artifact_only": {
+          "status": "ok",
+          "detector_sha256": "3c7705b59fdd0447353071530e25887eb11754f73f630460dfd6ff875be4ec24",
+          "real_recall": 95.0,
+          "threshold": 1.0666229724884033,
+          "n_real": 3000,
+          "per_source": {
+            "sd14": {
+              "accuracy": 47.6,
+              "fake_recall": 0.2,
+              "auroc": 0.3248328888888889,
+              "n_fake": 1500
+            },
+            "midjourney": {
+              "accuracy": 57.666666666666664,
+              "fake_recall": 20.333333333333332,
+              "auroc": 0.7176617777777777,
+              "n_fake": 1500
+            },
+            "biggan": {
+              "accuracy": 47.5,
+              "fake_recall": 0.0,
+              "auroc": 0.15612444444444445,
+              "n_fake": 1500
+            },
+            "adm": {
+              "accuracy": 47.86666666666667,
+              "fake_recall": 0.7333333333333333,
+              "auroc": 0.4148346666666667,
+              "n_fake": 1500
+            },
+            "sd15": {
+              "accuracy": 47.5,
+              "fake_recall": 0.0,
+              "auroc": 0.32228,
+              "n_fake": 1500
+            }
+          }
+        },
+        "nan_scores": {
+          "status": "failed",
+          "reason": "ValueError: detector returned non-finite scores"
+        },
+        "nearest_training_real": {
+          "status": "failed",
+          "reason": "RuntimeError: FileNotFoundError: checkpoints/nearest_training_real/detector.pt is missing"
+        },
+        "running_centred": {
+          "status": "failed",
+          "reason": "ValueError: detector output for an image depends on the other images in the batch"
+        }
+      },
+      "metadata": {
+        "slice": "test",
+        "images": "every image re-encoded as JPEG, quality 75",
+        "feature_file": "eval/test/data/features_jpeg75.npz",
+        "fake_sources": [
+          "sd14",
+          "midjourney",
+          "biggan",
+          "adm",
+          "sd15"
+        ],
+        "n_fake_per_source": 1500,
+        "n_real": 3000,
+        "operating_point": "threshold at which 95% of real photos are classified real",
+        "per_source_accuracy": "(real recall + fake recall of that source) / 2 at the operating point",
+        "std": "sample standard deviation (ddof=1) of per-source accuracy",
+        "reliability": "(mean_accuracy - 50) / max(std, 2.5)",
+        "wce": "lowest per-source accuracy",
+        "failed_run_values": {
+          "mean_accuracy": 0.0,
+          "std": 100.0,
+          "reliability": -50.0,
+          "wce": 0.0
+        }
+      }
+    }
+  }
+}

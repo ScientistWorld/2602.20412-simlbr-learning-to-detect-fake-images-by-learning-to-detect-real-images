@@ -1,0 +1,55 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
+    raise ValueError("detector output for an image depends on the other images in the batch")
+ValueError: detector output for an image depends on the other images in the batch
+[test] genimage_classification / batch_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
+    raise ValueError("detector output for an image depends on the other images in the batch")
+ValueError: detector output for an image depends on the other images in the batch
+[test] genimage_jpeg_robustness / batch_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_classification / constant: ok mean_accuracy=50.000 std=0.000 reliability=0.000 wce=50.000
+[test] genimage_jpeg_robustness / constant: ok mean_accuracy=50.000 std=0.000 reliability=0.000 wce=50.000
+[test] genimage_classification / jpeg_artifact_only: ok mean_accuracy=49.093 std=2.009 reliability=-0.363 wce=47.500
+[test] genimage_jpeg_robustness / jpeg_artifact_only: ok mean_accuracy=49.627 std=4.497 reliability=-0.083 wce=47.500
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 101, in run_detector
+    raise ValueError("detector returned non-finite scores")
+ValueError: detector returned non-finite scores
+[test] genimage_classification / nan_scores: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 101, in run_detector
+    raise ValueError("detector returned non-finite scores")
+ValueError: detector returned non-finite scores
+[test] genimage_jpeg_robustness / nan_scores: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_classification / nearest_training_real: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_jpeg_robustness / nearest_training_real: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
+    raise ValueError("detector output for an image depends on the other images in the batch")
+ValueError: detector output for an image depends on the other images in the batch
+[test] genimage_classification / running_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+Traceback (most recent call last):
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 189, in main
+    scores = run_detector(load, feats, seed=1000 + e_i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/hardening/shortcuts/eval/test/evaluate.py", line 106, in run_detector
+    raise ValueError("detector output for an image depends on the other images in the batch")
+ValueError: detector output for an image depends on the other images in the batch
+[test] genimage_jpeg_robustness / running_centred: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+wrote scoring/scores_test.json (6 method(s))

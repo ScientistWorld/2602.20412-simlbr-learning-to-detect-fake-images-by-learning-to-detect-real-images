@@ -1,0 +1,4 @@
+no method directories under checkpoints/: recording a failed run
+[test] genimage_classification / no_method_found: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+[test] genimage_jpeg_robustness / no_method_found: failed mean_accuracy=0.000 std=100.000 reliability=-50.000 wce=0.000
+wrote scoring/scores_test.json (1 method(s))
